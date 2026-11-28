@@ -586,8 +586,70 @@
    "hora": "15:10",
    "visto": "2026-11-28T18:10:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2384950",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Reno-14F-5G-Verde/00693216937656",
+   "titulo": "Oppo Reno14 F (256 GB / 12 GB / Luminous Green)",
+   "foto": "https://i5.walmartimages.cl/asr/48a9cbc3-0d88-4eb9-b911-ab4e65a4de54.007e4c0854ffff5c9b0b4041b2b51dd8.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": 314991.0,
+   "mejor_precio": 314991.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 21,
+   "baja_mes": 10,
+   "motivo": "21% más barato que en Hites ($399.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "17:20",
+   "visto": "2026-11-28T20:20:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382834",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Xiaomi-Redmi-Pad-2-9-7-9-7-FHD-Qualcomm-Snapdragon-4GB-128GB-WiFi-Gris/00693909300809",
+   "titulo": "Xiaomi Redmi Pad 2 9.7 (128 GB / 4 GB / Graphite Gray)",
+   "foto": "https://i5.walmartimages.cl/asr/e43e3a2e-946d-4542-8950-7ccbfead42e8.3c86519c4e4c2c93bdba131c6a89f934.jpeg",
+   "precio": 129990.0,
+   "precio_tarjeta": 119990.0,
+   "mejor_precio": 119990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 169990.0
+    }
+   ],
+   "precio_anterior": 159990.0,
+   "descuento_total": 25,
+   "baja_mes": 0,
+   "motivo": "25% más barato que en Ripley ($159.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 31,
+   "hora": "17:20",
+   "visto": "2026-11-28T20:20:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-28T18:10:15+00:00",
- "ultima_revision": "2026-11-28T19:50:14+00:00"
+ "ultima_comparacion": "2026-11-28T20:20:15+00:00",
+ "ultima_revision": "2026-11-28T20:20:15+00:00"
 }
