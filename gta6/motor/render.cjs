@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => console.error('ERROR en la página:', e.message));
   await p.goto('file://' + path.join(dir, 'video.html'));
-  await p.evaluate(async () => { await document.fonts.load('40px GTA'); await document.fonts.load('700 40px GTAsub'); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); });
+  await p.evaluate(async () => { await document.fonts.load('40px GTA'); await document.fonts.load('700 40px GTAsub'); await document.fonts.load('700 40px Fredoka'); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); });
   const DUR = await p.evaluate(() => window.DUR);
   const shot = async (fn, t, fmt = 'image/jpeg') => Buffer.from((await p.evaluate(([fn, t, fmt]) => { window[fn](t); return document.getElementById('c').toDataURL(fmt, 0.93); }, [fn, t, fmt])).split(',')[1], 'base64');
   const name = path.basename(dir);

@@ -172,9 +172,10 @@ function fog(t, k) {
 // oscurecer = noche
 function night(k) { if (k <= 0) return; x.fillStyle = `rgba(3,14,40,${.45 * k})`; x.fillRect(0, 0, W, H); }
 
+const OFFY = () => window.CARRUSEL ? 285 : 0;   // en carrusel (4:5) solo se ve la franja 285..1635
 function header(k, titulo = window.TITULO, sub = window.SUBTITULO || 'GTA 6 · RUTA PASO A PASO') {
   if (k <= 0) return;
-  x.save(); x.globalAlpha *= k;
+  x.save(); x.globalAlpha *= k; x.translate(0, OFFY());
   const g = x.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, 'rgba(4,25,45,.92)'); g.addColorStop(1, 'rgba(4,25,45,0)');
   x.fillStyle = g; x.fillRect(0, 0, W, 330);
   glow(titulo, W/2, 135, titulo.length > 14 ? 96 : 110, PINK);
@@ -183,13 +184,13 @@ function header(k, titulo = window.TITULO, sub = window.SUBTITULO || 'GTA 6 · R
 }
 function clock(str, k) {
   if (k <= 0) return;
-  x.save(); x.globalAlpha *= k;
+  x.save(); x.globalAlpha *= k; x.translate(0, OFFY());
   x.fillStyle = 'rgba(4,25,45,.9)'; x.strokeStyle = CYAN; x.lineWidth = 4; rr(60, 290, 260, 90, 24); x.fill(); x.stroke();
   text('🌙 ' + str, 190, 336, 46, CYAN, 'center', 700); x.restore();
 }
 function stepCard(n, title, sub, k) {
   if (k <= 0 || k >= 1) return;
-  const y = lerp(H + 50, 1580, ease(cl(k * 4)));
+  const y = lerp(H + 50, window.CARRUSEL ? 1300 : 1580, ease(cl(k * 4)));
   const a = cl(k * 4) * cl((1 - k) * 10);
   x.save(); x.globalAlpha *= a;
   x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30;
@@ -315,8 +316,9 @@ function zona(t, a0, a1, l1, l2, p) {     // texto de la zona mientras la cámar
   const a = seg(t, a0 + .2, a0 + .7) * (1 - seg(t, a1, a1 + .6));
   const g = x.createLinearGradient(0, H - 420, 0, H); g.addColorStop(0, 'rgba(4,25,45,0)'); g.addColorStop(1, `rgba(4,25,45,${.9 * a})`);
   x.fillStyle = g; x.fillRect(0, H - 420, W, 420);
-  text(l1, W/2, 1710, 60, WHITE, 'center', 700, a);
-  text(l2, W/2, 1795, 42, GOLD, 'center', 700, a);
+  const zy = window.CARRUSEL ? -270 : 0;
+  text(l1, W/2, 1710 + zy, 60, WHITE, 'center', 700, a);
+  text(l2, W/2, 1795 + zy, 42, GOLD, 'center', 700, a);
   pin(p, PINK, seg(t, a0 + .4, a0 + .9) * (1 - seg(t, a1 - .8, a1 - .3)), '', t);
 }
 function cierre(t, t0, sub = 'para más easter eggs de GTA 6') {
