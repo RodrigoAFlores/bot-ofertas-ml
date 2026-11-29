@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:GTA;src:url(../motor/fonts/anton-latin-400-normal.woff2)}</style>
+<script src="node_modules/roughjs/bundled/rough.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Demo "edición épica": arte propio + efectos (cámara, paralaje, brillo, destellos de impacto,
+// temblor, separación de colores, rayos, partículas, gradación de color y cortes rápidos).
+const W = 1080, H = 1920;
+const out = document.getElementById('c'), o = out.getContext('2d');
+const plate = document.createElement('canvas'); plate.width = W; plate.height = H;
+const x = plate.getContext('2d'), rc = rough.canvas(plate);
+const TINTA = '#151018';
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+function rnd(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+let SEED = 1;
+const op = (fill, e = {}) => ({ seed: SEED++, roughness: 1, bowing: 1, stroke: TINTA, strokeWidth: 4, fill, fillStyle: 'solid', ...e });
+</script>
+<script src="personajes.js"></script>
+<script>
+// ---------- piezas de escena ----------
+function cieloMorado(t, tono = 0) {
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `hsl(${275 + tono},70%,8%)`); g.addColorStop(.5, `hsl(${285 + tono},65%,22%)`); g.addColorStop(1, `hsl(${300 + tono},60%,12%)`);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 6; i++) {   // nubes en capas
+    x.fillStyle = `rgba(${120 + i * 10},60,160,${.25 - i * .03})`;
+    x.beginPath(); for (let px = -100; px <= W + 100; px += 40) x.lineTo(px, 300 + i * 120 + Math.sin(px * .006 + i + t * .3) * 50); x.lineTo(W + 100, -10); x.lineTo(-100, -10); x.fill();
+  }
+}
+function montes(y, col, seed, amp = 180) {
+  x.fillStyle = col; x.beginPath(); x.moveTo(0, H);
+  for (let px = 0; px <= W; px += 20) x.lineTo(px, y - amp * (.5 + .5 * Math.sin(px * .007 + seed) * Math.cos(px * .013 + seed * 3)) - rnd(px + seed) * 12);
+  x.lineTo(W, H); x.fill();
+}
+function pilar(px, w, t, k) {   // pilar de luz (con parpadeo)
+  const f = .75 + .25 * Math.sin(t * 30 + px);
+  const g = x.createLinearGradient(px - w, 0, px + w, 0);
+  g.addColorStop(0, 'rgba(255,120,255,0)'); g.addColorStop(.5, `rgba(255,230,255,${.95 * f * k})`); g.addColorStop(1, 'rgba(255,120,255,0)');
+  x.fillStyle = g; x.fillRect(px - w, 0, w * 2, H);
+  x.fillStyle = `rgba(255,255,255,${.9 * f * k})`; x.fillRect(px - w * .12, 0, w * .24, H);
+}
+function rayo(x0, y0, x1, y1, seed, col = '#d9b3ff', ancho = 6) {
+  x.save(); x.strokeStyle = col; x.lineWidth = ancho; x.shadowColor = col; x.shadowBlur = 30; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(x0, y0); const n = 14;
+  for (let i = 1; i <= n; i++) { const k = i / n; x.lineTo(lerp(x0, x1, k) + (rnd(seed + i) - .5) * 120 * (1 - Math.abs(k - .5)), lerp(y0, y1, k)); }
+  x.stroke(); x.lineWidth = ancho * .35; x.strokeStyle = '#fff'; x.stroke(); x.restore();
+}
+function brasas(t, n, col, sube = true) {
+  for (let i = 0; i < n; i++) { const ph = (t * (.25 + rnd(i) * .3) + rnd(i + 9)) % 1; const px = rnd(i + 3) * W + Math.sin(t * 2 + i) * 30, py = sube ? H - ph * H * 1.1 : ph * H;
+    x.fillStyle = col; x.globalAlpha = (1 - ph) * .9; x.beginPath(); x.arc(px, py, 2 + rnd(i + 5) * 5, 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+}
+function lineasVelocidad(cx, cy, k, seed, col = 'rgba(255,255,255,') {
+  for (let i = 0; i < 70; i++) { const a = rnd(i + seed) * 7, r0 = 260 + rnd(i + seed + 1) * 260, r1 = r0 + 400 + rnd(i + 2) * 900;
+    x.strokeStyle = col + (.25 + rnd(i + 3) * .5) * k + ')'; x.lineWidth = 2 + rnd(i + 4) * 8; x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.stroke(); }
+}
+function caraGrande(cx, cy, s, t, brillo) {   // primer plano del personaje con ojo que brilla
+  SEED = 4000; x.save(); x.translate(cx, cy); x.scale(s, s);
+  rc.circle(0, 0, 900, op('#f4eefa', { strokeWidth: 10 }));
+  rc.path('M -450 -40 Q -430 -460 0 -470 Q 430 -460 450 -40 Q 0 -170 -450 -40 Z', op('#ff4fa0', { strokeWidth: 10 }));
+  rc.path('M -100 -80 Q -560 -90 -680 30 Q -420 20 -120 -20 Z', op('#ff4fa0', { strokeWidth: 9 }));
+  // cejas enojadas
+  x.strokeStyle = TINTA; x.lineWidth = 26; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-250, -10); x.lineTo(-70, 50); x.stroke(); x.beginPath(); x.moveTo(250, -10); x.lineTo(70, 50); x.stroke();
+  // ojos con brillo rojo
+  for (const ex of [-150, 150]) {
+    const g = x.createRadialGradient(ex, 130, 0, ex, 130, 170); g.addColorStop(0, `rgba(255,255,255,${brillo})`); g.addColorStop(.25, `rgba(255,60,60,${brillo})`); g.addColorStop(1, 'rgba(255,0,60,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(ex, 130, 170, 0, 7); x.fill();
+    x.fillStyle = TINTA; x.beginPath(); x.ellipse(ex, 130, 34, 50, 0, 0, 7); x.fill();
+    x.fillStyle = `rgba(255,80,80,${brillo})`; x.beginPath(); x.ellipse(ex, 130, 16, 26, 0, 0, 7); x.fill();
+  }
+  // dientes apretados
+  rc.rectangle(-130, 280, 260, 70, op('#ffffff', { strokeWidth: 8 }));
+  for (let i = 1; i < 6; i++) rc.line(-130 + i * 43, 280, -130 + i * 43, 350, op(null, { strokeWidth: 5 }));
+  x.restore();
+}
+function ovniGigante(cx, cy, s, rayoK) {
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  if (rayoK > 0) { const g = x.createLinearGradient(0, 0, 0, 1700); g.addColorStop(0, `rgba(140,220,255,${.85 * rayoK})`); g.addColorStop(1, 'rgba(140,220,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-90, 40); x.lineTo(90, 40); x.lineTo(520, 1700); x.lineTo(-520, 1700); x.fill(); }
+  x.fillStyle = '#1a1030'; x.beginPath(); x.ellipse(0, 0, 520, 110, 0, 0, 7); x.fill();
+  x.fillStyle = '#2a1850'; x.beginPath(); x.ellipse(0, -60, 220, 120, 0, Math.PI, 0); x.fill();
+  for (let i = 0; i < 11; i++) { x.fillStyle = i % 2 ? '#7ff9ff' : '#d9b3ff'; x.shadowColor = x.fillStyle; x.shadowBlur = 30; x.beginPath(); x.arc(-420 + i * 84, 20, 16, 0, 7); x.fill(); }
+  x.restore();
+}
+
+// ---------- post-proceso (en el lienzo final) ----------
+function postproceso(t, fx) {
+  const sh = fx.temblor || 0;
+  o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
+  o.translate((rnd(Math.floor(t * 60)) - .5) * sh, (rnd(Math.floor(t * 60) + 7) - .5) * sh);
+  o.drawImage(plate, 0, 0);
+  // brillo (bloom)
+  o.globalCompositeOperation = 'screen'; o.globalAlpha = fx.brillo ?? .55; o.filter = 'blur(26px) brightness(1.3)'; o.drawImage(plate, 0, 0);
+  o.filter = 'none'; o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
+  // gradación de color
+  if (fx.tinte) { o.globalCompositeOperation = 'color'; o.fillStyle = fx.tinte; o.fillRect(-50, -50, W + 100, H + 100); o.globalCompositeOperation = 'source-over'; }
+  o.restore();
+  // separación de colores (en impactos)
+  if (fx.cromatico) {
+    const d = Math.round(fx.cromatico), img = o.getImageData(0, 0, W, H), src = new Uint8ClampedArray(img.data), p = img.data;
+    for (let i = 0; i < p.length; i += 4) { const iR = i + d * 4, iB = i - d * 4; if (iR < p.length) p[i] = src[iR]; if (iB >= 0) p[i + 2] = src[iB + 2]; }
+    o.putImageData(img, 0, 0);
+  }
+  // cuadro de impacto (blanco y negro invertido)
+  if (fx.impacto) { o.save(); o.filter = 'grayscale(1) contrast(12) invert(1)'; o.drawImage(out, 0, 0); o.restore(); }
+  if (fx.flash) { o.fillStyle = fx.flash; o.fillRect(0, 0, W, H); }
+  // viñeta y franjas de cine
+  const v = o.createRadialGradient(W / 2, H / 2, 400, W / 2, H / 2, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.7)'); o.fillStyle = v; o.fillRect(0, 0, W, H);
+  // texto
+  if (fx.texto) { const [s, col, k] = fx.texto; o.save(); o.translate(W / 2, 1560); o.scale(.8 + .2 * k, .8 + .2 * k); o.font = '190px GTA'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+    o.shadowColor = col; o.shadowBlur = 40; o.lineWidth = 22; o.strokeStyle = '#000'; o.strokeText(s, 0, 0); o.fillStyle = col; o.fillText(s, 0, 0); o.shadowBlur = 0; o.fillText(s, 0, 0); o.restore(); }
+}
+
+// ---------- montaje ----------
+window.frame = (t) => {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  let fx = {};
+  if (t < 1.4) {   // A: plano general con pilares de luz, empuje de cámara
+    const k = ease(seg(t, 0, 1.4)), z = 1 + k * .18;
+    x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+    cieloMorado(t); montes(1250, '#1d0d33', 2, 260);
+    pilar(180, 70, t, 1); pilar(820, 110, t, 1); pilar(560, 40, t, .7);
+    if ((t * 7) % 1 < .35) rayo(820, 0, 700, 1150, Math.floor(t * 7));
+    montes(1450, '#120822', 5, 160);
+    persona(560, 1430, .55, { seed: 700, t, dir: -1, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', zapato: '#fff' });
+    brasas(t, 60, '#ffb3ff');
+    x.restore();
+    fx = { brillo: .7, temblor: t > 1.2 ? 30 : 4, texto: t > .35 ? ['ALGO', '#ff9cf5', seg(t, .35, .5)] : null };
+  } else if (t < 1.55) {   // B: cuadro de impacto
+    cieloMorado(t); montes(1250, '#1d0d33', 2, 260); pilar(820, 110, t, 1); montes(1450, '#120822', 5, 160);
+    persona(560, 1430, .7, { seed: 700, t, dir: -1, ropa: '#ff8a3d', pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8' });
+    lineasVelocidad(560, 1100, 1, 3, 'rgba(0,0,0,');
+    fx = { impacto: true, temblor: 60 };
+  } else if (t < 3.0) {   // C: primer plano, ojos rojos, paralaje
+    const k = seg(t, 1.55, 3.0);
+    cieloMorado(t, 10);
+    x.save(); x.translate(-k * 120, 0); for (let i = 0; i < 3; i++) pilar(150 + i * 400, 60, t, .5); x.restore();
+    lineasVelocidad(540, 860, .8 + .2 * Math.sin(t * 20), 11);
+    caraGrande(540 + k * 60, 980, .95 + k * .12, t, .6 + .4 * Math.abs(Math.sin(t * 9)));
+    brasas(t, 40, '#ff8080');
+    fx = { brillo: .75, temblor: 10 + 20 * seg(t, 2.6, 3), cromatico: t > 2.7 ? 12 : 0, texto: t > 1.8 ? ['SE', '#ff6060', seg(t, 1.8, 1.95)] : null };
+  } else if (t < 3.15) {   // D: destello rojo
+    caraGrande(560, 980, 1.1, t, 1); fx = { flash: 'rgba(255,20,40,.75)', temblor: 70, cromatico: 20 };
+  } else if (t < 4.8) {   // E: OVNI gigante, rayo azul, contrapicado
+    const k = seg(t, 3.15, 4.8);
+    cieloMorado(t, -40); montes(1500, '#0d0a28', 4, 200);
+    ovniGigante(540, lerp(250, 520, ease(k)), 1.1, seg(t, 3.6, 4.0));
+    for (let i = 0; i < 3; i++) if (((t + i * .13) * 5) % 1 < .4) rayo(540 + (i - 1) * 200, 560, 540 + (i - 1) * 420, 1700, Math.floor(t * 5) + i * 9, '#9fe7ff', 7);
+    montes(1650, '#07061a', 7, 140);
+    persona(540, 1700, .62, { seed: 700, t, dir: 1, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', inclina: -.25 });
+    brasas(t * 1.6, 90, '#bff4ff');
+    fx = { brillo: .85, temblor: 8, cromatico: t > 4.5 ? 10 : 0, texto: t > 3.5 ? ['VIENE', '#9fe7ff', seg(t, 3.5, 3.65)] : null };
+  } else if (t < 4.95) {   // F: destello blanco
+    cieloMorado(t); fx = { flash: 'rgba(255,255,255,.92)', temblor: 40 };
+  } else if (t < 6.2) {   // G: plano medio con aura
+    const k = seg(t, 4.95, 6.2);
+    cieloMorado(t, 5); x.save(); x.translate(k * 80, 0); pilar(200, 80, t, .8); pilar(900, 80, t, .8); x.restore();
+    lineasVelocidad(540, 1100, .7, 21, 'rgba(255,170,255,');
+    x.save(); x.shadowColor = '#ff6fff'; x.shadowBlur = 80;
+    persona(540, 1780, 1.5 + k * .1, { seed: 700, t, dir: 1, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', pose: 'apunta', ceja: 10, zapato: '#fff' });
+    x.restore();
+    brasas(t, 70, '#ffb3ff');
+    fx = { brillo: .7, temblor: 6, texto: t > 5.2 ? ['GTA 6', '#ffd23e', seg(t, 5.2, 5.35)] : null };
+  } else {   // H: cierre oscuro con estela
+    const k = seg(t, 6.2, 7);
+    cieloMorado(t); x.fillStyle = `rgba(0,0,0,${.4 + .4 * k})`; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(230,190,255,.8)'; x.lineWidth = 5; x.shadowColor = '#e6beff'; x.shadowBlur = 20; x.beginPath(); x.moveTo(300, 1000); x.quadraticCurveTo(540, 960 - k * 30, 780, 1000); x.stroke(); x.shadowBlur = 0;
+    fx = { brillo: .5, texto: ['PRONTO', '#ff9cf5', seg(t, 6.25, 6.4)] };
+  }
+  postproceso(t, fx);
+  return out.toDataURL('image/jpeg', .92);
+};
+window.listo = true;
+</script>
+</body></html>
