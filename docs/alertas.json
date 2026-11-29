@@ -589,8 +589,78 @@
    "hora": "14:40",
    "visto": "2026-11-29T17:40:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382834",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Xiaomi-Redmi-Pad-2-9-7-9-7-FHD-Qualcomm-Snapdragon-4GB-128GB-WiFi-Gris/00693909300809",
+   "titulo": "Xiaomi Redmi Pad 2 9.7 (128 GB / 4 GB / Graphite Gray)",
+   "foto": "https://i5.walmartimages.cl/asr/e43e3a2e-946d-4542-8950-7ccbfead42e8.3c86519c4e4c2c93bdba131c6a89f934.jpeg",
+   "precio": 129990.0,
+   "precio_tarjeta": 119990.0,
+   "mejor_precio": 119990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 169990.0
+    }
+   ],
+   "precio_anterior": 159990.0,
+   "descuento_total": 25,
+   "baja_mes": 0,
+   "motivo": "25% más barato que en Ripley ($159.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 31,
+   "hora": "16:40",
+   "visto": "2026-11-29T19:40:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Lavadoras y Secadoras",
+   "url": "https://www.lider.cl/ip/Lavadora-Carga-Superior-9-KG-Mls-090Be04N/00694587835043",
+   "titulo": "Midea MLS-090BE04N",
+   "foto": "https://i5.walmartimages.cl/asr/eb8ff78b-3a8d-49ed-8431-1d5769ef19ff.b57ec32fe1f9886f588d494f22c83d5f.jpeg",
+   "precio": 149990.0,
+   "precio_tarjeta": 134990.0,
+   "mejor_precio": 134990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 169990.0
+    }
+   ],
+   "precio_anterior": 169990.0,
+   "descuento_total": 21,
+   "baja_mes": 0,
+   "motivo": "21% más barato que en Falabella ($169.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 30,
+   "hora": "16:40",
+   "visto": "2026-11-29T19:40:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-29T17:40:15+00:00",
- "ultima_revision": "2026-11-29T19:10:15+00:00"
+ "ultima_comparacion": "2026-11-29T19:40:15+00:00",
+ "ultima_revision": "2026-11-29T19:40:15+00:00"
 }
