@@ -12,52 +12,100 @@ const TINTA = '#2b2b2b';
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
 let SEED = 1;
-const op = (fill, extra = {}) => ({ seed: SEED++, roughness: .9, bowing: .8, stroke: TINTA, strokeWidth: 4.5, fill, fillStyle: 'solid', disableMultiStroke: false, ...extra });
+const op = (fill, extra = {}) => ({ seed: SEED++, roughness: 1.0, bowing: 1.0, stroke: TINTA, strokeWidth: 4, fill, fillStyle: 'solid', disableMultiStroke: false, ...extra });
 
 // ---------- fondo (se dibuja una vez y se reutiliza) ----------
 const fondo = document.createElement('canvas'); fondo.width = W; fondo.height = H;
 function dibujarFondo() {
   const fx = fondo.getContext('2d'), fr = rough.canvas(fondo);
   SEED = 100;
-  fx.fillStyle = '#cfdff0'; fx.fillRect(0, 0, W, H);                       // pared celeste
-  fx.fillStyle = '#c2d3e6'; fx.fillRect(760, 0, W - 760, 1380);            // esquina
-  fr.line(760, 0, 760, 1380, op(null, { strokeWidth: 4 }));
-  // piso de baldosas
-  fx.fillStyle = '#b9c7d6'; fx.fillRect(0, 1380, W, H - 1380);
-  fr.line(0, 1380, W, 1380, op(null));
-  for (let i = -6; i < 14; i++) fr.line(i * 140, H, i * 140 + 300, 1380, op(null, { strokeWidth: 2.5, stroke: '#8f9fb2', roughness: .6 }));
-  for (let j = 0; j < 5; j++) fr.line(0, 1460 + j * 110, W, 1460 + j * 110, op(null, { strokeWidth: 2.5, stroke: '#8f9fb2', roughness: .6 }));
-  // diario mural con notas
-  fr.rectangle(70, 190, 420, 330, op('#f4e3c8', { strokeWidth: 6 }));
-  const notas = [['#fff7e6', 110, 230, 90, 110], ['#f6b98a', 230, 220, 80, 70], ['#bcd3ee', 340, 230, 110, 140], ['#f9e39a', 120, 380, 80, 80], ['#fff7e6', 240, 330, 90, 120], ['#f6b98a', 370, 400, 70, 70]];
-  notas.forEach(([col, nx, ny, w, h], i) => { fr.rectangle(nx, ny, w, h, op(col, { strokeWidth: 3 })); fr.circle(nx + w / 2, ny + 10, 14, op(['#e0604f', '#5a8fd0', '#e0604f'][i % 3], { strokeWidth: 2 })); for (let k = 0; k < 3; k++) fr.line(nx + 14, ny + 32 + k * 18, nx + w - 14, ny + 32 + k * 18, op(null, { strokeWidth: 2, stroke: '#9a8a7a' })); });
-  // repisa con carpetas
-  fr.rectangle(560, 470, 170, 16, op('#e7c9a3', { strokeWidth: 3 }));
-  for (let i = 0; i < 3; i++) fr.polygon([[575 + i * 45, 470], [575 + i * 45, 330 + i * 12], [615 + i * 45, 320 + i * 12], [625 + i * 45, 470]], op(['#f6c39a', '#f3d6b5', '#f6b98a'][i], { strokeWidth: 3 }));
-  // planta
-  fr.polygon([[520, 760], [600, 760], [590, 850], [530, 850]], op('#e98f62'));
-  for (let i = 0; i < 5; i++) fr.ellipse(560 + Math.cos(i * 1.2 - 2.4) * 40, 720 + Math.sin(i * 1.2 - 2.4) * 30, 50, 90, op('#79b07a', { strokeWidth: 3 }));
-  // puerta amarilla a la derecha
-  fr.rectangle(820, 420, 260, 960, op('#e9a93a', { strokeWidth: 6 }));
-  fr.rectangle(850, 460, 200, 880, op(null, { strokeWidth: 3 }));
-  fr.circle(870, 920, 26, op('#8a5a1a', { strokeWidth: 3 }));
-  // escritorios con computadores
-  fr.rectangle(-20, 1040, 760, 34, op('#f3e6d3', { strokeWidth: 5 }));
-  fr.rectangle(0, 1074, 720, 330, op('#efe0ca', { strokeWidth: 5 }));
-  for (let i = 0; i < 3; i++) { fr.rectangle(40 + i * 110, 1110 + i * 0, 90, 260, op(null, { strokeWidth: 3 })); fr.line(70 + i * 110, 1180, 110 + i * 110, 1180, op(null, { strokeWidth: 4 })); }
-  fr.rectangle(40, 820, 280, 200, op('#e9e6df', { strokeWidth: 5 })); fr.rectangle(60, 840, 240, 160, op('#7fa8d8', { strokeWidth: 3 }));
-  fr.rectangle(150, 1020, 60, 22, op('#e9e6df', { strokeWidth: 3 }));
-  fr.rectangle(400, 830, 250, 190, op('#e9e6df', { strokeWidth: 5 })); fr.rectangle(418, 848, 214, 150, op('#2d3343', { strokeWidth: 3 }));
-  // lámpara
-  fr.line(360, 1040, 330, 900, op(null, { strokeWidth: 6, stroke: '#c89a3a' }));
-  fr.polygon([[300, 900], [380, 870], [400, 930], [310, 950]], op('#f2c94c'));
-  // papeles apilados y vaso con lápices
-  for (let i = 0; i < 6; i++) fr.rectangle(660, 1020 - i * 9, 120, 10, op(['#fff', '#f7efe2'][i % 2], { strokeWidth: 2 }));
-  fr.rectangle(550, 960, 60, 80, op('#6e8fb5', { strokeWidth: 3 }));
-  ['#e0604f', '#3a7d44', '#2b2b2b'].forEach((col, i) => fr.line(565 + i * 15, 960, 560 + i * 18, 905, op(null, { stroke: col, strokeWidth: 5 })));
-  // silla
-  fr.rectangle(420, 1150, 200, 200, op('#9aa0a6', { strokeWidth: 5 }));
-  fr.line(520, 1350, 520, 1440, op(null, { strokeWidth: 8 })); fr.line(450, 1460, 590, 1460, op(null, { strokeWidth: 6 }));
+  const o = (fill, e = {}) => op(fill, { strokeWidth: 3.2, roughness: 1.15, bowing: 1.2, ...e });
+  const sombra = (pts, a = .13) => { fx.fillStyle = `rgba(40,50,80,${a})`; fx.beginPath(); pts.forEach(([px, py], i) => i ? fx.lineTo(px, py) : fx.moveTo(px, py)); fx.closePath(); fx.fill(); };
+  const PISO = 1310, ESQ = 780;
+  // pared del fondo y pared lateral en perspectiva
+  let g = fx.createLinearGradient(0, 0, 0, PISO); g.addColorStop(0, '#d8e6f3'); g.addColorStop(1, '#c7d8ea'); fx.fillStyle = g; fx.fillRect(0, 0, ESQ, PISO);
+  fx.fillStyle = '#b9cbe0'; fx.beginPath(); fx.moveTo(ESQ, 0); fx.lineTo(W, 0); fx.lineTo(W, 1470); fx.lineTo(ESQ, PISO); fx.closePath(); fx.fill();
+  // zócalo
+  fx.fillStyle = '#eef2f6'; fx.fillRect(0, PISO - 30, ESQ, 30); fr.line(0, PISO - 30, ESQ, PISO - 30, o(null, { strokeWidth: 2 }));
+  // piso con baldosas en perspectiva
+  fx.fillStyle = '#c3cfdc'; fx.beginPath(); fx.moveTo(0, PISO); fx.lineTo(ESQ, PISO); fx.lineTo(W, 1470); fx.lineTo(W, H); fx.lineTo(0, H); fx.closePath(); fx.fill();
+  const VP = [600, 640];
+  for (let i = -8; i <= 16; i++) { const bx = i * 120; const k = (PISO - VP[1]) / (H - VP[1]); fr.line(VP[0] + (bx - VP[0]) * k, PISO, bx, H, o(null, { strokeWidth: 1.8, stroke: '#9aa8b8', roughness: .8 })); }
+  [1350, 1410, 1490, 1590, 1720, 1880].forEach(yy => fr.line(0, yy, W, yy + (yy - PISO) * .05, o(null, { strokeWidth: 1.8, stroke: '#9aa8b8', roughness: .8 })));
+  fr.line(0, PISO, ESQ, PISO, o(null)); fr.line(ESQ, PISO, W, 1470, o(null)); fr.line(ESQ, 0, ESQ, PISO, o(null));
+  // luz de ventana (manchas suaves)
+  fx.fillStyle = 'rgba(255,255,240,.18)'; fx.beginPath(); fx.moveTo(60, 0); fx.lineTo(260, 0); fx.lineTo(520, 1300); fx.lineTo(260, 1300); fx.closePath(); fx.fill();
+  // póster a la izquierda
+  sombra([[18, 90], [130, 90], [136, 330], [24, 330]]);
+  fr.rectangle(10, 80, 115, 245, o('#f7efe2'));
+  fr.ellipse(68, 150, 70, 60, o('#f3a66b', { strokeWidth: 2 })); fr.ellipse(60, 240, 55, 35, o('#9fbbe0', { strokeWidth: 2 })); fr.line(30, 295, 105, 295, o(null, { strokeWidth: 2 }));
+  // diario mural de corcho con notas y dibujitos
+  sombra([[168, 168], [520, 168], [528, 500], [176, 500]]);
+  fr.rectangle(160, 160, 355, 330, o('#e9d2ad', { strokeWidth: 5 }));
+  fr.rectangle(175, 175, 325, 300, o(null, { strokeWidth: 2 }));
+  const notas = [['#fff8ea', 195, 195, 95, 120, 'lineas'], ['#f6b98a', 305, 200, 70, 65, 'gato'], ['#c8dcf2', 390, 192, 95, 140, 'lineas'], ['#f9e39a', 195, 335, 75, 70, 'carita'], ['#fff8ea', 285, 290, 85, 120, 'lineas'], ['#f6b98a', 385, 350, 75, 75, 'sol'], ['#d8ecd0', 300, 420, 60, 45, 'lineas']];
+  notas.forEach(([col, nx, ny, w, h, tipo], i) => {
+    fx.save(); fx.translate(nx + w / 2, ny + h / 2); fx.rotate((i % 3 - 1) * .05); fx.translate(-(nx + w / 2), -(ny + h / 2));
+    sombra([[nx + 5, ny + 6], [nx + w + 5, ny + 6], [nx + w + 5, ny + h + 6], [nx + 5, ny + h + 6]], .12);
+    fr.rectangle(nx, ny, w, h, o(col, { strokeWidth: 2.4 }));
+    if (tipo === 'lineas') for (let k = 0; k < (h - 30) / 18; k++) fr.line(nx + 12, ny + 28 + k * 18, nx + w - 12 - (k % 2) * 14, ny + 28 + k * 18, o(null, { strokeWidth: 1.6, stroke: '#8c7f70' }));
+    if (tipo === 'gato') { fr.circle(nx + w / 2, ny + h / 2 + 6, 30, o('#e98f62', { strokeWidth: 1.6 })); }
+    if (tipo === 'carita') { fr.circle(nx + w / 2, ny + h / 2, 34, o(null, { strokeWidth: 1.6 })); }
+    if (tipo === 'sol') { fr.circle(nx + w / 2, ny + h / 2, 30, o('#f2c94c', { strokeWidth: 1.6 })); }
+    fr.circle(nx + w / 2, ny + 8, 12, o(['#e0604f', '#5a8fd0', '#e9a93a'][i % 3], { strokeWidth: 1.5 }));
+    fx.restore();
+  });
+  // organizador de carpetas colgado
+  sombra([[580, 230], [740, 230], [748, 520], [588, 520]]);
+  fr.rectangle(575, 300, 160, 210, o('#f1c7a1', { strokeWidth: 3 }));
+  for (let i = 0; i < 4; i++) fr.polygon([[585 + i * 8, 300 - i * 22], [585 + i * 8, 250 - i * 22], [630 + i * 8, 250 - i * 22], [640 + i * 8, 262 - i * 22], [715 + i * 4, 262 - i * 22], [715 + i * 4, 300 - i * 22]], o(['#f6c39a', '#f8dcc0', '#f3b48a', '#fae6cf'][i], { strokeWidth: 2.4 }));
+  // repisa con archivadores y planta
+  sombra([[565, 640], [760, 640], [760, 660], [565, 660]], .2);
+  fr.rectangle(560, 620, 190, 18, o('#e2c49d', { strokeWidth: 3 }));
+  ['#f3b48a', '#9fbbe0', '#f8dcc0', '#f1c7a1'].forEach((col, i) => fr.rectangle(570 + i * 32, 500 + (i % 2) * 14, 28, 120 - (i % 2) * 14, o(col, { strokeWidth: 2.4 })));
+  fr.polygon([[700, 620], [745, 620], [738, 570], [707, 570]], o('#e98f62', { strokeWidth: 2.4 }));
+  for (let i = 0; i < 5; i++) fr.ellipse(722 + Math.cos(i * 1.1 - 2.7) * 26, 545 + Math.sin(i * 1.1 - 2.7) * 22, 26, 46, o('#79b07a', { strokeWidth: 2 }));
+  // puerta en la pared lateral (en perspectiva)
+  const pu = [[850, 330], [1040, 280], [1040, 1430], [850, 1335]];
+  sombra([[850, 1335], [1040, 1430], [1060, 1480], [860, 1370]], .18);
+  fr.polygon(pu, o('#e9a93a', { strokeWidth: 5 }));
+  fr.polygon([[875, 380], [1015, 345], [1015, 1380], [875, 1310]], o(null, { strokeWidth: 2.4 }));
+  fr.circle(888, 880, 24, o('#8a5a1a', { strokeWidth: 2.4 }));
+  fr.line(830, 300, 830, 1340, o(null, { strokeWidth: 2 }));
+  // escritorio: cubierta en perspectiva + frente con cajones
+  sombra([[-20, 1380], [780, 1380], [840, 1460], [-20, 1460]], .2);
+  fr.polygon([[-20, 1010], [740, 1010], [790, 1075], [-20, 1075]], o('#f6ead8', { strokeWidth: 4 }));
+  fr.polygon([[-20, 1075], [790, 1075], [790, 1380], [-20, 1380]], o('#ecdcc4', { strokeWidth: 4 }));
+  for (let i = 0; i < 3; i++) { fr.rectangle(30 + i * 250, 1110, 220, 110, o('#f3e5cf', { strokeWidth: 2.6 })); fr.line(120 + i * 250, 1165, 160 + i * 250, 1165, o(null, { strokeWidth: 4 })); fr.rectangle(30 + i * 250, 1240, 220, 110, o('#f3e5cf', { strokeWidth: 2.6 })); fr.line(120 + i * 250, 1295, 160 + i * 250, 1295, o(null, { strokeWidth: 4 })); }
+  // monitores con base
+  sombra([[60, 1005], [330, 1005], [340, 1020], [50, 1020]], .2);
+  fr.rectangle(40, 780, 285, 200, o('#ebe8e1', { strokeWidth: 4 })); fr.rectangle(58, 798, 249, 162, o('#7fa8d8', { strokeWidth: 2.4 }));
+  fx.fillStyle = 'rgba(255,255,255,.35)'; fx.beginPath(); fx.moveTo(70, 810); fx.lineTo(150, 810); fx.lineTo(90, 950); fx.lineTo(70, 950); fx.fill();
+  fr.polygon([[160, 980], [205, 980], [215, 1012], [150, 1012]], o('#d9d5cc', { strokeWidth: 2.4 }));
+  fr.rectangle(400, 790, 260, 195, o('#ebe8e1', { strokeWidth: 4 })); fr.rectangle(418, 808, 224, 158, o('#2f3646', { strokeWidth: 2.4 }));
+  fr.polygon([[505, 985], [555, 985], [565, 1012], [495, 1012]], o('#d9d5cc', { strokeWidth: 2.4 }));
+  // teclado, mouse, taza, papeles, lápices, lámpara
+  fr.polygon([[90, 1030], [330, 1030], [345, 1055], [80, 1055]], o('#f2f0ea', { strokeWidth: 2.4 }));
+  for (let k = 0; k < 7; k++) fr.line(105 + k * 32, 1037, 112 + k * 32, 1050, o(null, { strokeWidth: 1.4, stroke: '#9a9a9a' }));
+  fr.ellipse(375, 1045, 34, 22, o('#f2f0ea', { strokeWidth: 2.4 }));
+  fr.rectangle(690, 960, 50, 60, o('#fff8ea', { strokeWidth: 2.4 })); fr.arc(742, 990, 30, 30, -Math.PI / 2, Math.PI / 2, false, o(null, { strokeWidth: 2.4 }));
+  for (let i = 0; i < 8; i++) fr.polygon([[600 - i * 2, 1000 - i * 9], [690 - i * 2, 996 - i * 9], [694 - i * 2, 1006 - i * 9], [604 - i * 2, 1010 - i * 9]], o(['#ffffff', '#f6efe4', '#e8f0f8'][i % 3], { strokeWidth: 1.8 }));
+  fr.rectangle(470, 1000, 50, 0, o(null));
+  fr.polygon([[350, 930], [395, 930], [390, 1010], [355, 1010]], o('#6e8fb5', { strokeWidth: 2.4 }));
+  ['#e0604f', '#3a7d44', '#2b2b2b', '#e9a93a'].forEach((col, i) => fr.line(358 + i * 10, 930, 352 + i * 14, 880 - (i % 2) * 15, o(null, { stroke: col, strokeWidth: 4 })));
+  fr.line(335, 1012, 300, 900, o(null, { strokeWidth: 5, stroke: '#c89a3a' })); fr.line(300, 900, 360, 830, o(null, { strokeWidth: 5, stroke: '#c89a3a' }));
+  fr.polygon([[330, 820], [400, 800], [418, 860], [340, 880]], o('#f2c94c', { strokeWidth: 3 }));
+  fx.fillStyle = 'rgba(255,240,170,.25)'; fx.beginPath(); fx.moveTo(345, 870); fx.lineTo(410, 855); fx.lineTo(470, 1010); fx.lineTo(300, 1010); fx.fill();
+  // silla de oficina
+  sombra([[430, 1470], [640, 1470], [660, 1500], [420, 1500]], .22);
+  fr.polygon([[440, 1120], [600, 1120], [610, 1300], [430, 1300]], o('#a3a8ae', { strokeWidth: 3.4 }));
+  fr.polygon([[420, 1300], [620, 1300], [640, 1340], [400, 1340]], o('#8e949a', { strokeWidth: 3 }));
+  fr.line(520, 1340, 520, 1440, o(null, { strokeWidth: 7 }));
+  [[440, 1470], [600, 1470], [520, 1490]].forEach(([wx, wy]) => { fr.line(520, 1440, wx, wy, o(null, { strokeWidth: 5 })); fr.circle(wx, wy + 8, 20, o('#2b2b2b', { strokeWidth: 2 })); });
+  // textura de papel
+  const img = fx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  fx.putImageData(img, 0, 0);
 }
 
 // ---------- personajes ----------
