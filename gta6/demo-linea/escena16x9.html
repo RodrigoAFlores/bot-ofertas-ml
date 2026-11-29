@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:Fredoka;font-weight:700;src:url(../motor/fonts/fredoka-700.woff2)}</style>
+<script src="node_modules/roughjs/bundled/rough.js"></script>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Versión horizontal 16:9 (YouTube) del estilo "línea a mano + colores planos".
+const W = 1920, H = 1080, c = document.getElementById('c'), x = c.getContext('2d'), rc = rough.canvas(c);
+const TINTA = '#2b2b2b';
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+let SEED = 1;
+const op = (fill, extra = {}) => ({ seed: SEED++, roughness: 1.0, bowing: 1.0, stroke: TINTA, strokeWidth: 4, fill, fillStyle: 'solid', ...extra });
+</script>
+<script src="personajes.js"></script>
+<script>
+const fondo = document.createElement('canvas'); fondo.width = W; fondo.height = H;
+function dibujarFondo() {
+  const fx = fondo.getContext('2d'), fr = rough.canvas(fondo);
+  SEED = 100;
+  const o = (fill, e = {}) => op(fill, { strokeWidth: 3, roughness: 1.15, bowing: 1.2, ...e });
+  const sombra = (pts, a = .13) => { fx.fillStyle = `rgba(40,50,80,${a})`; fx.beginPath(); pts.forEach(([px, py], i) => i ? fx.lineTo(px, py) : fx.moveTo(px, py)); fx.closePath(); fx.fill(); };
+  const PISO = 760, ESQ = 1500;
+  let g = fx.createLinearGradient(0, 0, 0, PISO); g.addColorStop(0, '#d8e6f3'); g.addColorStop(1, '#c7d8ea'); fx.fillStyle = g; fx.fillRect(0, 0, ESQ, PISO);
+  fx.fillStyle = '#b9cbe0'; fx.beginPath(); fx.moveTo(ESQ, 0); fx.lineTo(W, 0); fx.lineTo(W, 860); fx.lineTo(ESQ, PISO); fx.closePath(); fx.fill();
+  fx.fillStyle = '#eef2f6'; fx.fillRect(0, PISO - 24, ESQ, 24); fr.line(0, PISO - 24, ESQ, PISO - 24, o(null, { strokeWidth: 2 }));
+  fx.fillStyle = '#c3cfdc'; fx.beginPath(); fx.moveTo(0, PISO); fx.lineTo(ESQ, PISO); fx.lineTo(W, 860); fx.lineTo(W, H); fx.lineTo(0, H); fx.closePath(); fx.fill();
+  const VP = [960, 300];
+  for (let i = -10; i <= 26; i++) { const bx = i * 110; const k = (PISO - VP[1]) / (H - VP[1]); fr.line(VP[0] + (bx - VP[0]) * k, PISO, bx, H, o(null, { strokeWidth: 1.6, stroke: '#9aa8b8', roughness: .8 })); }
+  [800, 850, 920, 1000].forEach(yy => fr.line(0, yy, W, yy + (yy - PISO) * .05, o(null, { strokeWidth: 1.6, stroke: '#9aa8b8', roughness: .8 })));
+  fr.line(0, PISO, ESQ, PISO, o(null)); fr.line(ESQ, PISO, W, 860, o(null)); fr.line(ESQ, 0, ESQ, PISO, o(null));
+  fx.fillStyle = 'rgba(255,255,240,.16)'; fx.beginPath(); fx.moveTo(500, 0); fx.lineTo(720, 0); fx.lineTo(1000, 760); fx.lineTo(760, 760); fx.closePath(); fx.fill();
+  // póster
+  sombra([[38, 70], [170, 70], [176, 330], [44, 330]]); fr.rectangle(30, 60, 135, 265, o('#f7efe2'));
+  fr.ellipse(97, 140, 80, 70, o('#f3a66b', { strokeWidth: 2 })); fr.ellipse(90, 240, 64, 40, o('#9fbbe0', { strokeWidth: 2 })); fr.line(55, 295, 135, 295, o(null, { strokeWidth: 2 }));
+  // diario mural
+  sombra([[218, 78], [640, 78], [648, 420], [226, 420]]);
+  fr.rectangle(210, 70, 425, 345, o('#e9d2ad', { strokeWidth: 5 })); fr.rectangle(226, 86, 393, 313, o(null, { strokeWidth: 2 }));
+  const notas = [['#fff8ea', 245, 105, 100, 125, 'l'], ['#f6b98a', 360, 110, 75, 70, 'c'], ['#c8dcf2', 455, 100, 100, 145, 'l'], ['#f9e39a', 245, 255, 80, 75, 'c'], ['#fff8ea', 345, 205, 90, 125, 'l'], ['#f6b98a', 455, 265, 80, 80, 's'], ['#d8ecd0', 350, 345, 70, 45, 'l'], ['#c8dcf2', 545, 290, 60, 85, 'l']];
+  notas.forEach(([col, nx, ny, w, h, tp], i) => { fx.save(); fx.translate(nx + w / 2, ny + h / 2); fx.rotate((i % 3 - 1) * .05); fx.translate(-(nx + w / 2), -(ny + h / 2));
+    sombra([[nx + 5, ny + 6], [nx + w + 5, ny + 6], [nx + w + 5, ny + h + 6], [nx + 5, ny + h + 6]], .12); fr.rectangle(nx, ny, w, h, o(col, { strokeWidth: 2.2 }));
+    if (tp === 'l') for (let k = 0; k < (h - 30) / 17; k++) fr.line(nx + 12, ny + 28 + k * 17, nx + w - 12 - (k % 2) * 14, ny + 28 + k * 17, o(null, { strokeWidth: 1.5, stroke: '#8c7f70' }));
+    if (tp === 'c') fr.circle(nx + w / 2, ny + h / 2 + 4, 32, o(['#e98f62', '#f2c94c'][i % 2], { strokeWidth: 1.5 }));
+    if (tp === 's') fr.circle(nx + w / 2, ny + h / 2, 30, o('#f2c94c', { strokeWidth: 1.5 }));
+    fr.circle(nx + w / 2, ny + 8, 12, o(['#e0604f', '#5a8fd0', '#e9a93a'][i % 3], { strokeWidth: 1.4 })); fx.restore(); });
+  // organizador y repisa
+  sombra([[705, 150], [870, 150], [878, 420], [713, 420]]);
+  fr.rectangle(700, 210, 165, 200, o('#f1c7a1'));
+  for (let i = 0; i < 4; i++) fr.polygon([[710 + i * 8, 210 - i * 20], [710 + i * 8, 165 - i * 20], [755 + i * 8, 165 - i * 20], [765 + i * 8, 177 - i * 20], [845 + i * 4, 177 - i * 20], [845 + i * 4, 210 - i * 20]], o(['#f6c39a', '#f8dcc0', '#f3b48a', '#fae6cf'][i], { strokeWidth: 2.2 }));
+  sombra([[960, 395], [1260, 395], [1260, 412], [960, 412]], .2); fr.rectangle(955, 378, 300, 18, o('#e2c49d'));
+  ['#f3b48a', '#9fbbe0', '#f8dcc0', '#f1c7a1', '#c8dcf2'].forEach((col, i) => fr.rectangle(970 + i * 34, 258 + (i % 2) * 14, 30, 120 - (i % 2) * 14, o(col, { strokeWidth: 2.2 })));
+  fr.polygon([[1170, 378], [1220, 378], [1212, 325], [1178, 325]], o('#e98f62', { strokeWidth: 2.2 }));
+  for (let i = 0; i < 6; i++) fr.ellipse(1195 + Math.cos(i * 1 - 2.7) * 30, 300 + Math.sin(i * 1 - 2.7) * 24, 28, 50, o('#79b07a', { strokeWidth: 2 }));
+  // reloj de pared
+  fr.circle(1360, 160, 110, o('#ffffff', { strokeWidth: 3.4 })); fr.line(1360, 160, 1360, 120, o(null, { strokeWidth: 4 })); fr.line(1360, 160, 1390, 172, o(null, { strokeWidth: 4 }));
+  // puerta en la pared lateral
+  sombra([[1560, 800], [1840, 870], [1860, 905], [1570, 830]], .18);
+  fr.polygon([[1560, 190], [1840, 140], [1840, 875], [1560, 800]], o('#e9a93a', { strokeWidth: 5 }));
+  fr.polygon([[1590, 230], [1810, 192], [1810, 830], [1590, 770]], o(null, { strokeWidth: 2.2 }));
+  fr.circle(1606, 520, 22, o('#8a5a1a', { strokeWidth: 2.2 }));
+  // escritorio largo con computadores
+  sombra([[-20, 760], [1260, 760], [1310, 810], [-20, 810]], .2);
+  fr.polygon([[-20, 560], [1220, 560], [1260, 605], [-20, 605]], o('#f6ead8', { strokeWidth: 4 }));
+  fr.polygon([[-20, 605], [1260, 605], [1260, 760], [-20, 760]], o('#ecdcc4', { strokeWidth: 4 }));
+  for (let i = 0; i < 5; i++) { fr.rectangle(30 + i * 245, 625, 215, 55, o('#f3e5cf', { strokeWidth: 2.4 })); fr.line(120 + i * 245, 652, 150 + i * 245, 652, o(null, { strokeWidth: 4 })); fr.rectangle(30 + i * 245, 692, 215, 55, o('#f3e5cf', { strokeWidth: 2.4 })); fr.line(120 + i * 245, 719, 150 + i * 245, 719, o(null, { strokeWidth: 4 })); }
+  const monitor = (mx, my, w, h, pant) => { sombra([[mx + 20, my + h + 30], [mx + w - 20, my + h + 30], [mx + w - 10, my + h + 42], [mx + 10, my + h + 42]], .2); fr.rectangle(mx, my, w, h, o('#ebe8e1', { strokeWidth: 3.6 })); fr.rectangle(mx + 14, my + 14, w - 28, h - 28, o(pant, { strokeWidth: 2.2 })); fr.polygon([[mx + w / 2 - 20, my + h], [mx + w / 2 + 20, my + h], [mx + w / 2 + 30, my + h + 30], [mx + w / 2 - 30, my + h + 30]], o('#d9d5cc', { strokeWidth: 2.2 })); };
+  monitor(60, 380, 230, 150, '#7fa8d8'); monitor(420, 390, 210, 140, '#2f3646'); monitor(860, 380, 230, 150, '#7fa8d8');
+  fx.fillStyle = 'rgba(255,255,255,.35)'; fx.beginPath(); fx.moveTo(84, 400); fx.lineTo(150, 400); fx.lineTo(100, 510); fx.lineTo(84, 510); fx.fill();
+  fr.polygon([[110, 580], [300, 580], [312, 598], [100, 598]], o('#f2f0ea', { strokeWidth: 2.2 })); fr.ellipse(335, 590, 30, 18, o('#f2f0ea', { strokeWidth: 2.2 }));
+  for (let i = 0; i < 9; i++) fr.polygon([[1110 - i * 2, 555 - i * 8], [1200 - i * 2, 551 - i * 8], [1204 - i * 2, 560 - i * 8], [1114 - i * 2, 564 - i * 8]], o(['#ffffff', '#f6efe4', '#e8f0f8'][i % 3], { strokeWidth: 1.6 }));
+  fr.polygon([[700, 490], [740, 490], [736, 560], [704, 560]], o('#6e8fb5', { strokeWidth: 2.2 }));
+  ['#e0604f', '#3a7d44', '#2b2b2b'].forEach((col, i) => fr.line(708 + i * 11, 490, 702 + i * 15, 445 - (i % 2) * 12, o(null, { stroke: col, strokeWidth: 4 })));
+  fr.line(690, 560, 660, 450, o(null, { strokeWidth: 5, stroke: '#c89a3a' })); fr.line(660, 450, 720, 390, o(null, { strokeWidth: 5, stroke: '#c89a3a' }));
+  fr.polygon([[690, 382], [756, 362], [772, 418], [700, 436]], o('#f2c94c', { strokeWidth: 3 }));
+  fx.fillStyle = 'rgba(255,240,170,.22)'; fx.beginPath(); fx.moveTo(705, 430); fx.lineTo(766, 414); fx.lineTo(830, 560); fx.lineTo(660, 560); fx.fill();
+  fr.rectangle(1230, 505, 46, 55, o('#fff8ea', { strokeWidth: 2.2 }));
+  const img = fx.getImageData(0, 0, W, H), dd = img.data;
+  for (let i = 0; i < dd.length; i += 4) { const n = (Math.random() - .5) * 14; dd[i] += n; dd[i + 1] += n; dd[i + 2] += n; }
+  fx.putImageData(img, 0, 0);
+}
+function silla(sx, sy, s) {
+  SEED = 900; const o = (f, e = {}) => op(f, { strokeWidth: 3.2, ...e });
+  x.save(); x.translate(sx, sy); x.scale(s, s);
+  x.fillStyle = 'rgba(40,50,80,.2)'; x.beginPath(); x.ellipse(0, 0, 120, 18, 0, 0, 7); x.fill();
+  rc.polygon([[-90, -440], [50, -440], [60, -260], [-100, -260]], o('#a3a8ae'));
+  rc.polygon([[-110, -270], [110, -270], [130, -230], [-130, -230]], o('#8e949a'));
+  rc.line(0, -230, 0, -60, o(null, { strokeWidth: 7 }));
+  [[-90, -10], [90, -10], [0, 0]].forEach(([wx, wy]) => { rc.line(0, -60, wx, wy, o(null, { strokeWidth: 5 })); rc.circle(wx, wy + 6, 22, o('#2b2b2b', { strokeWidth: 2 })); });
+  x.restore();
+}
+
+// ---------- historia de 10 s ----------
+window.frame = (t) => {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(fondo, 0, 0);
+  const S = 1.06;
+  // ella sentada tecleando en su laptop, luego conversa
+  silla(360, 1075, S);
+  persona(350, 1070, S, { seed: 500, t, dir: 1, sentada: true, pose: t < 4.2 ? 'teclea' : null, laptop: true, ropa: '#f4f0e8', falda: '#9a86c9', pelo: 'cola', colorPelo: '#f2b37a', zapato: '#7a5a8a', sonrie: t > 7.4, habla: t > 7.6 && t < 8.6, perfil: false });
+  // él de perfil, primero le habla a ella, después se gira hacia el que entra y le entrega la carpeta
+  const miraDer = t > 3.0;
+  const entrego = t > 6.4;
+  persona(860, 1075, S, { seed: 600, t, dir: miraDer ? 1 : -1, perfil: true, habla: (t < 2.6) || (t > 4.6 && t < 5.8), pose: t > 5.6 && t < 6.6 ? 'entrega' : null, carga: entrego ? null : '#8cc98a', ropa: '#a9cdea', pantalon: '#8a6a4a', pelo: 'liso', colorPelo: '#2b2b2b', zapato: '#4a3a2a', ceja: t > 3 && t < 4 ? 6 : 0, sonrie: t > 6.6 });
+  // el nuestro entra, cruza los brazos, recibe la carpeta, apunta y saluda
+  const k = ease(seg(t, 1.6, 4.0)), px = lerp(1820, 1300, k), anda = t > 1.6 && t < 4.0;
+  let pose = null; if (t > 4.2 && t < 5.6) pose = 'cruza'; else if (t > 7.2 && t < 8.6) pose = 'apunta'; else if (t > 8.8) pose = 'saluda';
+  persona(px, 1080, S * 1.04, { seed: 700, t, dir: -1, perfil: t > 4.2 && t < 7.2, camina: anda, pose, carga: entrego && !pose ? '#8cc98a' : null, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', maletin: '#8a5a32', zapato: '#ffffff', sonrie: t > 6.4, habla: t > 7.3 && t < 8.4, ceja: t > 4.2 && t < 5.4 ? 8 : 0 });
+  // carpeta viajando de mano en mano
+  if (t > 5.6 && t < 6.4) { const kk = ease(seg(t, 5.9, 6.4)); SEED = 950; const fx0 = lerp(860 + 200 * S, px - 120, kk), fy0 = 1075 - 390 * S;
+    rc.polygon([[fx0 - 50, fy0 - 60], [fx0 + 45, fy0 - 68], [fx0 + 60, fy0 + 34], [fx0 - 34, fy0 + 44]], op('#8cc98a', { strokeWidth: 3 })); }
+  // subtítulos palabra por palabra (abajo, estilo YouTube)
+  const pal = [['¿Terminaste', .3], ['el', .8], ['informe?', 1.0, '#e9a93a'], ['¡Llegó', 2.8, '#e0604f'], ['el', 3.2], ['jefe!', 3.4, '#e0604f'], ['Aquí', 4.8], ['está', 5.1], ['todo', 5.4, '#3a7d44'], ['Perfecto', 7.3, '#3a7d44'], ['a', 7.8], ['la', 7.9], ['sala', 8.1], ['¡Vamos!', 8.9, '#e9a93a']];
+  let w = null; for (const p of pal) if (t >= p[1]) w = p;
+  if (w && t - w[1] < 1.2) { const kk = cl((t - w[1]) / .12); x.save(); x.translate(W / 2, 140); x.scale(.75 + .25 * kk, .75 + .25 * kk); x.font = '700 96px Fredoka'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 18; x.strokeStyle = TINTA; x.strokeText(w[0], 0, 0); x.fillStyle = w[2] || '#fff'; x.fillText(w[0], 0, 0); x.restore(); }
+  return c.toDataURL('image/jpeg', .92);
+};
+dibujarFondo();
+window.listo = true;
+</script>
+</body></html>

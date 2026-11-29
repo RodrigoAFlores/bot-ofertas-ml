@@ -14,6 +14,9 @@ const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) 
 let SEED = 1;
 const op = (fill, extra = {}) => ({ seed: SEED++, roughness: 1.0, bowing: 1.0, stroke: TINTA, strokeWidth: 4, fill, fillStyle: 'solid', disableMultiStroke: false, ...extra });
 
+</script>
+<script src="personajes.js"></script>
+<script>
 // ---------- fondo (se dibuja una vez y se reutiliza) ----------
 const fondo = document.createElement('canvas'); fondo.width = W; fondo.height = H;
 function dibujarFondo() {
@@ -108,82 +111,17 @@ function dibujarFondo() {
   fx.putImageData(img, 0, 0);
 }
 
-// ---------- personajes (vista de tres cuartos) ----------
-function persona(px, py, s, o) {
-  SEED = o.seed;
-  const t = o.t || 0, dir = o.dir || 1, paso = o.camina ? Math.sin(t * 8) : 0, bob = o.camina ? Math.abs(Math.cos(t * 8)) * 10 : Math.sin(t * 2 + o.seed) * 2;
-  const P = (fill, e = {}) => op(fill, { strokeWidth: 3.6, roughness: .9, bowing: .8, ...e });
-  x.save(); x.translate(px, py); x.scale(s, s);
-  // sombra en el piso
-  x.fillStyle = 'rgba(40,50,80,.18)'; x.beginPath(); x.ellipse(10, 4, 90, 16, 0, 0, 7); x.fill();
-  x.translate(0, -bob);
-  // piernas y zapatos
-  const pie = (lx, adelante) => { const fx = lx + adelante * 34; rc.curve([[lx, -270], [lx + adelante * 14, -140], [fx, -8]], P(null, { strokeWidth: 4.5 })); rc.ellipse(fx + dir * 12, -4, 46, 18, P(o.zapato || '#3b3b3b', { strokeWidth: 2.4 })); };
-  pie(-16, paso); pie(16, -paso);
-  // mochila (detrás)
-  if (o.mochila) { rc.rectangle(-dir * 40 - 45, -480, 90, 170, P(o.mochila)); rc.rectangle(-dir * 40 - 32, -400, 64, 60, P(o.mochila, { strokeWidth: 2.2 })); }
-  // falda / pantalón
-  if (o.falda) rc.polygon([[-52, -310], [52, -310], [78, -150], [-78, -150]], P(o.falda));
-  if (o.pantalon) { rc.polygon([[-50, -320], [50, -320], [46, -230], [6, -228], [0, -250], [-6, -228], [-46, -230]], P(o.pantalon)); }
-  // torso con mangas y cuello
-  const ropa = o.ropa;
-  rc.path(`M -48 -470 Q -62 -400 -56 -305 L 56 -305 Q 62 -400 48 -470 Q 0 -490 -48 -470 Z`, P(ropa));
-  rc.path(`M -14 -478 Q 0 -455 14 -478`, P(null, { strokeWidth: 2.6 }));
-  if (o.capucha) rc.path(`M -40 -478 Q -60 -520 -20 -530 L 20 -530 Q 60 -520 40 -478`, P(ropa, { strokeWidth: 3 }));
-  rc.line(-30, -350, 30, -352, P(null, { strokeWidth: 2, stroke: 'rgba(0,0,0,.35)' }));
-  if (o.correa) rc.line(-dir * 46, -468, dir * 52, -318, P(null, { strokeWidth: 6, stroke: o.correa }));
-  // brazos: manga + línea + mano
-  const brazo = (lado, pts) => { rc.polygon([[lado * 44, -470], [lado * 64, -460], [lado * 70, -410], [lado * 50, -404]], P(ropa, { strokeWidth: 3 })); rc.curve([[lado * 60, -410], ...pts], P(null, { strokeWidth: 4.2 })); const [hx, hy] = pts[pts.length - 1]; rc.circle(hx, hy, 22, P('#ffffff', { strokeWidth: 2.6 })); };
-  const sw = paso * 22;
-  brazo(-1, [[-74 - sw * .3, -360], [-66 - sw, -300]]);
-  if (o.saluda) brazo(1, [[120, -500], [150 + Math.sin(t * 11) * 22, -600]]);
-  else if (o.carga) brazo(1, [[80, -380], [30 * dir, -360]]);
-  else brazo(1, [[74 + sw * .3, -360], [66 + sw, -300]]);
-  if (o.carga) { rc.polygon([[-30, -440], [80, -452], [100, -330], [-10, -318]], P(o.carga)); rc.polygon([[-30, -440], [10, -444], [14, -460], [-26, -456]], P(o.carga, { strokeWidth: 2.4 })); }
-  if (o.maletin && !o.saluda) { const mx = 66 + sw - 50, my = -300; rc.rectangle(mx, my, 110, 80, P(o.maletin)); rc.path(`M ${mx + 35} ${my} Q ${mx + 55} ${my - 26} ${mx + 75} ${my}`, P(null, { strokeWidth: 4 })); rc.line(mx + 50, my + 12, mx + 60, my + 12, P(null, { strokeWidth: 5, stroke: '#d9b26a' })); }
-  // cabeza
-  x.save(); x.translate(o.giroX || 0, -585); x.rotate((o.inclina || 0) + (o.camina ? Math.sin(t * 8) * .03 : 0));
-  const R = 84, d = dir;
-  // pelo detrás (cola / moño)
-  if (o.pelo === 'cola') { x.save(); x.translate(-d * 70, -20); x.rotate(-d * (.25 + Math.sin(t * 6) * (o.camina ? .2 : .06))); rc.ellipse(-d * 28, 40, 66, 150, P(o.colorPelo)); rc.path(`M ${-d * 10} -10 Q ${-d * 40} 50 ${-d * 30} 110`, P(null, { strokeWidth: 2 })); x.restore(); }
-  rc.circle(0, 0, R * 2, P('#ffffff', { strokeWidth: 4.4 }));
-  // oreja del lado contrario
-  rc.path(`M ${-d * 70} -8 Q ${-d * 98} 4 ${-d * 72} 26`, P('#ffffff', { strokeWidth: 3 }));
-  // pelo encima
-  if (o.pelo === 'gorro') {
-    rc.path(`M -84 -6 Q -80 -86 0 -90 Q 80 -86 84 -6 Q 0 -30 -84 -6 Z`, P(o.colorPelo));
-    rc.path(`M ${d * 20} -14 Q ${d * 110} -16 ${d * 130} 6 Q ${d * 80} 8 ${d * 30} 0 Z`, P(o.colorPelo, { strokeWidth: 3 }));
-  } else if (o.pelo === 'cola') {
-    rc.path(`M ${-d * 86} 10 Q ${-d * 90} -80 ${d * 10} -88 Q ${d * 80} -80 ${d * 82} -30 Q ${d * 30} -60 ${-d * 10} -40 Q ${-d * 40} -20 ${-d * 50} 30 Z`, P(o.colorPelo));
-    rc.path(`M ${d * 30} -70 Q 0 -50 ${-d * 30} -20`, P(null, { strokeWidth: 2 }));
-  } else {
-    rc.path(`M ${-d * 86} 20 Q ${-d * 96} -76 ${d * 6} -92 Q ${d * 70} -96 ${d * 86} -40 Q ${d * 60} -70 ${d * 20} -56 Q ${d * 30} -44 ${d * 4} -30 Q ${-d * 30} -60 ${-d * 50} -20 Q ${-d * 60} 0 ${-d * 60} 30 Z`, P(o.colorPelo));
-  }
-  // cara corrida hacia donde mira
-  const parpadea = ((t + o.seed * .37) % 2.7) < .12;
-  const ojo = (ex, ey, r) => { x.fillStyle = TINTA; x.beginPath(); x.ellipse(ex, ey, r * .75, parpadea ? 1.5 : r, 0, 0, 7); x.fill(); };
-  ojo(d * 52, 4, 8); ojo(d * 14, 4, 7);
-  x.strokeStyle = TINTA; x.lineWidth = 3.4; x.lineCap = 'round';
-  x.beginPath(); x.moveTo(d * 40, -22); x.lineTo(d * 62, -18 - (o.ceja || 0)); x.stroke();
-  x.beginPath();
-  if (o.sonrie) x.arc(d * 36, 34, 14, d > 0 ? .2 : .9, d > 0 ? 2.2 : 2.9);
-  else { x.moveTo(d * 26, 42); x.lineTo(d * 46, 40); }
-  x.stroke();
-  x.restore();
-  x.restore();
-}
-
 // ---------- animación ----------
 window.frame = (t) => {
   x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(fondo, 0, 0);
   // compañeros: conversan mirando al escritorio y se dan vuelta cuando entra
   const voltea = t > 1.9;
-  persona(200, 1800, 1.15, { seed: 500, t, dir: voltea ? 1 : -1, ropa: '#f4f0e8', falda: '#9a86c9', pelo: 'cola', colorPelo: '#f2b37a', mochila: '#e88a8a', correa: '#d46f6f', zapato: '#7a5a8a', sonrie: t > 2.6, inclina: voltea ? 0 : .05 });
-  persona(540, 1830, 1.15, { seed: 600, t, dir: voltea ? 1 : -1, ropa: '#a9cdea', pantalon: '#8a6a4a', pelo: 'liso', colorPelo: '#2b2b2b', carga: '#8cc98a', zapato: '#4a3a2a', sonrie: t > 3.4, ceja: t > 2 && t < 2.8 ? 6 : 0 });
+  persona(200, 1800, 1.15, { seed: 500, t, dir: voltea ? 1 : -1, ropa: '#f4f0e8', falda: '#9a86c9', pelo: 'cola', colorPelo: '#f2b37a', mochila: '#e88a8a', correa: '#d46f6f', zapato: '#7a5a8a', sonrie: t > 2.6, inclina: voltea ? 0 : .05, habla: t < 1.5 });
+  persona(540, 1830, 1.15, { seed: 600, t, dir: voltea ? 1 : -1, perfil: !voltea, ropa: '#a9cdea', pantalon: '#8a6a4a', pelo: 'liso', colorPelo: '#2b2b2b', carga: '#8cc98a', zapato: '#4a3a2a', sonrie: t > 3.4, ceja: t > 2 && t < 2.8 ? 6 : 0 });
   // el nuestro entra por la puerta
   const k = ease(seg(t, .2, 3.0));
   const px = lerp(1200, 830, k), parado = t > 3.0;
-  persona(px, 1860, 1.2, { seed: 700, t, dir: -1, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', maletin: '#8a5a32', camina: !parado, saluda: t > 3.3, sonrie: t > 3.3, zapato: '#ffffff' });
+  persona(px, 1860, 1.2, { seed: 700, t, dir: -1, ropa: '#ff8a3d', capucha: true, pantalon: '#5b7fb8', pelo: 'gorro', colorPelo: '#ff6fa8', maletin: '#8a5a32', camina: !parado, pose: t > 3.3 ? 'saluda' : null, sonrie: t > 3.3, habla: t > 3.4 && t < 4.4, zapato: '#ffffff' });
   // subtítulo
   const pal = [['¿Y', .3], ['si', .55], ['lo', .8], ['dibujamos', 1.05], ['así?', 1.7, '#e9a93a'], ['¡Hola!', 3.4, '#e0604f'], ['equipo', 3.9]];
   let w = null; for (const p of pal) if (t >= p[1]) w = p;
