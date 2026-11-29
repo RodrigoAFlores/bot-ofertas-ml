@@ -11,19 +11,22 @@ import * as THREE from 'three';
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.NoToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xff9ab8, 18, 70);
+scene.fog = new THREE.Fog(0xffb6cf, 35, 110);
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 300);
 
 // ---------- utilidades ----------
-const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: c, ...o });
-const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .7, ...o });
+// sombreado cartoon: 3 tonos planos
+const GRAD = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 210, 210, 210, 255, 255, 255, 255, 255]), 3, 1);
+GRAD.minFilter = GRAD.magFilter = THREE.NearestFilter; GRAD.needsUpdate = true;
+const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: GRAD, ...o });
+const std = (c, o = {}) => { const { roughness, metalness, ...r } = o; return toon(c, r); };
 function contorno(mesh, grosor = 1.06) {   // borde negro estilo dibujo animado
   const m = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide }));
-  m.scale.setScalar(grosor); mesh.add(m); return mesh;
+  m.scale.setScalar(grosor); m.userData.esBorde = true; mesh.userData.borde = true; mesh.add(m); return mesh;
 }
 function sombra(o) { o.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); return o; }
 function texCanvas(w, h, dibujar) { const c = document.createElement('canvas'); c.width = w; c.height = h; dibujar(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
@@ -36,21 +39,23 @@ const sol = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicM
 sol.position.set(-25, 6, -120); scene.add(sol);
 
 // ---------- luces ----------
-scene.add(new THREE.HemisphereLight(0xc7a6ff, 0xffb48a, 1.7));
-const luzSol = new THREE.DirectionalLight(0xffc48a, 2.6);
+scene.add(new THREE.HemisphereLight(0xd9c4ff, 0xffc4a0, 1.25));
+const luzSol = new THREE.DirectionalLight(0xffd9a8, 2.1);
 luzSol.position.set(-12, 9, -14); luzSol.castShadow = true;
 luzSol.shadow.mapSize.set(2048, 2048); Object.assign(luzSol.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 60 });
-luzSol.shadow.bias = -0.0005; scene.add(luzSol);
+luzSol.shadow.bias = -0.0005; luzSol.shadow.normalBias = 0.04; scene.add(luzSol);
+const relleno = new THREE.DirectionalLight(0xfff2f6, 1.5); relleno.position.set(-4, 6, 20); scene.add(relleno);   // luz de relleno frontal (cartoon)
 
 // ---------- suelo: calle, vereda, arena y mar ----------
 const calle = new THREE.Mesh(new THREE.PlaneGeometry(9, 200), std(0xffffff, { roughness: .45, metalness: .05, map: texCanvas(64, 1024, (g, w, h) => {
   g.fillStyle = '#6a5f7e'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd23e'; for (let y = 0; y < h; y += 64) g.fillRect(w / 2 - 2, y, 4, 34); }) }));
-calle.rotation.x = -Math.PI / 2; calle.position.set(-1.5, 0, -60); calle.receiveShadow = true; scene.add(calle);
+calle.userData.sinBorde = true; calle.rotation.x = -Math.PI / 2; calle.position.set(-1.5, 0, -60); calle.receiveShadow = true; scene.add(calle);
 const vereda = new THREE.Mesh(new THREE.BoxGeometry(5, .25, 200), std(0xffffff, { map: texCanvas(128, 2048, (g, w, h) => { g.fillStyle = '#f2c6d0'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(150,90,110,.35)'; g.lineWidth = 3; for (let y = 0; y < h; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } }) }));
-vereda.position.set(5.5, .125, -60); vereda.receiveShadow = true; scene.add(vereda);
+vereda.userData.sinBorde = true; vereda.position.set(5.5, .125, -60); vereda.receiveShadow = true; scene.add(vereda);
 const arena = new THREE.Mesh(new THREE.PlaneGeometry(14, 200), std(0xf3d29a));
-arena.rotation.x = -Math.PI / 2; arena.position.set(-13, .01, -60); arena.receiveShadow = true; scene.add(arena);
-const mar = new THREE.Mesh(new THREE.PlaneGeometry(200, 300), std(0x3e7fd6, { roughness: .15, metalness: .3 }));
+arena.userData.sinBorde = true; arena.rotation.x = -Math.PI / 2; arena.position.set(-13, .01, -60); arena.receiveShadow = true; scene.add(arena);
+const mar = new THREE.Mesh(new THREE.PlaneGeometry(200, 300), toon(0xffffff, { map: (() => { const t = texCanvas(256, 256, (g, w, h) => { g.fillStyle = '#3e8fe8'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 6; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const y = 20 + i * 42, x0 = (i * 67) % 200; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(x0 + 20, y - 12, x0 + 40, y); g.quadraticCurveTo(x0 + 60, y + 12, x0 + 80, y); g.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(20, 30); return t; })() }));
+mar.userData.sinBorde = true;
 mar.rotation.x = -Math.PI / 2; mar.position.set(-120, .02, -60); scene.add(mar);
 
 // ---------- edificios pastel con neón ----------
@@ -120,8 +125,20 @@ visera.position.set(0, .05, -.62); visera.rotation.set(-1.25, 0, 0); cabeza.add(
 const cara = new THREE.Group(); cabeza.add(cara);
 const ojos = [-.2, .2].map(x => { const o = new THREE.Mesh(new THREE.SphereGeometry(.075, 12, 8), negro); o.scale.set(1, 1.25, .4); o.position.set(x, .05, .59); cara.add(o); return o; });
 const cejas = [-.2, .2].map(x => { const c = new THREE.Mesh(new THREE.BoxGeometry(.2, .04, .03), negro); c.position.set(x, .27, .56); cara.add(c); return c; });
-const boca = new THREE.Mesh(new THREE.TorusGeometry(.14, .025, 8, 16, Math.PI), negro); boca.rotation.z = Math.PI; boca.position.set(0, -.17, .57); cara.add(boca);
+const boca = new THREE.Mesh(new THREE.TorusGeometry(.14, .025, 8, 16, Math.PI), negro); boca.rotation.z = Math.PI; boca.position.set(0, -.15, .59); cara.add(boca);
+const bocaSeria = new THREE.Mesh(new THREE.BoxGeometry(.18, .035, .04), negro); bocaSeria.position.set(0, -.2, .585); cara.add(bocaSeria);
 P.position.set(5.2, .25, -16); sombra(P); scene.add(P);
+
+// ---------- nubes de dibujo ----------
+for (let i = 0; i < 6; i++) {
+  const n = new THREE.Group();
+  for (let j = 0; j < 4; j++) { const b = new THREE.Mesh(new THREE.SphereGeometry(2 + (j % 2) * .8, 16, 12), toon(0xfff4fa)); b.position.set(j * 2.4 - 3.6, (j % 2) * 1.1, 0); b.scale.y = .75; n.add(b); }
+  n.position.set(-40 + i * 18, 26 + (i % 3) * 5, -70 - (i % 2) * 15); scene.add(n);
+}
+// ---------- borde negro en todo lo que es dibujo ----------
+const conBorde = [];
+scene.traverse(n => { if (n.isMesh && n.material && n.material.isMeshToonMaterial && !n.userData.sinBorde && !n.userData.borde && !n.userData.esBorde) conBorde.push(n); });
+conBorde.forEach(n => { n.geometry.computeBoundingSphere(); const r = n.geometry.boundingSphere.radius * Math.max(n.scale.x, n.scale.y, n.scale.z); contorno(n, Math.min(1.12, Math.max(1.02, 1 + .06 / r))); });
 
 // ---------- subtítulos y composición ----------
 const final = document.getElementById('final'), fx = final.getContext('2d');
@@ -146,17 +163,19 @@ window.frame = (t) => {
   if (anda) {
     piernaI.rotation.x = Math.sin(fase) * .55; piernaD.rotation.x = -Math.sin(fase) * .55;
     brazoI.rotation.x = -Math.sin(fase) * .5; brazoD.rotation.x = Math.sin(fase) * .5; brazoD.rotation.z = 0;
-    cadera.position.y = 1.05 + Math.abs(Math.cos(fase)) * .06;
+    cadera.position.y = 1.05 + Math.abs(Math.cos(fase)) * .1;
+    const sq = 1 + Math.cos(fase * 2) * .05; cadera.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));   // estirar y aplastar
     P.rotation.y = 0;
   } else {
     const k = ease(cl((t - 3.3) / .4));
-    piernaI.rotation.x = piernaD.rotation.x = 0; brazoI.rotation.x = 0; cadera.position.y = 1.05;
+    piernaI.rotation.x = piernaD.rotation.x = 0; brazoI.rotation.x = 0;
+    const rebote = Math.max(0, 1 - (t - 3.3) * 2.5); const sq = 1 - Math.sin((t - 3.3) * 18) * .08 * rebote; cadera.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); cadera.position.y = 1.05;
     brazoD.rotation.z = k * 2.6 + Math.sin(t * 12) * .25 * k;   // saludo
     P.rotation.y = -k * .35;
   }
   cabeza.rotation.y = Math.sin(t * 1.3) * .12; cabeza.rotation.z = Math.sin(fase * .5) * .04;
   const feliz = t > 3.3;
-  boca.rotation.z = feliz ? Math.PI : 0; boca.scale.setScalar(feliz ? 1.4 : 1); boca.position.y = feliz ? -.15 : -.2;
+  boca.visible = feliz; bocaSeria.visible = !feliz; boca.scale.setScalar(1.4);
   cejas[0].rotation.z = feliz ? .15 : 0; cejas[1].rotation.z = feliz ? -.15 : 0;
   const parpadeo = (t % 2.3) < .1 ? .15 : 1; ojos.forEach(o => o.scale.y = 1.25 * parpadeo);
   // cámara: dolly hacia atrás y leve giro
