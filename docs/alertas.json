@@ -404,8 +404,93 @@
    "hora": "09:40",
    "visto": "2026-11-30T12:40:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL6339421",
+   "url": "https://www.falabella.com/falabella-cl/product/6339421/colchon-tempo-king-x-2-00mt-rosen",
+   "titulo": "Colchón Tempo king x 2.00mt",
+   "marca": "ROSEN",
+   "precio": 279990,
+   "precio_anterior": 609990,
+   "precio_cmr": 269990,
+   "descuento_pct": 54,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 1567,
+   "foto": "https://media.falabella.com/falabellaCL/6339421_1/public",
+   "mas_vendido": false,
+   "puntaje": 417.5,
+   "busqueda": "colchon",
+   "mejor_precio": 269990,
+   "descuento_total": 56,
+   "extra_cmr": 4,
+   "baja_real": 7,
+   "motivo": "56% de descuento",
+   "puntaje_alerta": 413.6,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-11-30T13:20:16+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381980",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Refrigeradores",
+   "url": "https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-658-Litros-GS66BPM/00880609618532",
+   "titulo": "LG GS66BPM",
+   "foto": "https://i5.walmartimages.cl/asr/9f9b5868-f97f-4cac-a3fc-dd17bc76501c.f13c902a5385798b761ff5047eb0ec77.jpeg",
+   "precio": 799990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 799990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 1019990.0
+    }
+   ],
+   "precio_anterior": 1019990.0,
+   "descuento_total": 22,
+   "baja_mes": 17,
+   "motivo": "22% más barato que en Falabella ($1.019.990) · bajó 17% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "10:20",
+   "visto": "2026-11-30T13:20:16+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382561",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Air fryers",
+   "url": "https://www.lider.cl/ip/Freidora-de-Aire-doble-Ninja-6-en-1-de-7-6-Litros/00062235623956",
+   "titulo": "Ninja AF300EU",
+   "foto": "https://i5.walmartimages.cl/asr/1b6f5b4c-9897-4fab-8414-531b240f5801.41df4a46bd16c8389e5f4b59898101b4.jpeg",
+   "precio": 189990.0,
+   "precio_tarjeta": 169990.0,
+   "mejor_precio": 169990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 249990.0
+    }
+   ],
+   "precio_anterior": 249990.0,
+   "descuento_total": 32,
+   "baja_mes": 0,
+   "motivo": "32% más barato que en Falabella ($249.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 35,
+   "hora": "10:20",
+   "visto": "2026-11-30T13:20:16+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-30T11:00:23+00:00",
- "ultima_revision": "2026-11-30T12:40:16+00:00"
+ "ultima_comparacion": "2026-11-30T13:20:16+00:00",
+ "ultima_revision": "2026-11-30T13:20:16+00:00"
 }
