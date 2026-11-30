@@ -37,6 +37,10 @@ window.cargar = async (plan, base) => {
   const rutas = new Set();
   for (const e of plan.escenas) { if (e.img) rutas.add(e.img); for (const c of e.capas || []) rutas.add(c.img); }
   if (plan.portada?.img) rutas.add(plan.portada.img);
+  // escenas dibujadas con código: biblioteca común + las del proyecto (plan.dibujos = "escenas.js")
+  const cargarJs = src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => mal(new Error('no carga ' + src)); document.head.appendChild(s); });
+  await cargarJs('dibujo.js');
+  if (plan.dibujos) await cargarJs(plan.dibujos.startsWith('/') ? 'file://' + plan.dibujos : base + plan.dibujos);
   for (const r of rutas) { const i = await cargarImg(r.startsWith('/') ? 'file://' + r : base + r); IM[r] = i; }
   for (const e of plan.escenas) for (const c of e.capas || []) if (c.verde !== false && !IM[c.img + '#v']) IM[c.img + '#v'] = recortarVerde(IM[c.img]);
   await document.fonts.load('80px GTA');
@@ -164,6 +168,12 @@ function escena(e, t, tl) {   // tl = tiempo local en la escena
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
   if (e.color) { x.fillStyle = e.color; x.fillRect(0, 0, W, H); }
   if (e.img) { const [z, cx, cy] = camara(e, k); dibujarCover(IM[e.img], z, cx, cy); }
+  if (e.dibujo) {   // escena dibujada con código: la cámara acerca/mueve el dibujo completo
+    const fn = window.ESCENAS?.[e.dibujo]; if (!fn) throw new Error('no existe la escena dibujada ' + e.dibujo);
+    const [z, cx, cy] = camara(e, k);
+    x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-cx * W, -cy * H);
+    fn(t, k, tl, e); x.restore(); x.globalAlpha = 1; x.shadowBlur = 0; x.globalCompositeOperation = 'source-over';
+  }
   if (f.rayosDeLuz) rayosDeLuz(t, f.rayosDeLuz === true ? 1 : f.rayosDeLuz);
   if (f.niebla) niebla(t, f.niebla === true ? 1 : f.niebla);
   // capas en fondo verde: se mueven más que el fondo = profundidad
@@ -203,9 +213,11 @@ window.frame = (t) => {
   return out.toDataURL('image/jpeg', .93);
 };
 window.portada = () => {   // imagen + título grande, sin efectos de movimiento
-  const pc = P.portada || {}, img = pc.img || P.escenas[P.escenas.length - 1].img;
+  const pc = P.portada || {};
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-  dibujarCover(IM[img], pc.zoom || 1.05, pc.cx ?? .5, pc.cy ?? .5);
+  if (pc.img) dibujarCover(IM[pc.img], pc.zoom || 1.05, pc.cx ?? .5, pc.cy ?? .5);
+  else { const e = P.escenas.find(s => s.dibujo === pc.dibujo) || [...P.escenas].reverse().find(s => s.dibujo || s.img);
+    if (e.img) dibujarCover(IM[e.img], 1.05, .5, .5); else { x.save(); window.ESCENAS[e.dibujo](pc.t ?? e._t0 + e.dur * .6, .6, e.dur * .6, e); x.restore(); } }
   const g = x.createLinearGradient(0, 0, 0, H * .45); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H * .45);
   const textos = [{ s: pc.titulo || P.titulo || '', color: pc.color || '#ffd23e', y: pc.y ?? .16, tam: pc.tam || .16 }];
   if (pc.subtitulo) textos.push({ s: pc.subtitulo, color: '#ffffff', y: (pc.y ?? .16) + .13, tam: .07 });

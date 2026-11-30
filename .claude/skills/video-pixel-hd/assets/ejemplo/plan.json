@@ -1,0 +1,21 @@
+{
+  "titulo": "EL CUCHILLO\nDEL TIBURÓN",
+  "formato": "horizontal",
+  "fps": 60,
+  "pixel": "ambos",
+  "dibujos": "escenas.js",
+  "escenas": [
+    {"dibujo": "noche", "dur": 3.0, "cam": "acercar", "entrada": "negro",
+     "fx": {"tinte": "#2040a0", "niebla": 0.4}, "texto": {"s": "GTA 6", "en": 0.8, "y": 0.45}},
+    {"dibujo": "salto", "dur": 2.4, "cam": "derecha", "golpes": [1.9], "fx": {"brillo": 0.5, "particulas": {"color": "#bff4ff", "n": 30}}},
+    {"dibujo": "fondo", "dur": 0.15, "impacto": "invertido"},
+    {"dibujo": "fondo", "dur": 3.0, "cam": "bajar", "fx": {"rayosDeLuz": 0.9, "burbujas": 40, "tinte": "#20a080", "temblor": 4}},
+    {"color": "#000", "dur": 0.12, "flash": "#ffffff"},
+    {"dibujo": "cuchillo", "dur": 2.6, "cam": "empuje",
+     "fx": {"brillo": 0.85, "rayos": {"color": "#9fe7ff", "n": 2}, "particulas": {"color": "#7ff9ff", "n": 50}, "burbujas": 20, "cromatico": 3},
+     "texto": {"s": "EL CUCHILLO DEL TIBURÓN", "color": "#7ff9ff", "en": 0.6, "y": 0.2, "tam": 0.085}},
+    {"dibujo": "poster", "dur": 3.4, "cam": "alejar", "salida": "negro", "golpes": [0.3],
+     "fx": {"brillo": 0.7, "particulas": {"color": "#ffe0a0", "n": 40}, "lineas": 0.4}}
+  ],
+  "portada": {"dibujo": "poster", "titulo": "EL CUCHILLO\nDEL TIBURÓN", "subtitulo": "GTA 6", "color": "#7ff9ff"}
+}

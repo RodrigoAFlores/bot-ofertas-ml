@@ -1,6 +1,6 @@
 # Formato del plan (`plan.json`)
 
-Las rutas de imágenes son relativas a la carpeta del plan. El video dura la suma de `dur` de las escenas
+Las rutas (escenas.js, voces, imágenes opcionales) son relativas a la carpeta del plan. El video dura la suma de `dur` de las escenas
 (o más, si hay voz: cada escena se alarga para que quepa su frase).
 
 ## Nivel superior
@@ -8,18 +8,20 @@ Las rutas de imágenes son relativas a la carpeta del plan. El video dura la sum
 | campo | qué hace | valores |
 |---|---|---|
 | `titulo` | título del video (se usa en la portada si no hay otro) | texto, `\n` para salto de línea |
-| `formato` | orientación | `"vertical"` (1080×1920, Reels) o `"horizontal"` (1920×1080, YouTube) |
+| `formato` | orientación | `"horizontal"` (1920×1080, el de siempre) o `"vertical"` (1080×1920, Reels) — si no se pone, sale vertical, así que escríbelo |
+| `dibujos` | archivo con las escenas dibujadas con código | `"escenas.js"` (define `window.ESCENAS`) |
 | `fps` | cuadros por segundo | `60` (por defecto) |
-| `pixel` | pixel art HD | `"no"`, `"640"` (recomendado), `"480"` (más retro) |
+| `pixel` | versiones a entregar | `"ambos"` (por defecto: HD 480 + Full HD 640), `"640"`, `"480"`, `"no"` |
 | `musica` | ajustes opcionales | `{"bpm":140, "tono":0, "climax":segundo, "intro":segundo, "semilla":7}` — `tono` sube/baja semitonos |
-| `portada` | portada | `{"img":..., "titulo":..., "subtitulo":..., "color":"#ffd23e", "y":0.16, "zoom":1.05, "cx":0.5, "cy":0.5}` |
+| `portada` | portada | `{"dibujo":"poster", "titulo":..., "subtitulo":..., "color":"#ffd23e", "y":0.16, "zoom":1.05, "cx":0.5, "cy":0.5}` |
 | `escenas` | lista de escenas, en orden | ver abajo |
 
 ## Cada escena
 
 | campo | qué hace |
 |---|---|
-| `img` | imagen de fondo (se ajusta a pantalla completa, sin bordes negros) |
+| `dibujo` | nombre de la función en `escenas.js` que dibuja la escena (la cámara mueve el dibujo completo; con `acercar`/`empuje` dibuja un poco más allá de los bordes, por ejemplo cielos con `fillRect(-W,-H,3W,3H)`) |
+| `img` | (opcional) imagen de fondo, por si algún día se usa una imagen propia |
 | `color` | fondo de color liso en vez de imagen (útil para destellos) |
 | `dur` | segundos |
 | `cam` | movimiento: `acercar`, `alejar`, `izquierda`, `derecha`, `subir`, `bajar`, `empuje` (acercamiento fuerte), `fijo`; o a medida: `{"desde":[zoom,cx,cy], "hasta":[zoom,cx,cy]}` con cx/cy entre 0 y 1 (punto de la imagen que queda al centro) |
@@ -55,7 +57,33 @@ Las rutas de imágenes son relativas a la carpeta del plan. El video dura la sum
 | `colorGolpe` | color | color del destello de los `golpes` (blanco por defecto) |
 | `vineta` | `false` para quitar el oscurecido de bordes | |
 
-## Ejemplo (arma épica bajo el agua, ~20 s)
+## Biblioteca de dibujo (`scripts/dibujo.js`)
+
+Posiciones y tamaños en fracciones de pantalla (0–1). `t` = segundos (para animar), `k` = avance 0–1 de la escena.
+
+| función | qué dibuja |
+|---|---|
+| `D.cielo(arriba, medio, abajo)` | degradado de cielo |
+| `D.estrellas(t, n, alto)` | estrellas que titilan en la parte de arriba |
+| `D.astro(cx, cy, r, color, halo)` | luna o sol con resplandor |
+| `D.nubes(t, y, color, vel, n)` | nubes que avanzan |
+| `D.haz(x0, y0, ang, largo, ancho, 'rgba(r,g,b,')` | haz de luz (faro, linterna, ovni) |
+| `D.montanas(y, color, semilla, amp)` | cordillera / dunas / colinas |
+| `D.mar(t, y, arriba, abajo, brillo, reflejoX)` | mar con olas y reflejo del astro |
+| `D.ciudad(y, color, ventanas, semilla)` | edificios con ventanas encendidas |
+| `D.isla(cx, y, ancho, color)` | isla o roca |
+| `D.faro(cx, base, alto, t, luz)` | faro blanco y rojo con haz giratorio |
+| `D.agua(arriba, abajo)` | fondo bajo el agua |
+| `D.fondoMarino(y, color, t)` | suelo marino con algas que se mecen |
+| `D.jaula(cx, base, alto, color)` | jaula oxidada |
+| `D.personaje(cx, base, alto, o)` | personaje anime. `o`: `t, dir (1/-1), ropa, pantalon, piel, pelo, gorro, capa, arma ('espada'/'cuchillo'), colorArma, brilloArma, pose ('quieto'/'alza'/'corre'), viento, silueta (color = contraluz)` |
+| `D.arma(cx, cy, largo, ang, t, o)` | arma grande brillando. `o`: `color, oscuro, dentado, guarda, mango` |
+| `D.tiburon(cx, cy, largo, t, dir, color)` | tiburón nadando |
+| `D.barco(cx, base, ancho, t, o)` | velero; `o.fantasma = true` para barco fantasma verde |
+| `D.monstruo(cx, cy, tam, t, ojos, color)` | silueta gigante con ojos brillantes |
+| `D.fuego(cx, base, alto, t)` · `D.explosion(cx, cy, k)` · `D.aura(cx, cy, r, t, 'r,g,b')` | fuego, explosión (k 0→1), aura que late |
+
+## Ejemplo con imágenes (formato antiguo, sirve igual cambiando `img` por `dibujo`)
 
 ```json
 {
