@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:GTA;src:url(../assets/fonts/anton.woff2)}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+// Motor de animación: convierte imágenes fijas en escenas épicas.
+// Cámara (acercar/alejar/paneo), paralaje con capas en fondo verde, brillo, tinte, temblor,
+// separación de colores, cuadro de impacto, destellos, rayos, partículas, líneas de velocidad,
+// niebla y títulos grandes. Los subtítulos NO se dibujan aquí (van nítidos después con ffmpeg).
+let P, W, H, out, o, plate, x;
+const IM = {};
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+function rnd(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+// --- carga de imágenes; las de fondo verde se recortan (chroma key) ---
+function cargarImg(src) { return new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => mal(new Error('no carga ' + src)); i.src = src; }); }
+function recortarVerde(img) {
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i], gr = p[i + 1], b = p[i + 2], m = Math.max(r, b);
+    const verde = gr - m;                       // cuánto domina el verde
+    if (verde > 60) p[i + 3] = 0;
+    else if (verde > 20) { p[i + 3] = 255 * (1 - (verde - 20) / 40); p[i + 1] = m; }   // borde suave y sin halo verde
+  }
+  g.putImageData(d, 0, 0); return c;
+}
+window.cargar = async (plan, base) => {
+  P = plan; [W, H] = plan.formato === 'horizontal' ? [1920, 1080] : [1080, 1920];
+  out = document.getElementById('c'); out.width = W; out.height = H; o = out.getContext('2d');
+  plate = document.createElement('canvas'); plate.width = W; plate.height = H; x = plate.getContext('2d');
+  const rutas = new Set();
+  for (const e of plan.escenas) { if (e.img) rutas.add(e.img); for (const c of e.capas || []) rutas.add(c.img); }
+  if (plan.portada?.img) rutas.add(plan.portada.img);
+  for (const r of rutas) { const i = await cargarImg(r.startsWith('/') ? 'file://' + r : base + r); IM[r] = i; }
+  for (const e of plan.escenas) for (const c of e.capas || []) if (c.verde !== false && !IM[c.img + '#v']) IM[c.img + '#v'] = recortarVerde(IM[c.img]);
+  await document.fonts.load('80px GTA');
+  // tiempos de inicio de cada escena
+  let t0 = 0; for (const e of plan.escenas) { e._t0 = t0; t0 += e.dur; } P._dur = t0;
+  return t0;
+};
+
+// --- cámara: ajusta la imagen a pantalla completa (cover) y la mueve ---
+const CAM = {   // [zoom, centroX, centroY] desde → hasta (centro en 0..1 de la imagen)
+  acercar:   [[1.0, .5, .5], [1.25, .5, .5]],
+  alejar:    [[1.3, .5, .5], [1.02, .5, .5]],
+  izquierda: [[1.2, .62, .5], [1.2, .38, .5]],
+  derecha:   [[1.2, .38, .5], [1.2, .62, .5]],
+  subir:     [[1.2, .5, .62], [1.2, .5, .38]],
+  bajar:     [[1.2, .5, .38], [1.2, .5, .62]],
+  empuje:    [[1.0, .5, .5], [1.6, .5, .45]],     // acercamiento fuerte (para momentos de tensión)
+  fijo:      [[1.05, .5, .5], [1.08, .5, .5]],
+};
+function camara(e, k) {
+  let c = e.cam || 'acercar';
+  if (typeof c === 'string') c = CAM[c] || CAM.acercar;
+  else c = [c.desde, c.hasta];
+  const kk = e.suave === false ? k : ease(k);
+  return [0, 1, 2].map(i => lerp(c[0][i], c[1][i], kk));
+}
+function dibujarCover(img, z, cx, cy) {
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const s = Math.max(W / iw, H / ih) * z;
+  const dw = iw * s, dh = ih * s;
+  // centro pedido, sin dejar bordes negros
+  let dx = W / 2 - cx * dw, dy = H / 2 - cy * dh;
+  dx = cl(dx, W - dw, 0); dy = cl(dy, H - dh, 0);
+  x.drawImage(img, dx, dy, dw, dh);
+}
+
+// --- efectos que se dibujan sobre la escena ---
+function brasas(t, n, col, sube = true, tam = 1) {
+  for (let i = 0; i < n; i++) {
+    const ph = (t * (.25 + rnd(i) * .3) + rnd(i + 9)) % 1;
+    const px = rnd(i + 3) * W + Math.sin(t * 2 + i) * 30, py = sube ? H - ph * H * 1.1 : ph * H * 1.1 - H * .05;
+    x.fillStyle = col; x.globalAlpha = (1 - ph) * .9; x.beginPath(); x.arc(px, py, (2 + rnd(i + 5) * 5) * tam * W / 1080, 0, 7); x.fill();
+  }
+  x.globalAlpha = 1;
+}
+function burbujas(t, n) {
+  x.strokeStyle = 'rgba(220,250,255,.7)'; x.lineWidth = 2;
+  for (let i = 0; i < n; i++) { const ph = (t * (.15 + rnd(i) * .2) + rnd(i + 4)) % 1, r = 3 + rnd(i + 2) * 12;
+    x.globalAlpha = 1 - ph; x.beginPath(); x.arc(rnd(i + 1) * W + Math.sin(t * 3 + i) * 15, H - ph * H * 1.1, r, 0, 7); x.stroke(); }
+  x.globalAlpha = 1;
+}
+function rayo(x0, y0, x1, y1, seed, col, ancho = 6) {
+  x.save(); x.strokeStyle = col; x.lineWidth = ancho; x.shadowColor = col; x.shadowBlur = 30; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(x0, y0); const n = 14;
+  for (let i = 1; i <= n; i++) { const k = i / n; x.lineTo(lerp(x0, x1, k) + (rnd(seed + i) - .5) * 120 * (1 - Math.abs(k - .5)), lerp(y0, y1, k)); }
+  x.stroke(); x.lineWidth = ancho * .35; x.strokeStyle = '#fff'; x.stroke(); x.restore();
+}
+function rayos(t, r) {
+  const n = r.n || 2, col = r.color || '#d9b3ff';
+  for (let i = 0; i < n; i++) if (((t + i * .17) * (r.ritmo || 6)) % 1 < .35) {
+    const s = Math.floor(t * (r.ritmo || 6)) * 13 + i * 7, x0 = rnd(s) * W;
+    rayo(x0, 0, x0 + (rnd(s + 1) - .5) * W * .5, H * (.4 + rnd(s + 2) * .5), s, col, 5 + rnd(s + 3) * 4);
+  }
+}
+function lineasVelocidad(k, seed, col, cx = W / 2, cy = H / 2) {
+  for (let i = 0; i < 70; i++) { const a = rnd(i + seed) * 7, r0 = W * .25 + rnd(i + seed + 1) * W * .25, r1 = r0 + W * .4 + rnd(i + 2) * W;
+    x.strokeStyle = col.replace('A', (.25 + rnd(i + 3) * .5) * k); x.lineWidth = 2 + rnd(i + 4) * 8;
+    x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.stroke(); }
+}
+function niebla(t, k, col = '200,220,255') {
+  for (let i = 0; i < 5; i++) { const y = H * (.35 + i * .14), dx = ((t * (20 + i * 9) + i * 300) % (W * 2)) - W;
+    const g = x.createRadialGradient(W / 2 + dx, y, 10, W / 2 + dx, y, W * .9); g.addColorStop(0, `rgba(${col},${.22 * k})`); g.addColorStop(1, `rgba(${col},0)`);
+    x.fillStyle = g; x.fillRect(0, y - H * .3, W, H * .6); }
+}
+function rayosDeLuz(t, k, col = '200,240,255') {   // god rays desde arriba
+  x.save(); x.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 6; i++) { const px = W * (.1 + i * .16) + Math.sin(t * .6 + i) * 40, w = W * (.04 + rnd(i) * .06);
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${col},${.35 * k})`); g.addColorStop(1, `rgba(${col},0)`);
+    x.fillStyle = g; x.beginPath(); x.moveTo(px - w * .3, 0); x.lineTo(px + w * .3, 0); x.lineTo(px + w * 2.5, H); x.lineTo(px - w * 2.5, H); x.fill(); }
+  x.restore();
+}
+function brilloObjeto(t, b) {   // halo pulsante sobre un punto (por ejemplo un arma)
+  const px = b.x * W, py = b.y * H, r = (b.r || .25) * W * (1 + .08 * Math.sin(t * (b.pulso || 6)));
+  x.save(); x.globalCompositeOperation = 'screen';
+  const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, b.color || 'rgba(120,255,255,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); x.restore();
+}
+
+// --- post-proceso sobre el lienzo final ---
+function postproceso(t, fx) {
+  const sh = fx.temblor || 0;
+  o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
+  if (sh) o.translate((rnd(Math.floor(t * 60)) - .5) * sh, (rnd(Math.floor(t * 60) + 7) - .5) * sh);
+  if (sh) { o.translate(W / 2, H / 2); o.scale(1 + sh / W * 1.2, 1 + sh / W * 1.2); o.translate(-W / 2, -H / 2); }   // sin bordes negros al temblar
+  o.drawImage(plate, 0, 0);
+  const br = fx.brillo ?? .45;   // brillo (bloom)
+  if (br > 0) { o.globalCompositeOperation = 'screen'; o.globalAlpha = br; o.filter = `blur(${Math.round(W / 42)}px) brightness(1.25)`; o.drawImage(plate, 0, 0); o.filter = 'none'; o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; }
+  if (fx.tinte) { o.globalCompositeOperation = 'soft-light'; o.fillStyle = fx.tinte; o.fillRect(-60, -60, W + 120, H + 120); o.globalCompositeOperation = 'source-over'; }
+  o.restore();
+  if (fx.cromatico) {   // separación de colores
+    const d = Math.round(fx.cromatico), img = o.getImageData(0, 0, W, H), src = new Uint8ClampedArray(img.data), p = img.data;
+    for (let i = 0; i < p.length; i += 4) { const iR = i + d * 4, iB = i - d * 4; if (iR < p.length) p[i] = src[iR]; if (iB >= 0) p[i + 2] = src[iB + 2]; }
+    o.putImageData(img, 0, 0);
+  }
+  if (fx.impacto) { o.save(); o.filter = 'grayscale(1) contrast(12)' + (fx.impacto === 'invertido' ? ' invert(1)' : ''); o.drawImage(out, 0, 0); o.restore(); }
+  if (fx.flash) { o.globalAlpha = fx.flashK ?? 1; o.fillStyle = fx.flash; o.fillRect(0, 0, W, H); o.globalAlpha = 1; }
+  if (fx.vineta !== false) { const v = o.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .65); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.65)'); o.fillStyle = v; o.fillRect(0, 0, W, H); }
+  if (fx.fundido) { o.fillStyle = `rgba(0,0,0,${fx.fundido})`; o.fillRect(0, 0, W, H); }
+  for (const tx of fx.textos || []) titulo(tx);
+}
+function titulo({ s, color = '#ffd23e', k = 1, y = .6, tam = .17, borde = '#000' }) {
+  const lineas = String(s).split('\n'), fs = W * tam * (lineas.length > 1 ? .8 : 1);
+  o.save(); o.translate(W / 2, H * y); const z = .75 + .25 * ease(k) + (k < 1 ? .15 * Math.sin(k * Math.PI) : 0); o.scale(z, z); o.globalAlpha = cl(k * 3);
+  o.font = `${fs}px GTA`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+  lineas.forEach((l, i) => { const ly = (i - (lineas.length - 1) / 2) * fs * 1.05;
+    let f = fs; while (o.measureText(l).width > W * .9 && f > 20) { f *= .94; o.font = `${f}px GTA`; }
+    o.shadowColor = color; o.shadowBlur = fs * .22; o.lineWidth = fs * .12; o.strokeStyle = borde; o.strokeText(l, 0, ly);
+    o.fillStyle = color; o.fillText(l, 0, ly); o.shadowBlur = 0; o.fillText(l, 0, ly); o.font = `${fs}px GTA`; });
+  o.restore();
+}
+
+// --- una escena ---
+function escena(e, t, tl) {   // tl = tiempo local en la escena
+  const k = cl(tl / e.dur), f = e.fx || {};
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  if (e.color) { x.fillStyle = e.color; x.fillRect(0, 0, W, H); }
+  if (e.img) { const [z, cx, cy] = camara(e, k); dibujarCover(IM[e.img], z, cx, cy); }
+  if (f.rayosDeLuz) rayosDeLuz(t, f.rayosDeLuz === true ? 1 : f.rayosDeLuz);
+  if (f.niebla) niebla(t, f.niebla === true ? 1 : f.niebla);
+  // capas en fondo verde: se mueven más que el fondo = profundidad
+  for (const c of e.capas || []) {
+    const kk = ease(k), d = c.desde || [.5, .6, 1], h = c.hasta || [d[0] + .04, d[1], d[2] * 1.08];
+    const im = IM[c.img + (c.verde === false ? '' : '#v')], cw = im.naturalWidth || im.width, ch = im.naturalHeight || im.height;
+    const s = lerp(d[2], h[2], kk) * H * (c.alto || .8) / ch, px = lerp(d[0], h[0], kk) * W, py = lerp(d[1], h[1], kk) * H;
+    x.save(); if (c.aura) { x.shadowColor = c.aura; x.shadowBlur = W * .06; }
+    x.drawImage(im, px - cw * s / 2, py - ch * s / 2, cw * s, ch * s); x.restore();
+  }
+  if (f.brilloObjeto) brilloObjeto(t, f.brilloObjeto);
+  if (f.lineas) lineasVelocidad(f.lineas === true ? 1 : f.lineas, e._t0 * 10 | 0, f.colorLineas || 'rgba(255,255,255,A)');
+  if (f.rayos) rayos(t, f.rayos === true ? {} : f.rayos);
+  if (f.particulas) { const p = f.particulas === true ? {} : f.particulas; brasas(t, p.n || 60, p.color || '#ffb3ff', p.sube !== false, p.tam || 1); }
+  if (f.burbujas) burbujas(t, f.burbujas === true ? 40 : f.burbujas);
+
+  const fx = { brillo: f.brillo, tinte: f.tinte, temblor: f.temblor || 0, cromatico: f.cromatico || 0, vineta: f.vineta, textos: [] };
+  // golpes: en esos segundos (locales) hay destello + temblor + separación de colores que se apagan
+  for (const g of e.golpes || []) {
+    const d = tl - g; if (d >= 0 && d < .45) { const q = 1 - d / .45; fx.temblor += 60 * q; fx.cromatico += 18 * q; if (d < .07) { fx.flash = f.colorGolpe || '#fff'; fx.flashK = .85; } }
+  }
+  if (e.impacto) { fx.impacto = e.impacto; fx.temblor += 50; }
+  if (e.flash) { fx.flash = e.flash; fx.flashK = 1 - k * .5; fx.temblor += 30; }
+  // entradas y salidas
+  const ent = e.entrada, sal = e.salida;
+  if (ent === 'blanco' && tl < .18) { fx.flash = '#fff'; fx.flashK = 1 - tl / .18; }
+  if (ent === 'negro' && tl < .5) fx.fundido = 1 - tl / .5;
+  if (sal === 'negro' && e.dur - tl < .6) fx.fundido = 1 - (e.dur - tl) / .6;
+  if (e.texto) { const tx = typeof e.texto === 'string' ? { s: e.texto } : e.texto, en = tx.en ?? .2; if (tl >= en) fx.textos.push({ ...tx, k: seg(tl, en, en + .18) }); }
+  postproceso(t, fx);
+}
+
+window.frame = (t) => {
+  let e = P.escenas[P.escenas.length - 1];
+  for (const s of P.escenas) if (t < s._t0 + s.dur) { e = s; break; }
+  escena(e, t, t - e._t0);
+  return out.toDataURL('image/jpeg', .93);
+};
+window.portada = () => {   // imagen + título grande, sin efectos de movimiento
+  const pc = P.portada || {}, img = pc.img || P.escenas[P.escenas.length - 1].img;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  dibujarCover(IM[img], pc.zoom || 1.05, pc.cx ?? .5, pc.cy ?? .5);
+  const g = x.createLinearGradient(0, 0, 0, H * .45); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H * .45);
+  const textos = [{ s: pc.titulo || P.titulo || '', color: pc.color || '#ffd23e', y: pc.y ?? .16, tam: pc.tam || .16 }];
+  if (pc.subtitulo) textos.push({ s: pc.subtitulo, color: '#ffffff', y: (pc.y ?? .16) + .13, tam: .07 });
+  postproceso(0, { brillo: .35, tinte: pc.tinte, textos });
+  return out.toDataURL('image/jpeg', .95);
+};
+window.listo = true;
+</script>
+</body></html>
