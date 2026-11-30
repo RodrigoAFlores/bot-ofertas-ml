@@ -433,35 +433,6 @@
    "estado": "avisada"
   },
   {
-   "id": "ST2381980",
-   "tienda": "lider",
-   "nombre_tienda": "Líder",
-   "categoria_st": "Refrigeradores",
-   "url": "https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-658-Litros-GS66BPM/00880609618532",
-   "titulo": "LG GS66BPM",
-   "foto": "https://i5.walmartimages.cl/asr/9f9b5868-f97f-4cac-a3fc-dd17bc76501c.f13c902a5385798b761ff5047eb0ec77.jpeg",
-   "precio": 799990.0,
-   "precio_tarjeta": null,
-   "mejor_precio": 799990.0,
-   "comparado": [
-    {
-     "tienda": "Falabella",
-     "precio": 1019990.0
-    }
-   ],
-   "precio_anterior": 1019990.0,
-   "descuento_total": 22,
-   "baja_mes": 17,
-   "motivo": "22% más barato que en Falabella ($1.019.990) · bajó 17% en el último mes",
-   "vendedor": "Líder",
-   "resenas": 0,
-   "nota": null,
-   "puntaje_alerta": 42,
-   "hora": "10:20",
-   "visto": "2026-11-30T13:20:16+00:00",
-   "estado": "avisada"
-  },
-  {
    "id": "ST2382561",
    "tienda": "lider",
    "nombre_tienda": "Líder",
@@ -489,8 +460,66 @@
    "hora": "10:20",
    "visto": "2026-11-30T13:20:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381980",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Refrigeradores",
+   "url": "https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-658-Litros-GS66BPM/00880609618532",
+   "titulo": "LG GS66BPM",
+   "foto": "https://i5.walmartimages.cl/asr/9f9b5868-f97f-4cac-a3fc-dd17bc76501c.f13c902a5385798b761ff5047eb0ec77.jpeg",
+   "precio": 749990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 749990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 1019990.0
+    }
+   ],
+   "precio_anterior": 1019990.0,
+   "descuento_total": 26,
+   "baja_mes": 22,
+   "motivo": "26% más barato que en Falabella ($1.019.990) · bajó 22% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 51,
+   "hora": "12:40",
+   "visto": "2026-11-30T15:40:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381991",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A37-256-GB-5G-Awesome-Graygreen/00880609905638",
+   "titulo": "Samsung Galaxy A37 (A376 / 256 GB / 8 GB / Awesome Graygreen) [SM-A376BDGKLTL]",
+   "foto": "https://i5.walmartimages.cl/asr/8b446888-ebea-4227-9334-d887ac507c23.74b5915dd82231a714abbf38a5a05f8f.jpeg",
+   "precio": 429990.0,
+   "precio_tarjeta": 386991.0,
+   "mejor_precio": 386991.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 529990.0
+    }
+   ],
+   "precio_anterior": 529990.0,
+   "descuento_total": 27,
+   "baja_mes": 10,
+   "motivo": "27% más barato que en Falabella ($529.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 40,
+   "hora": "12:40",
+   "visto": "2026-11-30T15:40:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-30T13:20:16+00:00",
- "ultima_revision": "2026-11-30T15:00:23+00:00"
+ "ultima_comparacion": "2026-11-30T15:40:17+00:00",
+ "ultima_revision": "2026-11-30T15:40:17+00:00"
 }
