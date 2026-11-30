@@ -642,8 +642,37 @@
    "hora": "17:00",
    "visto": "2026-11-30T20:00:26+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2384964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Lily-2-Crema/00075375932471",
+   "titulo": "Garmin Lily 2 Sport - Cream Gold / Coconut",
+   "foto": "https://i5.walmartimages.cl/asr/be506050-f420-4e9c-a489-3ee054557cd6.38b5a13326ed63fce339ed96ec654cfa.jpeg",
+   "precio": 139990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 139990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 253712.0
+    }
+   ],
+   "precio_anterior": 253712.0,
+   "descuento_total": 45,
+   "baja_mes": 13,
+   "motivo": "45% más barato que en Mercado Libre ($253.712) · bajó 13% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 61,
+   "hora": "19:20",
+   "visto": "2026-11-30T22:20:16+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-30T20:00:26+00:00",
- "ultima_revision": "2026-11-30T21:50:15+00:00"
+ "ultima_comparacion": "2026-11-30T22:20:16+00:00",
+ "ultima_revision": "2026-11-30T22:20:16+00:00"
 }
