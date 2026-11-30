@@ -576,8 +576,74 @@
    "hora": "14:50",
    "visto": "2026-11-30T17:50:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382021",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-S26-256-GB-5G-Celeste/00880609784860",
+   "titulo": "Samsung Galaxy S26 (S942B / 256 GB / 12 GB / Sky Blue) [SM-S942BLBKLTL]",
+   "foto": "https://i5.walmartimages.cl/asr/f738359b-a7cb-47e5-a496-6eaf8d4771b3.080a746328051eb8d17f21eab5d19d08.jpeg",
+   "precio": 729990.0,
+   "precio_tarjeta": 656991.0,
+   "mejor_precio": 656991.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 999990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 1049990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 1109990.0
+    }
+   ],
+   "precio_anterior": 999990.0,
+   "descuento_total": 34,
+   "baja_mes": 15,
+   "motivo": "34% más barato que en Paris ($999.990) · bajó 15% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 58,
+   "hora": "17:00",
+   "visto": "2026-11-30T20:00:26+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 599990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Mercado Libre ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "17:00",
+   "visto": "2026-11-30T20:00:26+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-11-30T17:50:16+00:00",
- "ultima_revision": "2026-11-30T19:30:25+00:00"
+ "ultima_comparacion": "2026-11-30T20:00:26+00:00",
+ "ultima_revision": "2026-11-30T20:00:26+00:00"
 }
