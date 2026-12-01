@@ -571,8 +571,70 @@
    "hora": "15:00",
    "visto": "2026-12-01T18:00:33+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385079",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Galaxy-A08-LTE-128-GB-Green/00880609945127",
+   "titulo": "Samsung Galaxy A08 4G (A085 / 128 GB / 4 GB / Green)",
+   "foto": "https://i5.walmartimages.cl/asr/0c7df5f7-c065-4c1f-907e-1e38a162d01d.40544632b3552a6ac0390b212e442b9e.jpeg",
+   "precio": 159990.0,
+   "precio_tarjeta": 143991.0,
+   "mejor_precio": 143991.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 219990.0
+    }
+   ],
+   "precio_anterior": 219990.0,
+   "descuento_total": 35,
+   "baja_mes": 10,
+   "motivo": "35% más barato que en Falabella ($219.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "17:10",
+   "visto": "2026-12-01T20:10:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 120000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 120000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 40,
+   "baja_mes": 0,
+   "motivo": "40% más barato que en Falabella ($199.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 46,
+   "hora": "17:10",
+   "visto": "2026-12-01T20:10:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-01T18:00:33+00:00",
- "ultima_revision": "2026-12-01T19:40:15+00:00"
+ "ultima_comparacion": "2026-12-01T20:10:15+00:00",
+ "ultima_revision": "2026-12-01T20:10:15+00:00"
 }
