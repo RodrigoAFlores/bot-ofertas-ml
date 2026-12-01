@@ -439,8 +439,82 @@
    "hora": "10:10",
    "visto": "2026-12-01T13:10:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2384919",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-G67-Gris-4Gb-256Gb-Ds/00084049361677",
+   "titulo": "Motorola Moto G67 (256 GB / 4 GB / Arctic Seal) [PBAT0018CL]",
+   "foto": "https://i5.walmartimages.cl/asr/0def999e-1045-4cda-b13c-c09ce9448af7.c2a0c1e07839fa945540fdfd7e942ba3.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": 179991.0,
+   "mejor_precio": 179991.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 229990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 229990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 229990.0,
+   "descuento_total": 22,
+   "baja_mes": 20,
+   "motivo": "22% más barato que en Hites ($229.990) · bajó 20% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 57,
+   "hora": "12:40",
+   "visto": "2026-12-01T15:40:16+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382341",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-G67-Lima-4Gb-256Gb-Ds/00084049361678",
+   "titulo": "Motorola Moto G67 (256 GB / 4 GB / Nile) [PBAT0019CL]",
+   "foto": "https://i5.walmartimages.cl/asr/26ab39d4-4479-44c8-866d-4228d7bda14a.1074c1d3d3ccd85ab2b378e41128a802.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": 179991.0,
+   "mejor_precio": 179991.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 229990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 229990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 289990.0
+    }
+   ],
+   "precio_anterior": 229990.0,
+   "descuento_total": 22,
+   "baja_mes": 20,
+   "motivo": "22% más barato que en Hites ($229.990) · bajó 20% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 51,
+   "hora": "12:40",
+   "visto": "2026-12-01T15:40:16+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-01T13:10:17+00:00",
- "ultima_revision": "2026-12-01T15:00:23+00:00"
+ "ultima_comparacion": "2026-12-01T15:40:16+00:00",
+ "ultima_revision": "2026-12-01T15:40:16+00:00"
 }
