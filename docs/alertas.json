@@ -513,8 +513,66 @@
    "hora": "12:40",
    "visto": "2026-12-01T15:40:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2396707",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Gris/00084002326637",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Koala Gray) [PB2T0002CL]",
+   "foto": "https://i5.walmartimages.cl/asr/c5f6fcc0-29ae-4c3d-be91-bf26dbff50d1.834120d6baa85bf7da50059c13bdc8e3.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": 179991.0,
+   "mejor_precio": 179991.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 64,
+   "baja_mes": 18,
+   "motivo": "64% más barato que en Hites ($499.990) · bajó 18% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 85,
+   "hora": "15:00",
+   "visto": "2026-12-01T18:00:33+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": 179991.0,
+   "mejor_precio": 179991.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 64,
+   "baja_mes": 10,
+   "motivo": "64% más barato que en Hites ($499.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 77,
+   "hora": "15:00",
+   "visto": "2026-12-01T18:00:33+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-01T15:40:16+00:00",
- "ultima_revision": "2026-12-01T17:20:17+00:00"
+ "ultima_comparacion": "2026-12-01T18:00:33+00:00",
+ "ultima_revision": "2026-12-01T18:00:33+00:00"
 }
