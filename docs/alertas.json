@@ -547,8 +547,66 @@
    "hora": "12:20",
    "visto": "2026-12-02T15:20:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381991",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A37-256-GB-5G-Awesome-Graygreen/00880609905638",
+   "titulo": "Samsung Galaxy A37 (A376 / 256 GB / 8 GB / Awesome Graygreen) [SM-A376BDGKLTL]",
+   "foto": "https://i5.walmartimages.cl/asr/8b446888-ebea-4227-9334-d887ac507c23.74b5915dd82231a714abbf38a5a05f8f.jpeg",
+   "precio": 429990.0,
+   "precio_tarjeta": 386991.0,
+   "mejor_precio": 386991.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 529990.0
+    }
+   ],
+   "precio_anterior": 529990.0,
+   "descuento_total": 27,
+   "baja_mes": 10,
+   "motivo": "27% más barato que en Falabella ($529.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 40,
+   "hora": "14:50",
+   "visto": "2026-12-02T17:50:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2409638",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Apple-iPad-Pro-11-QHD-Chip-M5-12GB-256GB-WiFi-Negro/00019595039533",
+   "titulo": "Apple iPad Pro 11.0 2025 (Wi-Fi / 256 GB / Space Black / Glossy) [MDWK4CI/A]",
+   "foto": "https://i5.walmartimages.cl/asr/61f9828b-698b-447a-84da-c0b1d7053c0e.483691883f4c149732056db809dafb88.jpeg",
+   "precio": 1299990.0,
+   "precio_tarjeta": 999990.0,
+   "mejor_precio": 999990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 1559959.0
+    }
+   ],
+   "precio_anterior": 1559959.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Mercado Libre ($1.559.959)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 39,
+   "hora": "14:50",
+   "visto": "2026-12-02T17:50:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-02T15:20:19+00:00",
- "ultima_revision": "2026-12-02T17:20:16+00:00"
+ "ultima_comparacion": "2026-12-02T17:50:17+00:00",
+ "ultima_revision": "2026-12-02T17:50:17+00:00"
 }
