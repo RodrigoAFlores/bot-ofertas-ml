@@ -396,8 +396,97 @@
    "hora": "09:50",
    "visto": "2026-12-02T12:50:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL6800323",
+   "url": "https://www.falabella.com/falabella-cl/product/6800323/colchon-ortopedic-1-5-plazas-x-1-90mt-1-almohada-cubre-colchon-cic",
+   "titulo": "Colchón Ortopedic 1.5 Plazas X 1.90Mt + 1 Almohada + Cubre Colchón",
+   "marca": "CIC",
+   "precio": 119990,
+   "precio_anterior": 319990,
+   "precio_cmr": null,
+   "descuento_pct": 63,
+   "vendedor": "Falabella",
+   "nota": 4.6,
+   "resenas": 5063,
+   "foto": "https://media.falabella.com/falabellaCL/6800323_1/public",
+   "mas_vendido": false,
+   "puntaje": 590.7,
+   "busqueda": "colchon",
+   "mejor_precio": 119990,
+   "descuento_total": 63,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "63% de descuento",
+   "puntaje_alerta": 404.0,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-02T13:20:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2384964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Lily-2-Crema/00075375932471",
+   "titulo": "Garmin Lily 2 Sport - Cream Gold / Coconut",
+   "foto": "https://i5.walmartimages.cl/asr/be506050-f420-4e9c-a489-3ee054557cd6.38b5a13326ed63fce339ed96ec654cfa.jpeg",
+   "precio": 139990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 139990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 253712.0
+    }
+   ],
+   "precio_anterior": 253712.0,
+   "descuento_total": 45,
+   "baja_mes": 13,
+   "motivo": "45% más barato que en Mercado Libre ($253.712) · bajó 13% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 61,
+   "hora": "10:20",
+   "visto": "2026-12-02T13:20:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 120000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 120000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 40,
+   "baja_mes": 0,
+   "motivo": "40% más barato que en Falabella ($199.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 46,
+   "hora": "10:20",
+   "visto": "2026-12-02T13:20:18+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-02T11:00:29+00:00",
- "ultima_revision": "2026-12-02T12:50:16+00:00"
+ "ultima_comparacion": "2026-12-02T13:20:18+00:00",
+ "ultima_revision": "2026-12-02T13:20:18+00:00"
 }
