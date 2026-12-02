@@ -485,8 +485,70 @@
    "hora": "10:20",
    "visto": "2026-12-02T13:20:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381980",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Refrigeradores",
+   "url": "https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-658-Litros-GS66BPM/00880609618532",
+   "titulo": "LG GS66BPM",
+   "foto": "https://i5.walmartimages.cl/asr/9f9b5868-f97f-4cac-a3fc-dd17bc76501c.f13c902a5385798b761ff5047eb0ec77.jpeg",
+   "precio": 749990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 749990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 1019990.0
+    }
+   ],
+   "precio_anterior": 1019990.0,
+   "descuento_total": 26,
+   "baja_mes": 22,
+   "motivo": "26% más barato que en Falabella ($1.019.990) · bajó 22% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 51,
+   "hora": "12:20",
+   "visto": "2026-12-02T15:20:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385046",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Galaxy-A08-LTE-128-GB-Dark-Blue/00880609945140",
+   "titulo": "Samsung Galaxy A08 4G (A085 / 128 GB / 4 GB / Navy Blue)",
+   "foto": "https://i5.walmartimages.cl/asr/1c3edd2e-a66c-4b08-8e31-fba7ef476b88.dadf12abf5f8b44e46ddc574fff7233f.jpeg",
+   "precio": 159990.0,
+   "precio_tarjeta": 143991.0,
+   "mejor_precio": 143991.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 209990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 28,
+   "baja_mes": 10,
+   "motivo": "28% más barato que en Paris ($199.990) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 44,
+   "hora": "12:20",
+   "visto": "2026-12-02T15:20:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-02T13:20:18+00:00",
- "ultima_revision": "2026-12-02T14:40:16+00:00"
+ "ultima_comparacion": "2026-12-02T15:20:19+00:00",
+ "ultima_revision": "2026-12-02T15:20:19+00:00"
 }
