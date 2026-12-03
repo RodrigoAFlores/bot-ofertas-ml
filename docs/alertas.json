@@ -547,8 +547,74 @@
    "hora": "12:40",
    "visto": "2026-12-03T15:40:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/15965d08-3645-40ff-8efd-de1ecfa9e091.b98df0d4cad6dd5b8cb09bf6158e883d.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "14:50",
+   "visto": "2026-12-03T17:50:23+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Samsung-S10-Lite-10-9-WUXGA-Exynos-1380-6GB-128GB-WiFi-LTE-Gris/00880609767199",
+   "titulo": "Samsung Galaxy Tab S10 Lite (X400 / 128 GB / 6 GB / Gray) [SM-X400NZADCHO]",
+   "foto": "https://i5.walmartimages.cl/asr/d9a8b647-13d7-4f6a-a14c-3776a7134b67.6350392fdaf139138a04c3ca40bda78c.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": 229990.0,
+   "mejor_precio": 229990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 309990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 359990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 379990.0
+    }
+   ],
+   "precio_anterior": 309990.0,
+   "descuento_total": 26,
+   "baja_mes": 0,
+   "motivo": "26% más barato que en Mercado Libre ($309.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "14:50",
+   "visto": "2026-12-03T17:50:23+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-03T15:40:16+00:00",
- "ultima_revision": "2026-12-03T17:20:18+00:00"
+ "ultima_comparacion": "2026-12-03T17:50:23+00:00",
+ "ultima_revision": "2026-12-03T17:50:23+00:00"
 }
