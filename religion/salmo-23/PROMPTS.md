@@ -5,14 +5,30 @@ en formato **karaoke** (cada palabra se ilumina cuando la voz la dice).
 
 ## Cómo usarlos
 1. En Flow elige **imagen** y formato **vertical 9:16** (el 00 en 16:9).
-2. Genera primero el **00 (el pastor)** y úsalo como **ingrediente / referencia** en las imágenes donde aparece (02, 03, 05, 08, 10).
+2. Genera primero el **00 (el pastor)** y úsalo como **ingrediente / referencia** en las imágenes donde aparece (T, 02, 03, 05, 08, 10).
 3. Descarga y nombra las imágenes `00.png`, `01.png` … `10.png` y súbelas al chat (o un ZIP).
 4. Todas dejan el **tercio de abajo más tranquilo y oscuro**: ahí va la letra karaoke para que se lea bien.
+5. La imagen **T** es el **primer cuadro del video** (el título). Genérala con 2–3 variaciones y quédate con la más impactante:
+   el título lo escribo yo encima, con letras grandes doradas y brillo.
 
 Estilo común (ya va dentro de cada prompt): pintura cinematográfica cálida, luz dorada, ambiente de paz,
 paleta tierra, dorado y azul suave, sin texto.
 
 ---
+
+## T · Primer cuadro: el TÍTULO del video (para atrapar a la gente en YouTube)
+```
+Vertical 9:16 dramatic cinematic key art: the shepherd from the reference seen from behind, standing on the edge of a cliff above a dark stormy valley, holding a small lamb against his chest, a massive burst of golden heavenly light breaking through black storm clouds right in front of him, god rays spreading across the whole sky, strong contrast between deep darkness and brilliant gold, epic and emotional, the entire upper half of the image is sky and light left as empty space for a big title, the lower half darker, highly detailed, no text, no letters.
+```
+Él de espaldas al borde de un precipicio, con un corderito en brazos, y una explosión de luz dorada que rompe la tormenta.
+La mitad de arriba queda libre para el título.
+
+**Título en pantalla** (lo pongo yo con código, letras grandes doradas con brillo, entrada con destello y un leve acercamiento, ~1,5 s; el mismo cuadro sirve de miniatura para YouTube). Opciones:
+- **SI TIENES MIEDO, ESCUCHA ESTO** · *Salmo 23*
+- **EL SALMO MÁS PODEROSO DE LA BIBLIA**
+- **DIOS TE DICE ESTO HOY**
+
+Consejo para YouTube: pocas palabras (máximo 5–6), una palabra destacada en otro color (por ejemplo **MIEDO** en blanco y el resto dorado) y nada importante en la esquina de abajo a la derecha, donde YouTube pone la duración.
 
 ## 00 · Referencia del pastor (16:9)
 ```
