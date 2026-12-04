@@ -535,8 +535,74 @@
    "hora": "12:50",
    "visto": "2026-12-04T15:50:20+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381980",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Refrigeradores",
+   "url": "https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-658-Litros-GS66BPM/00880609618532",
+   "titulo": "LG GS66BPM",
+   "foto": "https://i5.walmartimages.cl/asr/9f9b5868-f97f-4cac-a3fc-dd17bc76501c.f13c902a5385798b761ff5047eb0ec77.jpeg",
+   "precio": 709990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 709990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 999990.0
+    }
+   ],
+   "precio_anterior": 999990.0,
+   "descuento_total": 29,
+   "baja_mes": 26,
+   "motivo": "29% más barato que en Falabella ($999.990) · bajó 26% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 58,
+   "hora": "15:10",
+   "visto": "2026-12-04T18:10:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385029",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Samsung-Galaxy-Tab-A11-8-7-WXGA-MediaTek-4GB-64GB-Gris/00880609784520",
+   "titulo": "Samsung Galaxy Tab A11 (X133 / 64 GB / 4 GB / Gray) [SM-X133NZAAL07]",
+   "foto": "https://i5.walmartimages.cl/asr/02bc0e16-0f63-4c7c-9dc4-36257b57eca2.c28bacf7989338a84054b551475916d3.jpeg",
+   "precio": 99990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 152915.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 179990.0
+    }
+   ],
+   "precio_anterior": 152915.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Mercado Libre ($152.915)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 44,
+   "hora": "15:10",
+   "visto": "2026-12-04T18:10:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-04T15:50:20+00:00",
- "ultima_revision": "2026-12-04T17:40:15+00:00"
+ "ultima_comparacion": "2026-12-04T18:10:15+00:00",
+ "ultima_revision": "2026-12-04T18:10:15+00:00"
 }
