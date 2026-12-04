@@ -473,8 +473,70 @@
    "hora": "10:20",
    "visto": "2026-12-04T13:20:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382265",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Oster-para-Frapp-con-licuadora-Bvstdc03b-052-Negro/00005389117141",
+   "titulo": "Oster BVSTDC03B-052",
+   "foto": "https://i5.walmartimages.cl/asr/a2268315-863d-4f36-8363-2a65c8d68ef5.4aea96311dceafb365a9b8e60d33487b.jpeg",
+   "precio": 64990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 64990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 97990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 99990.0
+    }
+   ],
+   "precio_anterior": 97990.0,
+   "descuento_total": 34,
+   "baja_mes": 29,
+   "motivo": "34% más barato que en Mercado Libre ($97.990) · bajó 29% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 69,
+   "hora": "12:50",
+   "visto": "2026-12-04T15:50:20+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396707",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Gris/00084002326637",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Koala Gray) [PB2T0002CL]",
+   "foto": "https://i5.walmartimages.cl/asr/c5f6fcc0-29ae-4c3d-be91-bf26dbff50d1.834120d6baa85bf7da50059c13bdc8e3.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "12:50",
+   "visto": "2026-12-04T15:50:20+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-04T13:20:16+00:00",
- "ultima_revision": "2026-12-04T15:10:16+00:00"
+ "ultima_comparacion": "2026-12-04T15:50:20+00:00",
+ "ultima_revision": "2026-12-04T15:50:20+00:00"
 }
