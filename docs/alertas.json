@@ -601,8 +601,66 @@
    "hora": "15:10",
    "visto": "2026-12-04T18:10:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 27,
+   "baja_mes": 3,
+   "motivo": "27% más barato que en Falabella ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 33,
+   "hora": "17:40",
+   "visto": "2026-12-04T20:40:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2397230",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Watch-S4-Negro/00694181271166",
+   "titulo": "Xiaomi Watch S4 - Rainbow",
+   "foto": "https://i5.walmartimages.cl/asr/3b229700-3c77-4c26-9e37-0aa2bb8c152b.12f0c99b54bbc8ebf471f5689bf7b70d.jpeg",
+   "precio": 115000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 115000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 159990.0
+    }
+   ],
+   "precio_anterior": 159990.0,
+   "descuento_total": 28,
+   "baja_mes": 0,
+   "motivo": "28% más barato que en Hites ($159.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 31,
+   "hora": "17:40",
+   "visto": "2026-12-04T20:40:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-04T18:10:15+00:00",
- "ultima_revision": "2026-12-04T20:00:23+00:00"
+ "ultima_comparacion": "2026-12-04T20:40:15+00:00",
+ "ultima_revision": "2026-12-04T20:40:15+00:00"
 }
