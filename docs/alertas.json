@@ -392,8 +392,93 @@
    "hora": "09:40",
    "visto": "2026-12-05T12:40:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL6800302",
+   "url": "https://www.falabella.com/falabella-cl/product/6800302/colchon-ortopedic-1-5-plazas-x-1-90mt-cic",
+   "titulo": "Colchón Ortopedic 1.5 Plazas x 1.90Mt",
+   "marca": "CIC",
+   "precio": 104990,
+   "precio_anterior": 249990,
+   "precio_cmr": null,
+   "descuento_pct": 58,
+   "vendedor": "Falabella",
+   "nota": 4.6,
+   "resenas": 5532,
+   "foto": "https://media.falabella.com/falabellaCL/6800302_1/public",
+   "mas_vendido": false,
+   "puntaje": 550.1,
+   "busqueda": "colchon",
+   "mejor_precio": 104990,
+   "descuento_total": 58,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "58% de descuento",
+   "puntaje_alerta": 375.6,
+   "otras_tiendas": null,
+   "hora": "10:10",
+   "visto": "2026-12-05T13:10:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:10",
+   "visto": "2026-12-05T13:10:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 574990.0
+    }
+   ],
+   "precio_anterior": 574990.0,
+   "descuento_total": 39,
+   "baja_mes": 0,
+   "motivo": "39% más barato que en Mercado Libre ($574.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "10:10",
+   "visto": "2026-12-05T13:10:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-05T11:00:30+00:00",
- "ultima_revision": "2026-12-05T12:40:14+00:00"
+ "ultima_comparacion": "2026-12-05T13:10:19+00:00",
+ "ultima_revision": "2026-12-05T13:10:19+00:00"
 }
