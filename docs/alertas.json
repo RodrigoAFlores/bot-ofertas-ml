@@ -593,8 +593,66 @@
    "hora": "14:50",
    "visto": "2026-12-05T17:50:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 27,
+   "baja_mes": 3,
+   "motivo": "27% más barato que en Falabella ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 33,
+   "hora": "17:10",
+   "visto": "2026-12-05T20:10:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2393408",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-32-HD-Smart-TV-Roku-C32v1hr-Caixun/00780467753029",
+   "titulo": "Caixun C32V1HR",
+   "foto": "https://i5.walmartimages.cl/asr/dabe065a-c4e5-4f72-a8db-d68a9cfdbd29.fe3c71dd6e854e17e23cc6d977d2a65c.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 119990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 169991.0
+    }
+   ],
+   "precio_anterior": 169991.0,
+   "descuento_total": 29,
+   "baja_mes": 0,
+   "motivo": "29% más barato que en Mercado Libre ($169.991)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 32,
+   "hora": "17:10",
+   "visto": "2026-12-05T20:10:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-05T17:50:15+00:00",
- "ultima_revision": "2026-12-05T19:40:13+00:00"
+ "ultima_comparacion": "2026-12-05T20:10:17+00:00",
+ "ultima_revision": "2026-12-05T20:10:17+00:00"
 }
