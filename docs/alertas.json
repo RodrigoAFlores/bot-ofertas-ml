@@ -577,8 +577,70 @@
    "hora": "15:10",
    "visto": "2026-12-06T18:10:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2397230",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Watch-S4-Negro/00694181271166",
+   "titulo": "Xiaomi Watch S4 - Rainbow",
+   "foto": "https://i5.walmartimages.cl/asr/3b229700-3c77-4c26-9e37-0aa2bb8c152b.12f0c99b54bbc8ebf471f5689bf7b70d.jpeg",
+   "precio": 115000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 115000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 159990.0
+    }
+   ],
+   "precio_anterior": 159990.0,
+   "descuento_total": 28,
+   "baja_mes": 0,
+   "motivo": "28% más barato que en Hites ($159.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 31,
+   "hora": "17:40",
+   "visto": "2026-12-06T20:40:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386632",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Air fryers",
+   "url": "https://www.lider.cl/ip/Freidora-de-aire-FA-400NG/00780733380005",
+   "titulo": "Sindelen FA-400NG",
+   "foto": "https://i5.walmartimages.cl/asr/43daab42-1584-4e89-8a07-26f8464a6b64.3316872a6bc9eed6341148ecba77404b.jpeg",
+   "precio": 29990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 29990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 39990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 39990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 25,
+   "baja_mes": 0,
+   "motivo": "25% más barato que en Hites ($39.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 31,
+   "hora": "17:40",
+   "visto": "2026-12-06T20:40:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-06T18:10:14+00:00",
- "ultima_revision": "2026-12-06T20:00:21+00:00"
+ "ultima_comparacion": "2026-12-06T20:40:14+00:00",
+ "ultima_revision": "2026-12-06T20:40:14+00:00"
 }
