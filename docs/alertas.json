@@ -383,8 +383,93 @@
    "hora": "09:50",
    "visto": "2026-12-07T12:50:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL16387911",
+   "url": "https://www.falabella.com/falabella-cl/product/16387911/colchon-new-ergo-t-1-5-plazas-rosen",
+   "titulo": "Colchón New Ergo T 1.5 Plazas",
+   "marca": "ROSEN",
+   "precio": 99990,
+   "precio_anterior": 219990,
+   "precio_cmr": null,
+   "descuento_pct": 55,
+   "vendedor": "Falabella",
+   "nota": 4.3,
+   "resenas": 3953,
+   "foto": "https://media.falabella.com/falabellaCL/16387911_1/public",
+   "mas_vendido": false,
+   "puntaje": 464.7,
+   "busqueda": "colchon",
+   "mejor_precio": 99990,
+   "descuento_total": 55,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "55% de descuento",
+   "puntaje_alerta": 343.0,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-07T13:20:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396707",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Gris/00084002326637",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Koala Gray) [PB2T0002CL]",
+   "foto": "https://i5.walmartimages.cl/asr/c5f6fcc0-29ae-4c3d-be91-bf26dbff50d1.834120d6baa85bf7da50059c13bdc8e3.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:20",
+   "visto": "2026-12-07T13:20:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:20",
+   "visto": "2026-12-07T13:20:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-07T11:00:22+00:00",
- "ultima_revision": "2026-12-07T12:50:14+00:00"
+ "ultima_comparacion": "2026-12-07T13:20:17+00:00",
+ "ultima_revision": "2026-12-07T13:20:17+00:00"
 }
