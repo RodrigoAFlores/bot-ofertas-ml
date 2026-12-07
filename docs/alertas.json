@@ -584,8 +584,70 @@
    "hora": "15:10",
    "visto": "2026-12-07T18:10:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382581",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Air fryers",
+   "url": "https://www.lider.cl/ip/Freidora-de-Aire-TH-AF18M-Negro/00780963970967",
+   "titulo": "Thomas TH-AF18M",
+   "foto": "https://i5.walmartimages.cl/asr/63734e3a-d595-4519-84a7-35abc260c31d.dfac339e810e2bd3d1b4b22891d6fb1c.jpeg",
+   "precio": 28990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 28990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 39990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 44990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 28,
+   "baja_mes": 0,
+   "motivo": "28% más barato que en Paris ($39.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "17:10",
+   "visto": "2026-12-07T20:10:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 27,
+   "baja_mes": 3,
+   "motivo": "27% más barato que en Falabella ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 33,
+   "hora": "17:10",
+   "visto": "2026-12-07T20:10:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-07T18:10:15+00:00",
- "ultima_revision": "2026-12-07T19:34:45+00:00"
+ "ultima_comparacion": "2026-12-07T20:10:17+00:00",
+ "ultima_revision": "2026-12-07T20:10:17+00:00"
 }
