@@ -468,8 +468,66 @@
    "hora": "10:20",
    "visto": "2026-12-07T13:20:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 599990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Mercado Libre ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "12:50",
+   "visto": "2026-12-07T15:50:21+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2393612",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-15-pro-256-GB-5G-Gris/00693255447027",
+   "titulo": "Xiaomi Redmi Note 15 Pro 5G (256 GB / 8 GB / Titanium)",
+   "foto": "https://i5.walmartimages.cl/asr/fd0ef6b4-b6d0-4b65-99e6-ce0d465c44e5.c6eb251d3387420ac7e1fc4426db0df1.jpeg",
+   "precio": 270000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 270000.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 369990.0
+    }
+   ],
+   "precio_anterior": 369990.0,
+   "descuento_total": 27,
+   "baja_mes": 13,
+   "motivo": "27% más barato que en Mercado Libre ($369.990) · bajó 13% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 43,
+   "hora": "12:50",
+   "visto": "2026-12-07T15:50:21+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-07T13:20:17+00:00",
- "ultima_revision": "2026-12-07T15:10:23+00:00"
+ "ultima_comparacion": "2026-12-07T15:50:21+00:00",
+ "ultima_revision": "2026-12-07T15:50:21+00:00"
 }
