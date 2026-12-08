@@ -143,8 +143,102 @@
    "hora": "08:00",
    "visto": "2026-12-08T11:00:27+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL113686054",
+   "url": "https://www.falabella.com/falabella-cl/product/113686054/colchon-emma-hybrid-premium-2-plazas-150x190",
+   "titulo": "Colchón Hybrid Premium 2 Plazas",
+   "marca": "EMMA",
+   "precio": 227990,
+   "precio_anterior": 724579,
+   "precio_cmr": null,
+   "descuento_pct": 69,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.4,
+   "resenas": 228,
+   "foto": "https://media.falabella.com/falabellaCL/113686059_01/public",
+   "mas_vendido": false,
+   "puntaje": 372.0,
+   "busqueda": "colchon",
+   "mejor_precio": 227990,
+   "descuento_total": 69,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "69% de descuento",
+   "puntaje_alerta": 295.4,
+   "otras_tiendas": null,
+   "hora": "08:40",
+   "visto": "2026-12-08T11:40:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL123889425",
+   "url": "https://www.falabella.com/falabella-cl/product/123889425/Monitor-Portatil-15.6-Full-Hd-Hdmi-Con-Parlante",
+   "titulo": "Monitor Portátil 15.6 Full Hd - Hdmi Con Parlante",
+   "marca": "ARZOPA",
+   "precio": 84990,
+   "precio_anterior": 199990,
+   "precio_cmr": 79990,
+   "descuento_pct": 58,
+   "vendedor": "Lernen",
+   "nota": 4.6,
+   "resenas": 87,
+   "foto": "https://media.falabella.com/falabellaCL/123889426_01/public",
+   "mas_vendido": false,
+   "puntaje": 270.8,
+   "busqueda": "monitor",
+   "mejor_precio": 79990,
+   "descuento_total": 60,
+   "extra_cmr": 6,
+   "baja_real": 0,
+   "motivo": "60% de descuento",
+   "puntaje_alerta": 241.2,
+   "otras_tiendas": null,
+   "hora": "08:40",
+   "visto": "2026-12-08T11:40:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FALprod101376266",
+   "url": "https://www.falabella.com/falabella-cl/product/prod101376266/Cafetera-Essenza-Mini-Nespresso",
+   "titulo": "Cafetera Essenza Mini",
+   "marca": "NESPRESSO",
+   "precio": 64990,
+   "precio_anterior": 149990,
+   "precio_cmr": null,
+   "descuento_pct": 57,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 120,
+   "foto": "https://media.falabella.com/falabellaCL/6061476_1/public",
+   "mas_vendido": false,
+   "puntaje": 294.6,
+   "busqueda": "cafetera",
+   "mejor_precio": 64990,
+   "descuento_total": 57,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 7% más barato que en Líder",
+   "puntaje_alerta": 241.1,
+   "otras_tiendas": [
+    {
+     "tienda": "Líder",
+     "precio": 69990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 74990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 79990.0
+    }
+   ],
+   "hora": "08:40",
+   "visto": "2026-12-08T11:40:14+00:00",
+   "estado": "avisada"
   }
  ],
  "ultima_comparacion": "2026-12-08T11:00:27+00:00",
- "ultima_revision": "2026-12-08T11:00:27+00:00"
+ "ultima_revision": "2026-12-08T11:40:14+00:00"
 }
