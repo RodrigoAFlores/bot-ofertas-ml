@@ -551,8 +551,66 @@
    "hora": "12:40",
    "visto": "2026-12-08T15:40:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2393612",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-15-pro-256-GB-5G-Gris/00693255447027",
+   "titulo": "Xiaomi Redmi Note 15 Pro 5G (256 GB / 8 GB / Titanium)",
+   "foto": "https://i5.walmartimages.cl/asr/fd0ef6b4-b6d0-4b65-99e6-ce0d465c44e5.c6eb251d3387420ac7e1fc4426db0df1.jpeg",
+   "precio": 270000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 270000.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 369990.0
+    }
+   ],
+   "precio_anterior": 369990.0,
+   "descuento_total": 27,
+   "baja_mes": 13,
+   "motivo": "27% más barato que en Mercado Libre ($369.990) · bajó 13% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 43,
+   "hora": "15:10",
+   "visto": "2026-12-08T18:10:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386450",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Huawei-MatePad-SE-11-FHD-Kirin-710A-8GB-128GB-Gris/00694210312537",
+   "titulo": "Huawei MatePad SE 11 (128 GB / 8 GB / Nebula Gray)",
+   "foto": "https://i5.walmartimages.cl/asr/2605dbd0-56dd-4620-8cc0-1b4dc3286bc8.82d876ded6eb113c9a22571a6c1cac65.jpeg",
+   "precio": 219990.0,
+   "precio_tarjeta": 199990.0,
+   "mejor_precio": 199990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 289990.0
+    }
+   ],
+   "precio_anterior": 289990.0,
+   "descuento_total": 31,
+   "baja_mes": 0,
+   "motivo": "31% más barato que en Hites ($289.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "15:10",
+   "visto": "2026-12-08T18:10:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-08T15:40:16+00:00",
- "ultima_revision": "2026-12-08T17:40:15+00:00"
+ "ultima_comparacion": "2026-12-08T18:10:17+00:00",
+ "ultima_revision": "2026-12-08T18:10:17+00:00"
 }
