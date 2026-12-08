@@ -493,8 +493,66 @@
    "hora": "10:20",
    "visto": "2026-12-08T13:20:22+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382629",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-MCM30-Negro/00790956945498",
+   "titulo": "Mademsa MCM30",
+   "foto": "https://i5.walmartimages.cl/asr/0a36eccf-6527-4023-b07f-76051ab98285.fa57df555318bd320058c8e277b91e4a.jpeg",
+   "precio": 27990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 27990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 49990.0
+    }
+   ],
+   "precio_anterior": 49990.0,
+   "descuento_total": 44,
+   "baja_mes": 0,
+   "motivo": "44% más barato que en Paris ($49.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 47,
+   "hora": "12:40",
+   "visto": "2026-12-08T15:40:16+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 599990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Mercado Libre ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "12:40",
+   "visto": "2026-12-08T15:40:16+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-08T13:20:22+00:00",
- "ultima_revision": "2026-12-08T15:10:15+00:00"
+ "ultima_comparacion": "2026-12-08T15:40:16+00:00",
+ "ultima_revision": "2026-12-08T15:40:16+00:00"
 }
