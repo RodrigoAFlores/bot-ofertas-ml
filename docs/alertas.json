@@ -600,8 +600,70 @@
    "hora": "15:00",
    "visto": "2026-12-09T18:00:23+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382211",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A57-256-GB-5G-Awesome-Icyblue/00880609905793",
+   "titulo": "Samsung Galaxy A57 (A576 / 256 GB / 8 GB / Awesome Icyblue) [SM-A576BLBFLTL]",
+   "foto": "https://i5.walmartimages.cl/asr/8d28e437-4177-4d4c-9351-adf2698a4dd4.183f46e16e9e7e5b8eeadd7b304902b8.jpeg",
+   "precio": 499990.0,
+   "precio_tarjeta": 399990.0,
+   "mejor_precio": 399990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 519990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 669990.0
+    }
+   ],
+   "precio_anterior": 519990.0,
+   "descuento_total": 23,
+   "baja_mes": 17,
+   "motivo": "23% más barato que en Ripley ($519.990) · bajó 17% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 46,
+   "hora": "17:10",
+   "visto": "2026-12-09T20:10:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382783",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Samsung-Galaxy-A57-256-GB-5G-Awesome-Lilac/00880609905719",
+   "titulo": "Samsung Galaxy A57 (A576 / 256 GB / 8 GB / Awesome Lilac) [SM-A576BZVFLTL]",
+   "foto": "https://i5.walmartimages.cl/asr/09d756ba-e768-4ae2-a83c-6fb239be36ba.e9444ec68e657de56ec5ffd6cb0d7e9a.jpeg",
+   "precio": 499990.0,
+   "precio_tarjeta": 399990.0,
+   "mejor_precio": 399990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 519990.0
+    }
+   ],
+   "precio_anterior": 519990.0,
+   "descuento_total": 23,
+   "baja_mes": 17,
+   "motivo": "23% más barato que en Ripley ($519.990) · bajó 17% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 43,
+   "hora": "17:10",
+   "visto": "2026-12-09T20:10:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-09T18:00:23+00:00",
- "ultima_revision": "2026-12-09T19:40:17+00:00"
+ "ultima_comparacion": "2026-12-09T20:10:17+00:00",
+ "ultima_revision": "2026-12-09T20:10:17+00:00"
 }
