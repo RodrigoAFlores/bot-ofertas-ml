@@ -395,8 +395,93 @@
    "hora": "09:50",
    "visto": "2026-12-09T12:50:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL138407024",
+   "url": "https://www.falabella.com/falabella-cl/product/138407024/Colchon-Zinus-2-Plazas-150x190x30cm-Espuma-y-Resortes-Pocket",
+   "titulo": "Colchón 2 Plazas 150x190x30cm Espuma y Resortes Pocket",
+   "marca": "ZINUS",
+   "precio": 164990,
+   "precio_anterior": 479990,
+   "precio_cmr": 154990,
+   "descuento_pct": 66,
+   "vendedor": "Zinus",
+   "nota": 4.6,
+   "resenas": 68,
+   "foto": "https://media.falabella.com/falabellaCL/138407025_01/public",
+   "mas_vendido": false,
+   "puntaje": 292.5,
+   "busqueda": "colchon",
+   "mejor_precio": 154990,
+   "descuento_total": 68,
+   "extra_cmr": 6,
+   "baja_real": 0,
+   "motivo": "68% de descuento",
+   "puntaje_alerta": 258.8,
+   "otras_tiendas": null,
+   "hora": "10:30",
+   "visto": "2026-12-09T13:30:24+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:30",
+   "visto": "2026-12-09T13:30:24+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382629",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-MCM30-Negro/00790956945498",
+   "titulo": "Mademsa MCM30",
+   "foto": "https://i5.walmartimages.cl/asr/0a36eccf-6527-4023-b07f-76051ab98285.fa57df555318bd320058c8e277b91e4a.jpeg",
+   "precio": 27990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 27990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 49990.0
+    }
+   ],
+   "precio_anterior": 49990.0,
+   "descuento_total": 44,
+   "baja_mes": 0,
+   "motivo": "44% más barato que en Paris ($49.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 47,
+   "hora": "10:30",
+   "visto": "2026-12-09T13:30:24+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-09T11:00:24+00:00",
- "ultima_revision": "2026-12-09T12:50:15+00:00"
+ "ultima_comparacion": "2026-12-09T13:30:24+00:00",
+ "ultima_revision": "2026-12-09T13:30:24+00:00"
 }
