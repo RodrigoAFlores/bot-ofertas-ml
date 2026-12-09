@@ -538,8 +538,70 @@
    "hora": "12:50",
    "visto": "2026-12-09T15:50:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2386450",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Huawei-MatePad-SE-11-FHD-Kirin-710A-8GB-128GB-Gris/00694210312537",
+   "titulo": "Huawei MatePad SE 11 (128 GB / 8 GB / Nebula Gray)",
+   "foto": "https://i5.walmartimages.cl/asr/2605dbd0-56dd-4620-8cc0-1b4dc3286bc8.82d876ded6eb113c9a22571a6c1cac65.jpeg",
+   "precio": 219990.0,
+   "precio_tarjeta": 199990.0,
+   "mejor_precio": 199990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 289990.0
+    }
+   ],
+   "precio_anterior": 289990.0,
+   "descuento_total": 31,
+   "baja_mes": 0,
+   "motivo": "31% más barato que en Hites ($289.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "15:00",
+   "visto": "2026-12-09T18:00:23+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382581",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Air fryers",
+   "url": "https://www.lider.cl/ip/Freidora-de-Aire-TH-AF18M-Negro/00780963970967",
+   "titulo": "Thomas TH-AF18M",
+   "foto": "https://i5.walmartimages.cl/asr/63734e3a-d595-4519-84a7-35abc260c31d.dfac339e810e2bd3d1b4b22891d6fb1c.jpeg",
+   "precio": 28990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 28990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 39990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 44990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 28,
+   "baja_mes": 0,
+   "motivo": "28% más barato que en Paris ($39.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "15:00",
+   "visto": "2026-12-09T18:00:23+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-09T15:50:14+00:00",
- "ultima_revision": "2026-12-09T17:30:19+00:00"
+ "ultima_comparacion": "2026-12-09T18:00:23+00:00",
+ "ultima_revision": "2026-12-09T18:00:23+00:00"
 }
