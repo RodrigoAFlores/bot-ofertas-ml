@@ -559,8 +559,66 @@
    "hora": "12:40",
    "visto": "2026-12-10T15:40:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 599990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Mercado Libre ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "14:59",
+   "visto": "2026-12-10T17:59:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382222",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-BVSTDC10SS-Negro/00005389114096",
+   "titulo": "Oster BVSTDC10SS",
+   "foto": "https://i5.walmartimages.cl/asr/25e12fad-be8e-48a3-aa77-14b570a4afa3.4f4465c793724c9d30a1b0dbc394627e.jpeg",
+   "precio": 29990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 29990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 39990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 25,
+   "baja_mes": 14,
+   "motivo": "25% más barato que en Mercado Libre ($39.990) · bajó 14% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "14:59",
+   "visto": "2026-12-10T17:59:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-10T15:40:18+00:00",
- "ultima_revision": "2026-12-10T17:20:16+00:00"
+ "ultima_comparacion": "2026-12-10T17:59:14+00:00",
+ "ultima_revision": "2026-12-10T17:59:14+00:00"
 }
