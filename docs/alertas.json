@@ -408,8 +408,93 @@
    "hora": "09:50",
    "visto": "2026-12-10T12:50:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL113686054",
+   "url": "https://www.falabella.com/falabella-cl/product/113686054/colchon-emma-hybrid-premium-2-plazas-150x190",
+   "titulo": "Colchón Hybrid Premium 2 Plazas",
+   "marca": "EMMA",
+   "precio": 227990,
+   "precio_anterior": 724579,
+   "precio_cmr": null,
+   "descuento_pct": 69,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.4,
+   "resenas": 229,
+   "foto": "https://media.falabella.com/falabellaCL/113686059_01/public",
+   "mas_vendido": false,
+   "puntaje": 371.1,
+   "busqueda": "colchon",
+   "mejor_precio": 227990,
+   "descuento_total": 69,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "69% de descuento",
+   "puntaje_alerta": 295.6,
+   "otras_tiendas": null,
+   "hora": "10:30",
+   "visto": "2026-12-10T13:30:24+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:30",
+   "visto": "2026-12-10T13:30:24+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381842",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Air fryers",
+   "url": "https://www.lider.cl/ip/Freidora-de-Aire-Widemax-d-gital-8-5-litros-Mf-tn85dbk-Negro/00693671833868",
+   "titulo": "Midea MF-TN85DBK",
+   "foto": "https://i5.walmartimages.cl/asr/3a4d00ce-1f5f-4606-8a3f-4c6418d3e7b8.9b92c2457d5b34a23073012eaf2c99c9.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 139990.0
+    }
+   ],
+   "precio_anterior": 139990.0,
+   "descuento_total": 50,
+   "baja_mes": 0,
+   "motivo": "50% más barato que en Paris ($139.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 53,
+   "hora": "10:30",
+   "visto": "2026-12-10T13:30:24+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-10T11:00:22+00:00",
- "ultima_revision": "2026-12-10T12:50:17+00:00"
+ "ultima_comparacion": "2026-12-10T13:30:24+00:00",
+ "ultima_revision": "2026-12-10T13:30:24+00:00"
 }
