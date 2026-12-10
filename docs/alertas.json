@@ -314,8 +314,102 @@
    "hora": "09:20",
    "visto": "2026-12-10T12:20:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FALprod89794923",
+   "url": "https://www.falabella.com/falabella-cl/product/prod89794923/colchon-art-4-rosen-2-plazas-rosen",
+   "titulo": "Colchón Art 4 2 Plazas",
+   "marca": "ROSEN",
+   "precio": 319990,
+   "precio_anterior": 549990,
+   "precio_cmr": 269990,
+   "descuento_pct": 42,
+   "vendedor": "Falabella",
+   "nota": 4.7,
+   "resenas": 336,
+   "foto": "https://media.falabella.com/falabellaCL/3379619_1/public",
+   "mas_vendido": false,
+   "puntaje": 262.5,
+   "busqueda": "colchon",
+   "mejor_precio": 269990,
+   "descuento_total": 51,
+   "extra_cmr": 16,
+   "baja_real": 0,
+   "motivo": "con CMR baja 16% extra",
+   "puntaje_alerta": 304.1,
+   "otras_tiendas": null,
+   "hora": "09:50",
+   "visto": "2026-12-10T12:50:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FALprod101376266",
+   "url": "https://www.falabella.com/falabella-cl/product/prod101376266/Cafetera-Essenza-Mini-Nespresso",
+   "titulo": "Cafetera Essenza Mini",
+   "marca": "NESPRESSO",
+   "precio": 64990,
+   "precio_anterior": 149990,
+   "precio_cmr": null,
+   "descuento_pct": 57,
+   "vendedor": "Falabella",
+   "nota": 4.7,
+   "resenas": 125,
+   "foto": "https://media.falabella.com/falabellaCL/6061476_1/public",
+   "mas_vendido": false,
+   "puntaje": 293.2,
+   "busqueda": "cafetera",
+   "mejor_precio": 64990,
+   "descuento_total": 57,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 7% más barato que en Líder",
+   "puntaje_alerta": 242.6,
+   "otras_tiendas": [
+    {
+     "tienda": "Líder",
+     "precio": 69990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 74990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 79990.0
+    }
+   ],
+   "hora": "09:50",
+   "visto": "2026-12-10T12:50:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL140694635",
+   "url": "https://www.falabella.com/falabella-cl/product/140694635/Monitor-Portatil-15.6-Full-Hd-Hdmi-Con-Parlante-A1-Gamut",
+   "titulo": "Monitor Portátil S1 - 15.6",
+   "marca": "ARZOPA",
+   "precio": 79990,
+   "precio_anterior": 199990,
+   "precio_cmr": 74990,
+   "descuento_pct": 60,
+   "vendedor": "Lernen",
+   "nota": 4.9,
+   "resenas": 43,
+   "foto": "https://media.falabella.com/falabellaCL/140694636_01/public",
+   "mas_vendido": false,
+   "puntaje": 253.1,
+   "busqueda": "monitor",
+   "mejor_precio": 74990,
+   "descuento_total": 63,
+   "extra_cmr": 6,
+   "baja_real": 0,
+   "motivo": "63% de descuento",
+   "puntaje_alerta": 221.5,
+   "otras_tiendas": null,
+   "hora": "09:50",
+   "visto": "2026-12-10T12:50:17+00:00",
+   "estado": "avisada"
   }
  ],
  "ultima_comparacion": "2026-12-10T11:00:22+00:00",
- "ultima_revision": "2026-12-10T12:20:16+00:00"
+ "ultima_revision": "2026-12-10T12:50:17+00:00"
 }
