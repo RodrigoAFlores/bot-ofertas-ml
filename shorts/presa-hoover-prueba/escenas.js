@@ -8,7 +8,7 @@ Object.assign(C, {
 const EMOJIS = "🔥❄️🧱🔍✔🌡️";
 
 // ---------- proyector 3D ----------
-const F3 = 2300;
+const F3 = 2600;
 let CAM3 = { yaw: 0, pitch: 0.35, dist: 2200, tx: 0, ty: 230, tz: -100 };
 const LUZ = (() => { const v = [-0.55, 0.75, -0.45], n = Math.hypot(...v); return v.map((a) => a / n); })();
 function aVista(p) {
@@ -147,16 +147,17 @@ function caja(c, x0, x1, y0, y1, z0, z1, base) {
     }
   }
 }
-function central(c) {
-  caja(c, -330, -40, 0, 95, -360, -250, [236, 226, 206]);
-  caja(c, 40, 330, 0, 95, -360, -250, [236, 226, 206]);
+function central(c, k = 1) {
+  if (k <= 0.02) return;
+  caja(c, -330, -40, 0, 95 * k, -360, -250, [236, 226, 206]);
+  caja(c, 40, 330, 0, 95 * k, -360, -250, [236, 226, 206]);
 }
 
 // ---------- presa ----------
 function presa(c, t) {
   const cam = posCam(), caras = [];
   for (let i = 0; i < NCOL; i++) for (let j = 0; j < NLIFT; j++) {
-    const tb = tVaciado(i, j), p = (t - tb) / 0.3; if (p <= 0) continue;
+    const tb = tVaciado(i, j); let p = (t - tb) / 0.3; if (i === 4 && j === 0) { if (t < 0) continue; p = 1; } if (p <= 0) continue;
     let desp = [0, (1 - rebote(p)) * 140, 0], alfa = clamp(p * 3, 0, 1);
     if (QUITADAS.includes(i) && t > CORTE) { // ABERTURA: el bloque sale hacia la cámara y desaparece
       const q = (t - CORTE - j * 0.025) / 0.55;
@@ -185,12 +186,12 @@ function presa(c, t) {
   }
 }
 // en la cara cortada se ven los tubos (circulitos) por dentro del concreto
-function seccionTubos(c, pts, t) {
+function seccionTubos(c, pts, t, k = 1) {
   const a = clamp((t - CORTE - 0.2) / 0.3, 0, 1);
   const bil = (u, v) => { const p = (k) => lerp(lerp(pts[0][k], pts[1][k], u), lerp(pts[3][k], pts[2][k], u), v); return [p(0), p(1), p(2)]; };
   for (const u of [0.25, 0.5, 0.75]) for (const v of [0.3, 0.75]) {
     const vv = aVista(bil(u, v)); if (vv[2] < 60) continue;
-    const [x, y] = aPantalla(vv), r = Math.max(3, 4200 / vv[2]) * a;
+    const [x, y] = aPantalla(vv), r = Math.max(3, 4200 / vv[2]) * a * k;
     c.fillStyle = "#123a5c"; c.beginPath(); c.arc(x, y, r * 1.25, 0, 7); c.fill();
     c.fillStyle = C.tubo; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
     c.fillStyle = "rgba(255,255,255,0.8)"; c.beginPath(); c.arc(x - r * 0.3, y - r * 0.3, r * 0.3, 0, 7); c.fill();
@@ -253,50 +254,87 @@ function termometro(c, t) {
 }
 
 // ---------- escena única de prueba ----------
-function escena1(c, t) {
-  // cámara: órbita + acercamiento al corte + leve alejamiento
-  const p1 = salida(t / 2.0), p2 = suave((t - CORTE) / 1.6), p3 = salida((t - 3.75) / 1.1);
+// ---------- bloque de ejemplo que gira y luego se coloca ----------
+const DESF = 2.6; // segundos de la intro del bloque antes de construir la presa
+function bloqueSuelto(c, t, pos, rotY, rotX, esc) {
+  const b = bloqueCaras(4, 0, [0, 0, 0]);
+  const todos = Object.values(b.caras).flat(), c0 = todos.reduce((a, q) => [a[0] + q[0] / todos.length, a[1] + q[1] / todos.length, a[2] + q[2] / todos.length], [0, 0, 0]);
+  const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx2 = Math.sin(rotX);
+  const tf = (q) => { let [x, y, z] = sub3(q, c0).map((v) => v * esc); [x, z] = [x * cy - z * sy, x * sy + z * cy]; [y, z] = [y * cx - z * sx2, y * sx2 + z * cx]; return [pos[0] + x, pos[1] + y, pos[2] + z]; };
+  const cam = posCam(), caras = [];
+  for (const [nom, pts0] of Object.entries(b.caras)) {
+    const pts = pts0.map(tf), fc = pts.reduce((a, q) => [a[0] + q[0] / 4, a[1] + q[1] / 4, a[2] + q[2] / 4], [0, 0, 0]);
+    let n = norma(cruz(sub3(pts[1], pts[0]), sub3(pts[3], pts[0])));
+    if (punto(n, sub3(fc, pos)) < 0) n = n.map((v) => -v);
+    if (punto(n, sub3(cam, fc)) <= 0) continue;
+    const luz = 0.55 + 0.5 * Math.max(0, punto(n, LUZ));
+    const col = mezcla(C.concreto, C.caliente, 0.85).map((v, k) => v * lerp(luz, 1.05, 0.35) + (k === 0 ? 30 : 0));
+    caras.push({ z: aVista(fc)[2], pts, col: rgb(col), lado: nom.startsWith("lado") });
+  }
+  caras.sort((a, b) => b.z - a.z);
+  for (const f of caras) { poli3(c, f.pts, f.col, "rgba(90,60,40,0.7)", 3); if (f.lado) seccionTubos(c, f.pts, CORTE + 1, 1.8 * esc); }
+  // vapor del bloque caliente
+  const [x, y] = aPantalla(aVista([pos[0], pos[1] + 50 * esc, pos[2]])), r = rnd(4);
+  for (let k = 0; k < 6; k++) { const fase = (t * 0.8 + r()) % 1; c.fillStyle = `rgba(255,255,255,${0.45 * Math.sin(fase * Math.PI)})`; c.beginPath(); c.arc(x + (r() - 0.5) * 160 + Math.sin(fase * 5 + k) * 20, y - fase * 260, 18 + fase * 40, 0, 7); c.fill(); }
+}
+
+function escena1(c, T) {
+  const t = T - DESF; // tiempo de la construcción (la intro va antes, con t negativo)
+  // posición del bloque: flota girando, vuela y se encaja en su lugar (t = 0)
+  const [a0, a1] = angCol(4), ranura = ptPresa((a0 + a1) / 2, ALTO_LIFT / 2, 0.5);
+  const flota = [ranura[0], ranura[1] + 300 + Math.sin(T * 2.2) * 14, ranura[2] - 260];
+  const pv = clamp((T - 1.95) / 0.65, 0, 1), vuelo = entrada(pv);
+  const posB = [lerp(flota[0], ranura[0], vuelo), lerp(flota[1], ranura[1], vuelo) + Math.sin(pv * Math.PI) * 120, lerp(flota[2], ranura[2], vuelo)];
+  // cámara: de cerca al bloque → presa completa y grande → acercamiento al corte → leve alejamiento
+  const p0 = suave((T - 2.0) / 1.9), p2 = suave((t - CORTE) / 1.6), p3 = salida((t - 3.75) / 1.1);
+  const objB = [posB[0] * 0.5, posB[1], posB[2]], objP = [0, 250, -110];
   CAM3 = {
-    yaw: lerp(lerp(-0.75, -0.28, p1), 0.18, p2) + 0.1 * p3,
-    pitch: lerp(lerp(0.85, 0.62, p1), 0.5, p2) + 0.06 * p3,
-    dist: lerp(lerp(lerp(3600, 2500, p1), 1500, p2), 2000, p3),
-    tx: 0, ty: lerp(lerp(250, 240, p1), 265, p2), tz: lerp(-110, -40, p2),
+    yaw: lerp(lerp(-0.35 + T * 0.04, -0.3, p0), 0.18, p2) + 0.1 * p3,
+    pitch: lerp(lerp(0.4, 0.5, p0), 0.42, p2) + 0.05 * p3,
+    dist: lerp(lerp(lerp(1500, 1250, salida(T / 1.9)), 2150, p0), 1350, p2) + 380 * p3,
+    tx: lerp(objB[0], objP[0], p0), ty: lerp(lerp(objB[1], objP[1], p0), 265, p2), tz: lerp(lerp(objB[2], objP[2], p0), -40, p2),
   };
-  const sac = sacudida(t - CORTE, 26);
+  const sac = sacudida(t - CORTE, 26) + sacudida(t, 18);
   c.save(); c.translate(sac, -sac * 0.6);
-  cielo(c); canon(c); rio(c, t); presa(c, t); central(c); tubos(c, t); vapor(c, t);
+  cielo(c); canon(c); rio(c, T);
+  if (t >= 0) presa(c, t); else bloqueSuelto(c, T, posB, (1 - salida(pv)) * (T * 2.6 + 0.6), (1 - salida(pv)) * 0.35, lerp(1.9, 1, salida(pv)));
+  if (t >= 0) central(c, salida(t / 0.7)); if (t >= 0) { tubos(c, t); vapor(c, t); }
   c.restore();
-  // brillo frío cuando se enfría
-  const fr = ventana(t, 3.0, 4.4, 0.5, 0.6) * 0.18; if (fr > 0) destello(c, fr, "170,220,255");
-  termometro(c, t);
+  if (t >= 0) { const fr = ventana(t, 3.0, 4.4, 0.5, 0.6) * 0.18; if (fr > 0) destello(c, fr, "170,220,255"); termometro(c, t); }
   vineta(c, 0.4);
   // textos
-  if (t < CORTE) titulo(c, ["125 AÑOS", "ENFRIÁNDOSE 🔥"], 290, 0.25, t, 128);
-  else titulo(c, ["900 KM", "DE TUBOS ❄️"], 290, CORTE + 0.12, t, 128, ["#ffffff", "#8fe0ff"]);
-  if (t > 0.95 && t < CORTE) etiqueta(c, "🧱 HECHA EN BLOQUES", 540, 1640, t, 0.95);
+  if (t < -0.1) {
+    titulo(c, ["UN SOLO", "BLOQUE 🧱"], 290, 0.25, T, 128);
+    if (T > 0.8) etiqueta(c, "🔥 CONCRETO CALIENTE", 540, 1640, T, 0.8);
+  } else if (t < CORTE) {
+    titulo(c, ["125 AÑOS", "ENFRIÁNDOSE 🔥"], 290, 0.25, t, 128);
+    if (t > 0.6) etiqueta(c, "🧱 HECHA EN BLOQUES", 540, 1640, t, 0.6);
+  } else titulo(c, ["900 KM", "DE TUBOS ❄️"], 290, CORTE + 0.12, t, 128, ["#ffffff", "#8fe0ff"]);
   if (t > 2.35 && t < 3.0) etiqueta(c, "🔍 POR DENTRO", 540, 1640, t, 2.35);
   if (t > 3.0 && t < 4.05) etiqueta(c, "❄️ AGUA HELADA", 540, 1640, t, 3.0, "#ffffff", "#1f6fb8");
   if (t > 4.05) {
     etiqueta(c, "✔ LISTO EN 1935", 540, 1640, t, 4.05, "#ffffff", C.verde, 66);
     const r = rnd(5); for (let i = 0; i < 8; i++) { const q = clamp((t - 4.05) / 0.7, 0, 1); estrellita(c, 540 + (r() - 0.5) * 620 * salida(q), 1620 + (r() - 0.5) * 220 * salida(q), 26 * (1 - q), q * 4); }
   }
-  // apertura desde negro, destello del corte y cierre
-  destello(c, 1 - t / 0.45, "0,0,0");
+  destello(c, 1 - T / 0.45, "0,0,0");
+  if (t >= 0) destello(c, 0.6 - t / 0.25);
   if (t >= CORTE) destello(c, 1 - (t - CORTE) / 0.18);
-  destello(c, (t - (DUR[0] - 0.3)) / 0.3, "0,0,0");
+  destello(c, (T - (DUR[0] - 0.3)) / 0.3, "0,0,0");
 }
 const ESC = [escena1];
 
 function eventos() {
   EVENTOS = [];
+  const D = DESF;
   const pops = (t0, lineas) => { let k = 0; for (const l of lineas) for (const g of seg.segment(l)) if (g.segment.trim()) ev(t0 + k++ * 0.035, "pop"); else k++; };
-  ev(0.05, "whoosh");
-  pops(0.25, ["125 AÑOS", "ENFRIÁNDOSE 🔥"]);
-  for (let j = 0; j < NLIFT; j++) ev(0.3 + j * 0.16, "toc");
-  ev(0.95, "check");
-  ev(CORTE - 0.05, "crack"); ev(CORTE, "flash"); ev(CORTE + 0.05, "golpe"); ev(CORTE + 0.15, "whoosh");
-  pops(CORTE + 0.12, ["900 KM", "DE TUBOS ❄️"]);
-  ev(2.35, "check"); ev(3.0, "brillo"); ev(3.0, "check");
-  ev(4.05, "ding"); ev(4.1, "brillo");
+  ev(0.05, "whoosh"); pops(0.25, ["UN SOLO", "BLOQUE 🧱"]); ev(0.8, "check");
+  ev(1.95, "swish"); ev(D - 0.02, "golpe"); ev(D, "toc");
+  pops(D + 0.25, ["125 AÑOS", "ENFRIÁNDOSE 🔥"]);
+  for (let j = 0; j < NLIFT; j++) ev(D + 0.3 + j * 0.16, "toc");
+  ev(D + 0.6, "check");
+  ev(D + CORTE - 0.05, "crack"); ev(D + CORTE, "flash"); ev(D + CORTE + 0.05, "golpe"); ev(D + CORTE + 0.15, "whoosh");
+  pops(D + CORTE + 0.12, ["900 KM", "DE TUBOS ❄️"]);
+  ev(D + 2.35, "check"); ev(D + 3.0, "brillo"); ev(D + 3.0, "check");
+  ev(D + 4.05, "ding"); ev(D + 4.1, "brillo");
   return EVENTOS;
 }
