@@ -574,8 +574,70 @@
    "hora": "15:20",
    "visto": "2026-12-11T18:20:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382222",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-BVSTDC10SS-Negro/00005389114096",
+   "titulo": "Oster BVSTDC10SS",
+   "foto": "https://i5.walmartimages.cl/asr/25e12fad-be8e-48a3-aa77-14b570a4afa3.4f4465c793724c9d30a1b0dbc394627e.jpeg",
+   "precio": 29990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 29990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 39990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 25,
+   "baja_mes": 14,
+   "motivo": "25% más barato que en Mercado Libre ($39.990) · bajó 14% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "17:50",
+   "visto": "2026-12-11T20:50:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 139990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 139990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 30,
+   "baja_mes": 0,
+   "motivo": "30% más barato que en Falabella ($199.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 36,
+   "hora": "17:50",
+   "visto": "2026-12-11T20:50:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-11T18:20:16+00:00",
- "ultima_revision": "2026-12-11T20:20:12+00:00"
+ "ultima_comparacion": "2026-12-11T20:50:14+00:00",
+ "ultima_revision": "2026-12-11T20:50:14+00:00"
 }
