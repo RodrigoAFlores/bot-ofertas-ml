@@ -458,8 +458,66 @@
    "hora": "10:30",
    "visto": "2026-12-11T13:30:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2391830",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Garmin-Forerunner-265S-Music-Negro/00075375931374",
+   "titulo": "Garmin Forerunner 265s 42mm - Black [010-02810-13]",
+   "foto": "https://i5.walmartimages.cl/asr/8804667d-694a-4f51-a7ef-a477e8c643db.afc4c36a74300de28062f2a7b552635d.jpeg",
+   "precio": 349990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 349990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 599990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Mercado Libre ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "12:50",
+   "visto": "2026-12-11T15:50:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "12:50",
+   "visto": "2026-12-11T15:50:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-11T13:30:19+00:00",
- "ultima_revision": "2026-12-11T15:10:21+00:00"
+ "ultima_comparacion": "2026-12-11T15:50:14+00:00",
+ "ultima_revision": "2026-12-11T15:50:14+00:00"
 }
