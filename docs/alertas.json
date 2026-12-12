@@ -493,8 +493,66 @@
    "hora": "10:20",
    "visto": "2026-12-12T13:20:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382629",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-MCM30-Negro/00790956945498",
+   "titulo": "Mademsa MCM30",
+   "foto": "https://i5.walmartimages.cl/asr/0a36eccf-6527-4023-b07f-76051ab98285.fa57df555318bd320058c8e277b91e4a.jpeg",
+   "precio": 27990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 27990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 49990.0
+    }
+   ],
+   "precio_anterior": 49990.0,
+   "descuento_total": 44,
+   "baja_mes": 0,
+   "motivo": "44% más barato que en Paris ($49.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 47,
+   "hora": "12:50",
+   "visto": "2026-12-12T15:50:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428670",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smart-Band-11-Negro/00693255440071",
+   "titulo": "Xiaomi Smart Band 11 - Midnight Black",
+   "foto": "https://i5.walmartimages.cl/asr/a561173e-8239-4b6a-9f8e-a11c097bca88.caed5665365921791a1bdcd1dad91f09.jpeg",
+   "precio": 29990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 29990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 52990.0
+    }
+   ],
+   "precio_anterior": 52990.0,
+   "descuento_total": 43,
+   "baja_mes": 0,
+   "motivo": "43% más barato que en Paris ($52.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 46,
+   "hora": "12:50",
+   "visto": "2026-12-12T15:50:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-12T13:20:14+00:00",
- "ultima_revision": "2026-12-12T15:20:13+00:00"
+ "ultima_comparacion": "2026-12-12T15:50:15+00:00",
+ "ultima_revision": "2026-12-12T15:50:15+00:00"
 }
