@@ -408,8 +408,93 @@
    "hora": "09:40",
    "visto": "2026-12-12T12:40:14+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL135128670",
+   "url": "https://www.falabella.com/falabella-cl/product/135128670/colchon-emma-confort-premium-2-plazas-plus",
+   "titulo": "Colchón Confort Premium 2 Plazas Plus",
+   "marca": "EMMA",
+   "precio": 214990,
+   "precio_anterior": 624969,
+   "precio_cmr": 204990,
+   "descuento_pct": 66,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.1,
+   "resenas": 87,
+   "foto": "https://media.falabella.com/falabellaCL/135128944_01/public",
+   "mas_vendido": false,
+   "puntaje": 270.6,
+   "busqueda": "colchon",
+   "mejor_precio": 204990,
+   "descuento_total": 67,
+   "extra_cmr": 5,
+   "baja_real": 0,
+   "motivo": "67% de descuento",
+   "puntaje_alerta": 263.1,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-12T13:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396707",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Gris/00084002326637",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Koala Gray) [PB2T0002CL]",
+   "foto": "https://i5.walmartimages.cl/asr/c5f6fcc0-29ae-4c3d-be91-bf26dbff50d1.834120d6baa85bf7da50059c13bdc8e3.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:20",
+   "visto": "2026-12-12T13:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2396723",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Naranjo/00084002326638",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Peach Fuzz)",
+   "foto": "https://i5.walmartimages.cl/asr/95352ece-2aed-45e6-9abd-7c7cf3542382.abb358c16f91859a3dc33b2dc0e8e269.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "10:20",
+   "visto": "2026-12-12T13:20:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-12T11:00:21+00:00",
- "ultima_revision": "2026-12-12T12:40:14+00:00"
+ "ultima_comparacion": "2026-12-12T13:20:14+00:00",
+ "ultima_revision": "2026-12-12T13:20:14+00:00"
 }
