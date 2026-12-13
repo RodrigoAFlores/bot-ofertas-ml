@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-12",
- "generado": "2026-12-12T03:01:09+00:00",
- "revisados": 506,
+ "fecha": "2026-12-13",
+ "generado": "2026-12-13T03:01:04+00:00",
+ "revisados": 499,
  "candidatas": [
   {
    "id": "FAL6800305",
@@ -65,7 +65,7 @@
    "descuento_pct": 35,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 30304,
+   "resenas": 30306,
    "foto": "https://media.falabella.com/falabellaCL/17354685_1/public",
    "mas_vendido": false,
    "puntaje": 435.8,
@@ -82,7 +82,7 @@
    "descuento_pct": 37,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 16994,
+   "resenas": 16997,
    "foto": "https://media.falabella.com/falabellaCL/17354674_1/public",
    "mas_vendido": false,
    "puntaje": 424.1,
@@ -106,23 +106,6 @@
    "busqueda": "perfume"
   },
   {
-   "id": "FAL80760606",
-   "url": "https://www.falabella.com/falabella-cl/product/80760606/runfalcon-5-zapatilla-indoor-hombre-negro-adidas",
-   "titulo": "Runfalcon 5 Zapatilla Indoor Hombre Negro",
-   "marca": "ADIDAS",
-   "precio": 29990,
-   "precio_anterior": 59990,
-   "precio_cmr": null,
-   "descuento_pct": 50,
-   "vendedor": "Falabella",
-   "nota": 4.7,
-   "resenas": 909,
-   "foto": "https://media.falabella.com/falabellaCL/80760720_1/public",
-   "mas_vendido": false,
-   "puntaje": 371.9,
-   "busqueda": "zapatillas"
-  },
-  {
    "id": "FAL149157492",
    "url": "https://www.falabella.com/falabella-cl/product/149157492/audifonos-inalambricos-bluetooth-sleve-pulse-anc-2gen",
    "titulo": "Audifonos Inalambricos Bluetooth Pulse ANC 2Gen",
@@ -133,10 +116,10 @@
    "descuento_pct": 71,
    "vendedor": "Sleve Mobile",
    "nota": 4.6,
-   "resenas": 146,
-   "foto": "https://media.falabella.com/falabellaCL/149157496_01/public",
+   "resenas": 137,
+   "foto": "https://media.falabella.com/falabellaCL/149157495_01/public",
    "mas_vendido": false,
-   "puntaje": 368.4,
+   "puntaje": 362.7,
    "busqueda": "audifonos"
   },
   {
@@ -150,10 +133,10 @@
    "descuento_pct": 40,
    "vendedor": "Orro Home",
    "nota": 4.7,
-   "resenas": 2167,
+   "resenas": 2169,
    "foto": "https://media.falabella.com/falabellaCL/142432876_01/public",
    "mas_vendido": false,
-   "puntaje": 338.9,
+   "puntaje": 339.0,
    "busqueda": "audifonos"
   },
   {
@@ -167,10 +150,10 @@
    "descuento_pct": 50,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 399,
+   "resenas": 400,
    "foto": "https://media.falabella.com/falabellaCL/883403538_1/public",
    "mas_vendido": false,
-   "puntaje": 325.4,
+   "puntaje": 325.6,
    "busqueda": "freidora de aire"
   },
   {
@@ -185,27 +168,10 @@
    "vendedor": "Falabella",
    "nota": 4.4,
    "resenas": 1361,
-   "foto": "https://media.falabella.com/falabellaCL/17032339_1/public",
+   "foto": "https://media.falabella.com/falabellaCL/17032338_1/public",
    "mas_vendido": false,
    "puntaje": 319.2,
    "busqueda": "smartwatch"
-  },
-  {
-   "id": "FAL118969669",
-   "url": "https://www.falabella.com/falabella-cl/product/118969669/Freidora-de-Aire-Plus-Edition-5L-Kitchen-It",
-   "titulo": "Freidora de Aire Plus Edition 5L Kitchen-It",
-   "marca": "KITCHEN IT",
-   "precio": 52990,
-   "precio_anterior": 99990,
-   "precio_cmr": null,
-   "descuento_pct": 47,
-   "vendedor": "Kitchen-it",
-   "nota": 4.7,
-   "resenas": 549,
-   "foto": "https://media.falabella.com/falabellaCL/118969670_01/public",
-   "mas_vendido": false,
-   "puntaje": 316.8,
-   "busqueda": "freidora de aire"
   },
   {
    "id": "FALprod101384381",
@@ -218,10 +184,10 @@
    "descuento_pct": 50,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 352,
+   "resenas": 353,
    "foto": "https://media.falabella.com/falabellaCL/6061484_1/public",
    "mas_vendido": false,
-   "puntaje": 314.2,
+   "puntaje": 313.6,
    "busqueda": "cafetera"
   },
   {
@@ -235,11 +201,28 @@
    "descuento_pct": 50,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 401,
+   "resenas": 402,
    "foto": "https://media.falabella.com/falabellaCL/80727770_1/public",
    "mas_vendido": false,
-   "puntaje": 313.1,
+   "puntaje": 313.3,
    "busqueda": "parlante bluetooth"
+  },
+  {
+   "id": "FAL126112809",
+   "url": "https://www.falabella.com/falabella-cl/product/126112809/Aspiradora-Portatil-1000w-Nappo-Filtro-HEPA-2-en-1-Negro-NAPPO",
+   "titulo": "Aspiradora Portatil 1000w Filtro HEPA 2 en 1 Negro",
+   "marca": "NAPPO",
+   "precio": 22990,
+   "precio_anterior": 59990,
+   "precio_cmr": null,
+   "descuento_pct": 62,
+   "vendedor": "Loi Chile",
+   "nota": 4.4,
+   "resenas": 164,
+   "foto": "https://media.falabella.com/falabellaCL/126112810_01/public",
+   "mas_vendido": false,
+   "puntaje": 312.0,
+   "busqueda": "aspiradora"
   },
   {
    "id": "FAL280222",
@@ -257,23 +240,6 @@
    "mas_vendido": false,
    "puntaje": 311.4,
    "busqueda": "juguetes"
-  },
-  {
-   "id": "FAL126112809",
-   "url": "https://www.falabella.com/falabella-cl/product/126112809/Aspiradora-Portatil-1000w-Nappo-Filtro-HEPA-2-en-1-Negro-NAPPO",
-   "titulo": "Aspiradora Portatil 1000w Filtro HEPA 2 en 1 Negro",
-   "marca": "NAPPO",
-   "precio": 22990,
-   "precio_anterior": 59990,
-   "precio_cmr": null,
-   "descuento_pct": 62,
-   "vendedor": "Loi Chile",
-   "nota": 4.4,
-   "resenas": 163,
-   "foto": "https://media.falabella.com/falabellaCL/126112810_01/public",
-   "mas_vendido": false,
-   "puntaje": 311.3,
-   "busqueda": "aspiradora"
   },
   {
    "id": "FAL16937599",
@@ -303,10 +269,10 @@
    "descuento_pct": 38,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 1156,
+   "resenas": 1195,
    "foto": "https://media.falabella.com/falabellaCL/80768186_1/public",
    "mas_vendido": false,
-   "puntaje": 300.4,
+   "puntaje": 302.1,
    "busqueda": "smart tv"
   },
   {
@@ -337,11 +303,28 @@
    "descuento_pct": 40,
    "vendedor": "Adidas",
    "nota": 4.7,
-   "resenas": 834,
+   "resenas": 841,
    "foto": "https://media.falabella.com/falabellaCL/132201307_01/public",
    "mas_vendido": false,
-   "puntaje": 294.4,
+   "puntaje": 294.8,
    "busqueda": "zapatillas"
+  },
+  {
+   "id": "FAL124186882",
+   "url": "https://www.falabella.com/falabella-cl/product/124186882/Freidora-de-Aire-Family-Edition-7L-Kitchen-It",
+   "titulo": "Freidora de Aire Family Edition 7L Kitchen-It",
+   "marca": "KITCHEN IT",
+   "precio": 62990,
+   "precio_anterior": 129990,
+   "precio_cmr": null,
+   "descuento_pct": 52,
+   "vendedor": "Kitchen-it",
+   "nota": 4.9,
+   "resenas": 136,
+   "foto": "https://media.falabella.com/falabellaCL/124186883_01/public",
+   "mas_vendido": false,
+   "puntaje": 281.2,
+   "busqueda": "freidora de aire"
   },
   {
    "id": "FAL80151540",
@@ -371,10 +354,10 @@
    "descuento_pct": 47,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 253,
+   "resenas": 251,
    "foto": "https://media.falabella.com/falabellaCL/4028358_01/public",
    "mas_vendido": false,
-   "puntaje": 275.7,
+   "puntaje": 275.1,
    "busqueda": "cafetera"
   },
   {
@@ -395,6 +378,23 @@
    "busqueda": "juguetes"
   },
   {
+   "id": "FAL143810543",
+   "url": "https://www.falabella.com/falabella-cl/product/143810543/Zapatillas-Campus-00s-Comfort-Closure-con-Cordones-Elasticos",
+   "titulo": "Zapatillas Campus 00s Comfort Closure con Cordones Elásticos",
+   "marca": "ADIDAS",
+   "precio": 29990,
+   "precio_anterior": 49990,
+   "precio_cmr": null,
+   "descuento_pct": 40,
+   "vendedor": "Adidas",
+   "nota": 4.8,
+   "resenas": 351,
+   "foto": "https://media.falabella.com/falabellaCL/144604100_01/public",
+   "mas_vendido": false,
+   "puntaje": 257.7,
+   "busqueda": "zapatillas"
+  },
+  {
    "id": "FAL80526942",
    "url": "https://www.falabella.com/falabella-cl/product/80526942/parlante-bluetooth-charge-6-jbl",
    "titulo": "Parlante Bluetooth Charge 6",
@@ -405,10 +405,10 @@
    "descuento_pct": 35,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 942,
+   "resenas": 945,
    "foto": "https://media.falabella.com/falabellaCL/80526947_1/public",
    "mas_vendido": false,
-   "puntaje": 257.0,
+   "puntaje": 257.2,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -433,16 +433,16 @@
    "url": "https://www.falabella.com/falabella-cl/product/80800276/hp-notebook-amd-ryzen-7-7730u-16gb-ram-512gb-ssd-pantalla-15-6",
    "titulo": "Notebook 15-fc0372la, AMD Ryzen 7, 16 GB RAM, 512 GB SSD, 15.6\" FHD",
    "marca": "HP",
-   "precio": 829990,
+   "precio": 809990,
    "precio_anterior": 1199990,
-   "precio_cmr": 809990,
-   "descuento_pct": 31,
+   "precio_cmr": 789990,
+   "descuento_pct": 33,
    "vendedor": "Falabella",
    "nota": 4.5,
    "resenas": 126,
    "foto": "https://media.falabella.com/falabellaCL/80800276_01/public",
    "mas_vendido": false,
-   "puntaje": 151.5,
+   "puntaje": 161.3,
    "busqueda": "notebook"
   }
  ]
