@@ -609,8 +609,66 @@
    "hora": "14:40",
    "visto": "2026-12-14T17:40:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2397110",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-PulseANC-2Gen-sleve-Bluetooth-Negro/00780468680000",
+   "titulo": "Sleve Pulse ANC 2Gen - Black",
+   "foto": "https://i5.walmartimages.cl/asr/079cc7b9-dcee-4d64-86b9-f3d9f59ac11f.e4047fd4406c9031da76426e069b5029.jpeg",
+   "precio": 19990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 19990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 29990.0
+    }
+   ],
+   "precio_anterior": 29990.0,
+   "descuento_total": 33,
+   "baja_mes": 20,
+   "motivo": "33% más barato que en Hites ($29.990) · bajó 20% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 56,
+   "hora": "17:10",
+   "visto": "2026-12-14T20:10:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/15965d08-3645-40ff-8efd-de1ecfa9e091.b98df0d4cad6dd5b8cb09bf6158e883d.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "17:10",
+   "visto": "2026-12-14T20:10:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-14T17:40:18+00:00",
- "ultima_revision": "2026-12-14T19:30:22+00:00"
+ "ultima_comparacion": "2026-12-14T20:10:14+00:00",
+ "ultima_revision": "2026-12-14T20:10:14+00:00"
 }
