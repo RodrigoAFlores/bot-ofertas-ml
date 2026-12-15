@@ -515,8 +515,66 @@
    "hora": "12:20",
    "visto": "2026-12-15T15:20:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382222",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-BVSTDC10SS-Negro/00005389114096",
+   "titulo": "Oster BVSTDC10SS",
+   "foto": "https://i5.walmartimages.cl/asr/25e12fad-be8e-48a3-aa77-14b570a4afa3.4f4465c793724c9d30a1b0dbc394627e.jpeg",
+   "precio": 29990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 29990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 39990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 25,
+   "baja_mes": 14,
+   "motivo": "25% más barato que en Mercado Libre ($39.990) · bajó 14% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "14:50",
+   "visto": "2026-12-15T17:50:20+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "14:50",
+   "visto": "2026-12-15T17:50:20+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-15T15:20:16+00:00",
- "ultima_revision": "2026-12-15T17:10:16+00:00"
+ "ultima_comparacion": "2026-12-15T17:50:20+00:00",
+ "ultima_revision": "2026-12-15T17:50:20+00:00"
 }
