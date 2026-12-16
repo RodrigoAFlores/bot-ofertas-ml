@@ -558,8 +558,66 @@
    "hora": "12:20",
    "visto": "2026-12-16T15:20:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "14:30",
+   "visto": "2026-12-16T17:30:22+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/609a2862-db41-4c55-a4d8-13c2a205d2a1.3c98fca1d88bc3fb3eff27f685c48b8b.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "14:30",
+   "visto": "2026-12-16T17:30:22+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-16T15:20:19+00:00",
- "ultima_revision": "2026-12-16T17:00:22+00:00"
+ "ultima_comparacion": "2026-12-16T17:30:22+00:00",
+ "ultima_revision": "2026-12-16T17:30:22+00:00"
 }
