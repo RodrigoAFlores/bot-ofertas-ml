@@ -617,8 +617,82 @@
    "hora": "14:50",
    "visto": "2026-12-17T17:50:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2384942",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Redmi-Note-17-Pro-256GB-Azul/00693909301062",
+   "titulo": "Xiaomi Redmi Note 17 Pro (256 GB / 6 GB / Sky Blue)",
+   "foto": "https://i5.walmartimages.cl/asr/00c56be1-d4c4-43dd-a5c8-0ce98c12ff36.7358439297809ffd2e5615bf4ee0cc67.jpeg",
+   "precio": 399990.0,
+   "precio_tarjeta": 329990.0,
+   "mejor_precio": 329990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 419990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 429990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 429990.0
+    }
+   ],
+   "precio_anterior": 419990.0,
+   "descuento_total": 21,
+   "baja_mes": 6,
+   "motivo": "21% más barato que en Ripley ($419.990) · bajó 6% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 36,
+   "hora": "17:20",
+   "visto": "2026-12-17T20:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381826",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Hornos y Microondas",
+   "url": "https://www.lider.cl/ip/Horno-El-ctrico-UT-BACKOFEN-PRO-B-38-Litros-Negro/00780466036117",
+   "titulo": "Ursus Trotter UT-BACKOFEN PRO-B 38L",
+   "foto": "https://i5.walmartimages.cl/asr/6bd508d6-8ed6-4c58-87aa-83ad15185ecb.f8783f804477bb0525bacb0c715cbabf.jpeg",
+   "precio": 49990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 49990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 64990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 69990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 69990.0
+    }
+   ],
+   "precio_anterior": 64990.0,
+   "descuento_total": 23,
+   "baja_mes": 0,
+   "motivo": "23% más barato que en Falabella ($64.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 35,
+   "hora": "17:20",
+   "visto": "2026-12-17T20:20:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-17T17:50:17+00:00",
- "ultima_revision": "2026-12-17T19:50:13+00:00"
+ "ultima_comparacion": "2026-12-17T20:20:14+00:00",
+ "ultima_revision": "2026-12-17T20:20:14+00:00"
 }
