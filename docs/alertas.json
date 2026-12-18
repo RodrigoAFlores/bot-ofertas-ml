@@ -396,8 +396,101 @@
    "hora": "09:40",
    "visto": "2026-12-18T12:40:20+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL138407024",
+   "url": "https://www.falabella.com/falabella-cl/product/138407024/Colchon-Zinus-2-Plazas-150x190x30cm-Espuma-y-Resortes-Pocket",
+   "titulo": "Colchón 2 Plazas 150x190x30cm Espuma y Resortes Pocket",
+   "marca": "ZINUS",
+   "precio": 164990,
+   "precio_anterior": 479990,
+   "precio_cmr": 154990,
+   "descuento_pct": 66,
+   "vendedor": "Zinus",
+   "nota": 4.6,
+   "resenas": 70,
+   "foto": "https://media.falabella.com/falabellaCL/138407025_01/public",
+   "mas_vendido": false,
+   "puntaje": 292.3,
+   "busqueda": "colchon",
+   "mejor_precio": 154990,
+   "descuento_total": 68,
+   "extra_cmr": 6,
+   "baja_real": 0,
+   "motivo": "68% de descuento",
+   "puntaje_alerta": 260.2,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-18T13:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2383702",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-PrimaLatte-autom-tica-Bvstem6604bl-052-color-azul/00005389117931",
+   "titulo": "Oster Primalatte BVSTEM6604BL",
+   "foto": "https://i5.walmartimages.cl/asr/6aafe22b-649b-46fd-863b-7de856aab30a.574a20b7729d128b39a234fde5685d1e.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": 99990.0,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 129990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 183990.0
+    }
+   ],
+   "precio_anterior": 129990.0,
+   "descuento_total": 23,
+   "baja_mes": 35,
+   "motivo": "23% más barato que en Paris ($129.990) · bajó 35% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 64,
+   "hora": "10:20",
+   "visto": "2026-12-18T13:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 129990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 129990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 35,
+   "baja_mes": 7,
+   "motivo": "35% más barato que en Falabella ($199.990) · bajó 7% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "10:20",
+   "visto": "2026-12-18T13:20:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-18T11:00:26+00:00",
- "ultima_revision": "2026-12-18T12:40:20+00:00"
+ "ultima_comparacion": "2026-12-18T13:20:14+00:00",
+ "ultima_revision": "2026-12-18T13:20:14+00:00"
 }
