@@ -613,8 +613,74 @@
    "hora": "14:50",
    "visto": "2026-12-18T17:50:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381826",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Hornos y Microondas",
+   "url": "https://www.lider.cl/ip/Horno-El-ctrico-UT-BACKOFEN-PRO-B-38-Litros-Negro/00780466036117",
+   "titulo": "Ursus Trotter UT-BACKOFEN PRO-B 38L",
+   "foto": "https://i5.walmartimages.cl/asr/6bd508d6-8ed6-4c58-87aa-83ad15185ecb.f8783f804477bb0525bacb0c715cbabf.jpeg",
+   "precio": 49990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 49990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 64990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 69990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 69990.0
+    }
+   ],
+   "precio_anterior": 64990.0,
+   "descuento_total": 23,
+   "baja_mes": 0,
+   "motivo": "23% más barato que en Falabella ($64.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 35,
+   "hora": "17:10",
+   "visto": "2026-12-18T20:10:37+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 27,
+   "baja_mes": 3,
+   "motivo": "27% más barato que en Falabella ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 33,
+   "hora": "17:10",
+   "visto": "2026-12-18T20:10:37+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-18T17:50:18+00:00",
- "ultima_revision": "2026-12-18T19:40:35+00:00"
+ "ultima_comparacion": "2026-12-18T20:10:37+00:00",
+ "ultima_revision": "2026-12-18T20:10:37+00:00"
 }
