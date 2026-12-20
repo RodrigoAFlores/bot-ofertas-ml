@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-19",
- "generado": "2026-12-19T03:00:58+00:00",
- "revisados": 518,
+ "fecha": "2026-12-20",
+ "generado": "2026-12-20T03:01:07+00:00",
+ "revisados": 521,
  "candidatas": [
   {
    "id": "FAL6800317",
@@ -65,7 +65,7 @@
    "descuento_pct": 35,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 30317,
+   "resenas": 30321,
    "foto": "https://media.falabella.com/falabellaCL/17354685_1/public",
    "mas_vendido": false,
    "puntaje": 435.8,
@@ -82,10 +82,10 @@
    "descuento_pct": 53,
    "vendedor": "Kitchen-it",
    "nota": 4.7,
-   "resenas": 1165,
+   "resenas": 1171,
    "foto": "https://media.falabella.com/falabellaCL/123953517_01/public",
    "mas_vendido": false,
-   "puntaje": 410.3,
+   "puntaje": 410.7,
    "busqueda": "freidora de aire"
   },
   {
@@ -99,11 +99,28 @@
    "descuento_pct": 46,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 2119,
+   "resenas": 2213,
    "foto": "https://media.falabella.com/falabellaCL/17290780_1/public",
    "mas_vendido": false,
-   "puntaje": 388.5,
+   "puntaje": 391.2,
    "busqueda": "audifonos"
+  },
+  {
+   "id": "FAL80768186",
+   "url": "https://www.falabella.com/falabella-cl/product/80768186/43-mini-led-m70h-4k-samsung-vision-ai-smart-tv-2026",
+   "titulo": "43\" Mini LED M70H 4K Vision AI Smart TV (2026)",
+   "marca": "SAMSUNG",
+   "precio": 259990,
+   "precio_anterior": 469990,
+   "precio_cmr": null,
+   "descuento_pct": 45,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 1318,
+   "foto": "https://media.falabella.com/falabellaCL/80768186_1/public",
+   "mas_vendido": false,
+   "puntaje": 363.8,
+   "busqueda": "smart tv"
   },
   {
    "id": "FAL149157492",
@@ -123,23 +140,6 @@
    "busqueda": "audifonos"
   },
   {
-   "id": "FAL80768186",
-   "url": "https://www.falabella.com/falabella-cl/product/80768186/43-mini-led-m70h-4k-samsung-vision-ai-smart-tv-2026",
-   "titulo": "43\" Mini LED M70H 4K Vision AI Smart TV (2026)",
-   "marca": "SAMSUNG",
-   "precio": 259990,
-   "precio_anterior": 469990,
-   "precio_cmr": null,
-   "descuento_pct": 45,
-   "vendedor": "Falabella",
-   "nota": 4.8,
-   "resenas": 1305,
-   "foto": "https://media.falabella.com/falabellaCL/80768186_1/public",
-   "mas_vendido": false,
-   "puntaje": 363.3,
-   "busqueda": "smart tv"
-  },
-  {
    "id": "FAL140892053",
    "url": "https://www.falabella.com/falabella-cl/product/140892053/Zapatillas-Campus-00s",
    "titulo": "Zapatillas Campus 00s",
@@ -150,10 +150,10 @@
    "descuento_pct": 40,
    "vendedor": "Adidas",
    "nota": 4.8,
-   "resenas": 2122,
-   "foto": "https://media.falabella.com/falabellaCL/140892056_01/public",
+   "resenas": 2124,
+   "foto": "https://media.falabella.com/falabellaCL/140892059_01/public",
    "mas_vendido": false,
-   "puntaje": 347.4,
+   "puntaje": 347.5,
    "busqueda": "zapatillas"
   },
   {
@@ -167,10 +167,10 @@
    "descuento_pct": 44,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 1034,
+   "resenas": 1035,
    "foto": "https://media.falabella.com/falabellaCL/3031463_1/public",
    "mas_vendido": false,
-   "puntaje": 342.6,
+   "puntaje": 342.7,
    "busqueda": "perfume"
   },
   {
@@ -252,10 +252,10 @@
    "descuento_pct": 48,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 397,
+   "resenas": 401,
    "foto": "https://media.falabella.com/falabellaCL/16937599_1/public",
    "mas_vendido": false,
-   "puntaje": 305.5,
+   "puntaje": 306.3,
    "busqueda": "aspiradora"
   },
   {
@@ -269,10 +269,10 @@
    "descuento_pct": 41,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 951,
+   "resenas": 986,
    "foto": "https://media.falabella.com/falabellaCL/80854458_1/public",
    "mas_vendido": false,
-   "puntaje": 301.6,
+   "puntaje": 303.5,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -286,7 +286,7 @@
    "descuento_pct": 40,
    "vendedor": "Adidas",
    "nota": 4.8,
-   "resenas": 928,
+   "resenas": 930,
    "foto": "https://media.falabella.com/falabellaCL/132168250_01/public",
    "mas_vendido": false,
    "puntaje": 301.0,
@@ -303,10 +303,10 @@
    "descuento_pct": 45,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 604,
+   "resenas": 606,
    "foto": "https://media.falabella.com/falabellaCL/17363752_1/public",
    "mas_vendido": false,
-   "puntaje": 297.6,
+   "puntaje": 297.9,
    "busqueda": "smartwatch"
   },
   {
@@ -320,10 +320,10 @@
    "descuento_pct": 44,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 583,
+   "resenas": 582,
    "foto": "https://media.falabella.com/falabellaCL/80526951_1/public",
    "mas_vendido": false,
-   "puntaje": 289.8,
+   "puntaje": 289.4,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -371,10 +371,10 @@
    "descuento_pct": 57,
    "vendedor": "J & F",
    "nota": 4.0,
-   "resenas": 150,
+   "resenas": 151,
    "foto": "https://media.falabella.com/falabellaCL/127232329_01/public",
    "mas_vendido": false,
-   "puntaje": 259.3,
+   "puntaje": 260.1,
    "busqueda": "juguetes"
   },
   {
@@ -406,7 +406,7 @@
    "vendedor": "Falabella",
    "nota": 4.9,
    "resenas": 1890,
-   "foto": "https://media.falabella.com/falabellaCL/17667490_1/public",
+   "foto": "https://media.falabella.com/falabellaCL/17667492_1/public",
    "mas_vendido": false,
    "puntaje": 215.9,
    "busqueda": "celular"
@@ -429,20 +429,20 @@
    "busqueda": "notebook"
   },
   {
-   "id": "FAL80874891",
-   "url": "https://www.falabella.com/falabella-cl/product/80874891/asus-tuf-gaming-f16-fx607-intel-core-5-nvidia-rtx-3050-16gb-ram-512gb-ssd-16-fhd-144hz",
-   "titulo": "TUF Gaming F16 FX607 Intel Core 5 NVIDIA RTX 3050 8GB RAM 512GB SSD 16” FHD+ 144Hz",
-   "marca": "ASUS",
-   "precio": 819990,
-   "precio_anterior": 1799990,
-   "precio_cmr": 799990,
-   "descuento_pct": 54,
+   "id": "FAL80726513",
+   "url": "https://www.falabella.com/falabella-cl/product/80726513/notebook-gaming-omen-hyperx-intel-core-i7-16-gb-ram-nvidia-rtx-5060-512-gb-ssd-15-3-2k-165-hz",
+   "titulo": "Notebook Gaming HyperX OMEN Intel Core i7 16 GB RAM NVIDIA RTX 5060 512 GB SSD 15.3\" 2K 165 Hz",
+   "marca": "HP",
+   "precio": 1499990,
+   "precio_anterior": 2219990,
+   "precio_cmr": 1479990,
+   "descuento_pct": 32,
    "vendedor": "Falabella",
-   "nota": 5.0,
-   "resenas": 2,
-   "foto": "https://media.falabella.com/falabellaCL/80874891_01/public",
+   "nota": 4.7,
+   "resenas": 18,
+   "foto": "https://media.falabella.com/falabellaCL/80726513_01/public",
    "mas_vendido": false,
-   "puntaje": 96.9,
+   "puntaje": 102.7,
    "busqueda": "notebook"
   }
  ]
