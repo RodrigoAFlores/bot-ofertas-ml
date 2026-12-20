@@ -582,8 +582,66 @@
    "hora": "14:40",
    "visto": "2026-12-20T17:40:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 27,
+   "baja_mes": 0,
+   "motivo": "27% más barato que en Falabella ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 30,
+   "hora": "16:50",
+   "visto": "2026-12-20T19:50:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2384965",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartband-Vivosmart-5-Blanco/00075375929507",
+   "titulo": "Garmin Vivosmart 5 - Blanco",
+   "foto": "https://i5.walmartimages.cl/asr/d92e85fd-4af3-4bf6-abef-ccc8d7b47cf1.10ae763dce69e7ab23fcae5ab46581e0.jpeg",
+   "precio": 142990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 142990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 179990.0
+    }
+   ],
+   "precio_anterior": 179990.0,
+   "descuento_total": 21,
+   "baja_mes": 5,
+   "motivo": "21% más barato que en Paris ($179.990) · bajó 5% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 29,
+   "hora": "16:50",
+   "visto": "2026-12-20T19:50:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-20T17:40:17+00:00",
- "ultima_revision": "2026-12-20T19:10:30+00:00"
+ "ultima_comparacion": "2026-12-20T19:50:17+00:00",
+ "ultima_revision": "2026-12-20T19:50:17+00:00"
 }
