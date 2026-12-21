@@ -387,8 +387,97 @@
    "hora": "09:40",
    "visto": "2026-12-21T12:40:33+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL135128670",
+   "url": "https://www.falabella.com/falabella-cl/product/135128670/colchon-emma-confort-premium-2-plazas-plus",
+   "titulo": "Colchón Confort Premium 2 Plazas Plus",
+   "marca": "EMMA",
+   "precio": 214990,
+   "precio_anterior": 624969,
+   "precio_cmr": 204990,
+   "descuento_pct": 66,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.0,
+   "resenas": 88,
+   "foto": "https://media.falabella.com/falabellaCL/135128944_01/public",
+   "mas_vendido": false,
+   "puntaje": 269.0,
+   "busqueda": "colchon",
+   "mejor_precio": 204990,
+   "descuento_total": 67,
+   "extra_cmr": 5,
+   "baja_real": 0,
+   "motivo": "67% de descuento",
+   "puntaje_alerta": 263.6,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-21T13:20:30+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "10:20",
+   "visto": "2026-12-21T13:20:30+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 129990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 129990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($199.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "10:20",
+   "visto": "2026-12-21T13:20:30+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-21T11:00:24+00:00",
- "ultima_revision": "2026-12-21T12:40:33+00:00"
+ "ultima_comparacion": "2026-12-21T13:20:30+00:00",
+ "ultima_revision": "2026-12-21T13:20:30+00:00"
 }
