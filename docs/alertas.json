@@ -534,8 +534,74 @@
    "hora": "12:50",
    "visto": "2026-12-21T15:50:20+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381826",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Hornos y Microondas",
+   "url": "https://www.lider.cl/ip/Horno-El-ctrico-UT-BACKOFEN-PRO-B-38-Litros-Negro/00780466036117",
+   "titulo": "Ursus Trotter UT-BACKOFEN PRO-B 38L",
+   "foto": "https://i5.walmartimages.cl/asr/6bd508d6-8ed6-4c58-87aa-83ad15185ecb.f8783f804477bb0525bacb0c715cbabf.jpeg",
+   "precio": 49990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 49990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 64990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 69990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 79242.0
+    }
+   ],
+   "precio_anterior": 64990.0,
+   "descuento_total": 23,
+   "baja_mes": 0,
+   "motivo": "23% más barato que en Falabella ($64.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 35,
+   "hora": "15:10",
+   "visto": "2026-12-21T18:10:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428380",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-Samsung-43-AU7090-4K-UHD-Smart-TV-2022/00880609285869",
+   "titulo": "Samsung UN43AU7090GXZS",
+   "foto": "https://i5.walmartimages.cl/asr/ed568642-8d6f-4b00-ab37-a7cb1a4eda83.d10eb97cdcc7e98587c9bec5acebf45f.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 199990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 289990.0
+    }
+   ],
+   "precio_anterior": 289990.0,
+   "descuento_total": 31,
+   "baja_mes": 0,
+   "motivo": "31% más barato que en Ripley ($289.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "15:10",
+   "visto": "2026-12-21T18:10:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-21T15:50:20+00:00",
- "ultima_revision": "2026-12-21T17:40:19+00:00"
+ "ultima_comparacion": "2026-12-21T18:10:19+00:00",
+ "ultima_revision": "2026-12-21T18:10:19+00:00"
 }
