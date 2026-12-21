@@ -1,25 +1,8 @@
 {
- "fecha": "2026-12-20",
- "generado": "2026-12-20T03:01:07+00:00",
- "revisados": 521,
+ "fecha": "2026-12-21",
+ "generado": "2026-12-21T03:01:39+00:00",
+ "revisados": 514,
  "candidatas": [
-  {
-   "id": "FAL6800317",
-   "url": "https://www.falabella.com/falabella-cl/product/6800317/colchon-ortopedic-2-plazas-x-1-90mt-2-almohadas-cic",
-   "titulo": "Colchón Ortopedic 2 Plazas X 1.90Mt + 2 Almohadas",
-   "marca": "CIC",
-   "precio": 149990,
-   "precio_anterior": 329990,
-   "precio_cmr": null,
-   "descuento_pct": 55,
-   "vendedor": "Falabella",
-   "nota": 4.6,
-   "resenas": 5073,
-   "foto": "https://media.falabella.com/falabellaCL/6800317_1/public",
-   "mas_vendido": false,
-   "puntaje": 515.8,
-   "busqueda": "colchon"
-  },
   {
    "id": "FAL70086",
    "url": "https://www.falabella.com/falabella-cl/product/70086/calvin-klein-ck-one-eau-de-toilette-unisex-200-ml",
@@ -65,7 +48,7 @@
    "descuento_pct": 35,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 30321,
+   "resenas": 30323,
    "foto": "https://media.falabella.com/falabellaCL/17354685_1/public",
    "mas_vendido": false,
    "puntaje": 435.8,
@@ -82,11 +65,28 @@
    "descuento_pct": 53,
    "vendedor": "Kitchen-it",
    "nota": 4.7,
-   "resenas": 1171,
+   "resenas": 1180,
    "foto": "https://media.falabella.com/falabellaCL/123953517_01/public",
    "mas_vendido": false,
-   "puntaje": 410.7,
+   "puntaje": 411.4,
    "busqueda": "freidora de aire"
+  },
+  {
+   "id": "FAL6800317",
+   "url": "https://www.falabella.com/falabella-cl/product/6800317/colchon-ortopedic-2-plazas-x-1-90mt-2-almohadas-cic",
+   "titulo": "Colchón Ortopedic 2 Plazas X 1.90Mt + 2 Almohadas",
+   "marca": "CIC",
+   "precio": 189990,
+   "precio_anterior": 329990,
+   "precio_cmr": 169990,
+   "descuento_pct": 42,
+   "vendedor": "Falabella",
+   "nota": 4.6,
+   "resenas": 5073,
+   "foto": "https://media.falabella.com/falabellaCL/6800317_1/public",
+   "mas_vendido": false,
+   "puntaje": 393.9,
+   "busqueda": "colchon"
   },
   {
    "id": "FAL16813218",
@@ -99,10 +99,10 @@
    "descuento_pct": 46,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 2213,
-   "foto": "https://media.falabella.com/falabellaCL/17290780_1/public",
+   "resenas": 2127,
+   "foto": "https://media.falabella.com/falabellaCL/16813218_1/public",
    "mas_vendido": false,
-   "puntaje": 391.2,
+   "puntaje": 388.8,
    "busqueda": "audifonos"
   },
   {
@@ -116,10 +116,10 @@
    "descuento_pct": 45,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 1318,
+   "resenas": 1331,
    "foto": "https://media.falabella.com/falabellaCL/80768186_1/public",
    "mas_vendido": false,
-   "puntaje": 363.8,
+   "puntaje": 364.4,
    "busqueda": "smart tv"
   },
   {
@@ -134,7 +134,7 @@
    "vendedor": "Sleve Mobile",
    "nota": 4.6,
    "resenas": 138,
-   "foto": "https://media.falabella.com/falabellaCL/149157495_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/149157494_01/public",
    "mas_vendido": false,
    "puntaje": 363.5,
    "busqueda": "audifonos"
@@ -150,7 +150,7 @@
    "descuento_pct": 40,
    "vendedor": "Adidas",
    "nota": 4.8,
-   "resenas": 2124,
+   "resenas": 2125,
    "foto": "https://media.falabella.com/falabellaCL/140892059_01/public",
    "mas_vendido": false,
    "puntaje": 347.5,
@@ -184,10 +184,10 @@
    "descuento_pct": 50,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 407,
+   "resenas": 408,
    "foto": "https://media.falabella.com/falabellaCL/883403538_1/public",
    "mas_vendido": false,
-   "puntaje": 326.5,
+   "puntaje": 326.7,
    "busqueda": "freidora de aire"
   },
   {
@@ -252,10 +252,10 @@
    "descuento_pct": 48,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 401,
+   "resenas": 405,
    "foto": "https://media.falabella.com/falabellaCL/16937599_1/public",
    "mas_vendido": false,
-   "puntaje": 306.3,
+   "puntaje": 307.1,
    "busqueda": "aspiradora"
   },
   {
@@ -269,10 +269,10 @@
    "descuento_pct": 41,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 986,
+   "resenas": 956,
    "foto": "https://media.falabella.com/falabellaCL/80854458_1/public",
    "mas_vendido": false,
-   "puntaje": 303.5,
+   "puntaje": 301.7,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -303,10 +303,10 @@
    "descuento_pct": 45,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 606,
+   "resenas": 616,
    "foto": "https://media.falabella.com/falabellaCL/17363752_1/public",
    "mas_vendido": false,
-   "puntaje": 297.9,
+   "puntaje": 299.3,
    "busqueda": "smartwatch"
   },
   {
@@ -320,10 +320,10 @@
    "descuento_pct": 44,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 582,
+   "resenas": 587,
    "foto": "https://media.falabella.com/falabellaCL/80526951_1/public",
    "mas_vendido": false,
-   "puntaje": 289.4,
+   "puntaje": 289.3,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -355,7 +355,7 @@
    "vendedor": "Falabella",
    "nota": 4.7,
    "resenas": 252,
-   "foto": "https://media.falabella.com/falabellaCL/4028358_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/4028361_01/public",
    "mas_vendido": false,
    "puntaje": 274.5,
    "busqueda": "cafetera"
@@ -371,10 +371,10 @@
    "descuento_pct": 57,
    "vendedor": "J & F",
    "nota": 4.0,
-   "resenas": 151,
+   "resenas": 152,
    "foto": "https://media.falabella.com/falabellaCL/127232329_01/public",
    "mas_vendido": false,
-   "puntaje": 260.1,
+   "puntaje": 259.2,
    "busqueda": "juguetes"
   },
   {
@@ -405,7 +405,7 @@
    "descuento_pct": 25,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 1890,
+   "resenas": 1891,
    "foto": "https://media.falabella.com/falabellaCL/17667492_1/public",
    "mas_vendido": false,
    "puntaje": 215.9,
@@ -429,20 +429,20 @@
    "busqueda": "notebook"
   },
   {
-   "id": "FAL80726513",
-   "url": "https://www.falabella.com/falabella-cl/product/80726513/notebook-gaming-omen-hyperx-intel-core-i7-16-gb-ram-nvidia-rtx-5060-512-gb-ssd-15-3-2k-165-hz",
-   "titulo": "Notebook Gaming HyperX OMEN Intel Core i7 16 GB RAM NVIDIA RTX 5060 512 GB SSD 15.3\" 2K 165 Hz",
+   "id": "FAL160064308",
+   "url": "https://www.falabella.com/falabella-cl/product/160064308/notebook-hp-omnibook-3-16-by0299nr-con-amd-ryzen-3-8gb-y-512gb-ssd",
+   "titulo": "Notebook Táctil OmniBook 3 16-BY0299NR con AMD Ryzen 3 8GB y 512GB SSD",
    "marca": "HP",
-   "precio": 1499990,
-   "precio_anterior": 2219990,
-   "precio_cmr": 1479990,
-   "descuento_pct": 32,
-   "vendedor": "Falabella",
-   "nota": 4.7,
-   "resenas": 18,
-   "foto": "https://media.falabella.com/falabellaCL/80726513_01/public",
+   "precio": 549990,
+   "precio_anterior": 829990,
+   "precio_cmr": 529990,
+   "descuento_pct": 34,
+   "vendedor": "Portatilchile",
+   "nota": 4.2,
+   "resenas": 35,
+   "foto": "https://media.falabella.com/falabellaCL/160064310_01/public",
    "mas_vendido": false,
-   "puntaje": 102.7,
+   "puntaje": 117.5,
    "busqueda": "notebook"
   }
  ]
