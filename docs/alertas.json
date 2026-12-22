@@ -573,8 +573,74 @@
    "hora": "14:40",
    "visto": "2026-12-22T17:40:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/6771a908-441d-4dd1-8cb5-b0a499f827ae.69d13e03d6618e3de615c3a5515df6b7.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "16:50",
+   "visto": "2026-12-22T19:50:20+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2427650",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Honor-600-Naranja-8-512GB/00694278510038",
+   "titulo": "Honor 600 (512 GB / 8 GB / Orange) [5109CHBW-B]",
+   "foto": "https://i5.walmartimages.cl/asr/c3e34f3e-1934-46c1-b29e-c425b7280078.b7ace9fce0380b088034d432d6a8cfca.jpeg",
+   "precio": 569990.0,
+   "precio_tarjeta": 479990.0,
+   "mejor_precio": 479990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 599990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 599990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 649990.0
+    }
+   ],
+   "precio_anterior": 599990.0,
+   "descuento_total": 20,
+   "baja_mes": 0,
+   "motivo": "20% más barato que en Falabella ($599.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 32,
+   "hora": "16:50",
+   "visto": "2026-12-22T19:50:20+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-22T17:40:19+00:00",
- "ultima_revision": "2026-12-22T19:20:19+00:00"
+ "ultima_comparacion": "2026-12-22T19:50:20+00:00",
+ "ultima_revision": "2026-12-22T19:50:20+00:00"
 }
