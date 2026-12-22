@@ -445,8 +445,66 @@
    "hora": "10:00",
    "visto": "2026-12-22T13:00:41+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382265",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Oster-para-Frapp-con-licuadora-Bvstdc03b-052-Negro/00005389117141",
+   "titulo": "Oster BVSTDC03B-052",
+   "foto": "https://i5.walmartimages.cl/asr/a2268315-863d-4f36-8363-2a65c8d68ef5.4aea96311dceafb365a9b8e60d33487b.jpeg",
+   "precio": 64990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 64990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 99990.0
+    }
+   ],
+   "precio_anterior": 99990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($99.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "12:20",
+   "visto": "2026-12-22T15:20:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428380",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-Samsung-43-AU7090-4K-UHD-Smart-TV-2022/00880609285869",
+   "titulo": "Samsung UN43AU7090GXZS",
+   "foto": "https://i5.walmartimages.cl/asr/ed568642-8d6f-4b00-ab37-a7cb1a4eda83.d10eb97cdcc7e98587c9bec5acebf45f.jpeg",
+   "precio": 199990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 199990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 289990.0
+    }
+   ],
+   "precio_anterior": 289990.0,
+   "descuento_total": 31,
+   "baja_mes": 0,
+   "motivo": "31% más barato que en Ripley ($289.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 34,
+   "hora": "12:20",
+   "visto": "2026-12-22T15:20:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-22T13:00:41+00:00",
- "ultima_revision": "2026-12-22T14:50:19+00:00"
+ "ultima_comparacion": "2026-12-22T15:20:19+00:00",
+ "ultima_revision": "2026-12-22T15:20:19+00:00"
 }
