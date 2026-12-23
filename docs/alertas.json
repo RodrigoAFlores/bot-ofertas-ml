@@ -382,8 +382,98 @@
    "hora": "09:40",
    "visto": "2026-12-23T12:40:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL80865421",
+   "url": "https://www.falabella.com/falabella-cl/product/80865421/audifonos-tws-wave-flex-2-jbl",
+   "titulo": "Audífonos TWS Wave Flex 2",
+   "marca": "JBL",
+   "precio": 34990,
+   "precio_anterior": 69990,
+   "precio_cmr": 29990,
+   "descuento_pct": 50,
+   "vendedor": "Falabella",
+   "nota": 4.4,
+   "resenas": 40,
+   "foto": "https://media.falabella.com/falabellaCL/80865422_1/public",
+   "mas_vendido": false,
+   "puntaje": 186.9,
+   "busqueda": "audifonos",
+   "mejor_precio": 29990,
+   "descuento_total": 57,
+   "extra_cmr": 14,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 11% más barato que en Mercado Libre",
+   "puntaje_alerta": 257.8,
+   "otras_tiendas": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 33790.0
+    }
+   ],
+   "hora": "10:10",
+   "visto": "2026-12-23T13:10:29+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2397230",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Watch-S4-Negro/00694181271166",
+   "titulo": "Xiaomi Watch S4 - Rainbow",
+   "foto": "https://i5.walmartimages.cl/asr/3b229700-3c77-4c26-9e37-0aa2bb8c152b.12f0c99b54bbc8ebf471f5689bf7b70d.jpeg",
+   "precio": 115000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 115000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 189990.0
+    }
+   ],
+   "precio_anterior": 189990.0,
+   "descuento_total": 39,
+   "baja_mes": 0,
+   "motivo": "39% más barato que en Hites ($189.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "10:10",
+   "visto": "2026-12-23T13:10:29+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "10:10",
+   "visto": "2026-12-23T13:10:29+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-23T11:00:26+00:00",
- "ultima_revision": "2026-12-23T12:40:17+00:00"
+ "ultima_comparacion": "2026-12-23T13:10:29+00:00",
+ "ultima_revision": "2026-12-23T13:10:29+00:00"
 }
