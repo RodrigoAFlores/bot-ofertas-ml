@@ -1,0 +1,80 @@
+[
+ {
+  "i": 0,
+  "t": 2.2,
+  "fin": 6.8,
+  "txt": "Hay noches en que sientes que vas tarde."
+ },
+ {
+  "i": 1,
+  "t": 8.0,
+  "fin": 11.6,
+  "txt": "Que todos ya llegaron…"
+ },
+ {
+  "i": 2,
+  "t": 12.2,
+  "fin": 16.4,
+  "txt": "menos tú."
+ },
+ {
+  "i": 3,
+  "t": 22.0,
+  "fin": 25.4,
+  "txt": "Pero mira el mar."
+ },
+ {
+  "i": 4,
+  "t": 26.6,
+  "fin": 30.0,
+  "txt": "Nunca se apura."
+ },
+ {
+  "i": 5,
+  "t": 31.4,
+  "fin": 36.6,
+  "txt": "Y aun así, siempre llega a la orilla."
+ },
+ {
+  "i": 6,
+  "t": 40.2,
+  "fin": 46.6,
+  "txt": "Justo antes de amanecer,\nel cielo todavía parece noche."
+ },
+ {
+  "i": 7,
+  "t": 48.4,
+  "fin": 54.0,
+  "txt": "Pero la luz ya viene en camino."
+ },
+ {
+  "i": 8,
+  "t": 58.4,
+  "fin": 63.0,
+  "txt": "Nadie le grita al sol que se apure."
+ },
+ {
+  "i": 9,
+  "t": 65.0,
+  "fin": 71.0,
+  "txt": "Y nunca, ni una sola vez, ha faltado."
+ },
+ {
+  "i": 10,
+  "t": 76.4,
+  "fin": 79.8,
+  "txt": "Así que respira."
+ },
+ {
+  "i": 11,
+  "t": 81.2,
+  "fin": 85.0,
+  "txt": "No vas tarde."
+ },
+ {
+  "i": 12,
+  "t": 86.2,
+  "fin": 91.6,
+  "txt": "Estás amaneciendo."
+ }
+]
