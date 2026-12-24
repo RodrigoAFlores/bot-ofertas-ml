@@ -525,8 +525,78 @@
    "hora": "12:40",
    "visto": "2026-12-24T15:40:21+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381844",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-PrimaLatte-autom-tica-Bvstem6604r-052-color-rojo/00005389117936",
+   "titulo": "Oster Primalatte BVSTEM6604R",
+   "foto": "https://i5.walmartimages.cl/asr/3f300668-20e2-45ff-b5f3-d8a0f52394cc.54da73ccf677831666e425e8243a1853.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": 99990.0,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 149990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 181990.0
+    }
+   ],
+   "precio_anterior": 149990.0,
+   "descuento_total": 33,
+   "baja_mes": 0,
+   "motivo": "33% más barato que en Hites ($149.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "15:00",
+   "visto": "2026-12-24T18:00:25+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382265",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Oster-para-Frapp-con-licuadora-Bvstdc03b-052-Negro/00005389117141",
+   "titulo": "Oster BVSTDC03B-052",
+   "foto": "https://i5.walmartimages.cl/asr/a2268315-863d-4f36-8363-2a65c8d68ef5.4aea96311dceafb365a9b8e60d33487b.jpeg",
+   "precio": 64990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 64990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 99990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 101990.0
+    }
+   ],
+   "precio_anterior": 99990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($99.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "15:00",
+   "visto": "2026-12-24T18:00:25+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-24T15:40:21+00:00",
- "ultima_revision": "2026-12-24T17:30:22+00:00"
+ "ultima_comparacion": "2026-12-24T18:00:25+00:00",
+ "ultima_revision": "2026-12-24T18:00:25+00:00"
 }
