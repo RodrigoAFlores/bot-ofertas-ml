@@ -382,8 +382,93 @@
    "hora": "09:40",
    "visto": "2026-12-24T12:40:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL147151184",
+   "url": "https://www.falabella.com/falabella-cl/product/147151184/Freidora-de-Aire-Air-Fryer-Chic-Prime-5-L-con-Visor-EasyWays",
+   "titulo": "Freidora de Aire Air Fryer Chic Prime 5 L con Visor",
+   "marca": "EASYWAYS",
+   "precio": 49990,
+   "precio_anterior": 129990,
+   "precio_cmr": 44990,
+   "descuento_pct": 62,
+   "vendedor": "Easyways",
+   "nota": 4.9,
+   "resenas": 67,
+   "foto": "https://media.falabella.com/falabellaCL/147151188_01/public",
+   "mas_vendido": false,
+   "puntaje": 289.4,
+   "busqueda": "freidora de aire",
+   "mejor_precio": 44990,
+   "descuento_total": 65,
+   "extra_cmr": 10,
+   "baja_real": 0,
+   "motivo": "65% de descuento",
+   "puntaje_alerta": 261.6,
+   "otras_tiendas": null,
+   "hora": "10:20",
+   "visto": "2026-12-24T13:20:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382001",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Spark-50-256GB-5G-Negro-Buds-4-air-Negro/00040005270349",
+   "titulo": "Tecno Spark 50 (256 GB / 8 GB / Ink Black)",
+   "foto": "https://i5.walmartimages.cl/asr/72ac5cb0-2258-4147-9ad2-caa6af1c5942.48a47a6f7795de0bdb24a053af2808dd.jpeg",
+   "precio": 209990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 209990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 388990.0
+    }
+   ],
+   "precio_anterior": 388990.0,
+   "descuento_total": 46,
+   "baja_mes": 0,
+   "motivo": "46% más barato que en Mercado Libre ($388.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 49,
+   "hora": "10:20",
+   "visto": "2026-12-24T13:20:17+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 319990.0
+    }
+   ],
+   "precio_anterior": 319990.0,
+   "descuento_total": 45,
+   "baja_mes": 0,
+   "motivo": "45% más barato que en Falabella ($319.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "10:20",
+   "visto": "2026-12-24T13:20:17+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-24T11:00:36+00:00",
- "ultima_revision": "2026-12-24T12:40:19+00:00"
+ "ultima_comparacion": "2026-12-24T13:20:17+00:00",
+ "ultima_revision": "2026-12-24T13:20:17+00:00"
 }
