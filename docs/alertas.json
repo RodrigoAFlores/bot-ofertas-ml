@@ -467,8 +467,66 @@
    "hora": "10:20",
    "visto": "2026-12-24T13:20:17+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2397230",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Watch-S4-Negro/00694181271166",
+   "titulo": "Xiaomi Watch S4 - Rainbow",
+   "foto": "https://i5.walmartimages.cl/asr/3b229700-3c77-4c26-9e37-0aa2bb8c152b.12f0c99b54bbc8ebf471f5689bf7b70d.jpeg",
+   "precio": 115000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 115000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 189990.0
+    }
+   ],
+   "precio_anterior": 189990.0,
+   "descuento_total": 39,
+   "baja_mes": 0,
+   "motivo": "39% más barato que en Hites ($189.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "12:40",
+   "visto": "2026-12-24T15:40:21+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "12:40",
+   "visto": "2026-12-24T15:40:21+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-24T13:20:17+00:00",
- "ultima_revision": "2026-12-24T15:00:27+00:00"
+ "ultima_comparacion": "2026-12-24T15:40:21+00:00",
+ "ultima_revision": "2026-12-24T15:40:21+00:00"
 }
