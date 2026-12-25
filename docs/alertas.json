@@ -472,8 +472,74 @@
    "hora": "10:30",
    "visto": "2026-12-25T13:30:26+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2397230",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Watch-S4-Negro/00694181271166",
+   "titulo": "Xiaomi Watch S4 - Rainbow",
+   "foto": "https://i5.walmartimages.cl/asr/3b229700-3c77-4c26-9e37-0aa2bb8c152b.12f0c99b54bbc8ebf471f5689bf7b70d.jpeg",
+   "precio": 115000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 115000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 189990.0
+    }
+   ],
+   "precio_anterior": 189990.0,
+   "descuento_total": 39,
+   "baja_mes": 0,
+   "motivo": "39% más barato que en Hites ($189.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "12:50",
+   "visto": "2026-12-25T15:50:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381844",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-PrimaLatte-autom-tica-Bvstem6604r-052-color-rojo/00005389117936",
+   "titulo": "Oster Primalatte BVSTEM6604R",
+   "foto": "https://i5.walmartimages.cl/asr/3f300668-20e2-45ff-b5f3-d8a0f52394cc.54da73ccf677831666e425e8243a1853.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": 99990.0,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 149990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 187990.0
+    }
+   ],
+   "precio_anterior": 149990.0,
+   "descuento_total": 33,
+   "baja_mes": 0,
+   "motivo": "33% más barato que en Hites ($149.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 42,
+   "hora": "12:50",
+   "visto": "2026-12-25T15:50:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-25T13:30:26+00:00",
- "ultima_revision": "2026-12-25T15:20:19+00:00"
+ "ultima_comparacion": "2026-12-25T15:50:19+00:00",
+ "ultima_revision": "2026-12-25T15:50:19+00:00"
 }
