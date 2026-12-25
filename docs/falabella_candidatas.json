@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-24",
- "generado": "2026-12-24T03:01:18+00:00",
- "revisados": 516,
+ "fecha": "2026-12-25",
+ "generado": "2026-12-25T03:01:15+00:00",
+ "revisados": 518,
  "candidatas": [
   {
    "id": "FAL16387911",
@@ -14,10 +14,10 @@
    "descuento_pct": 55,
    "vendedor": "Falabella",
    "nota": 4.3,
-   "resenas": 3953,
+   "resenas": 3954,
    "foto": "https://media.falabella.com/falabellaCL/16387911_1/public",
    "mas_vendido": false,
-   "puntaje": 464.7,
+   "puntaje": 464.8,
    "busqueda": "colchon"
   },
   {
@@ -55,6 +55,23 @@
    "busqueda": "celular"
   },
   {
+   "id": "FALprod129935274",
+   "url": "https://www.falabella.com/falabella-cl/product/prod129935274/Celular-Samsung-Galaxy-S25-256GB",
+   "titulo": "Galaxy S25 256 GB 12GB RAM GPU 8 Núcleos",
+   "marca": "SAMSUNG",
+   "precio": 669990,
+   "precio_anterior": 1069990,
+   "precio_cmr": 639990,
+   "descuento_pct": 37,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 17034,
+   "foto": "https://media.falabella.com/falabellaCL/17354674_1/public",
+   "mas_vendido": false,
+   "puntaje": 424.3,
+   "busqueda": "celular"
+  },
+  {
    "id": "FAL123953516",
    "url": "https://www.falabella.com/falabella-cl/product/123953516/Freidora-de-Aire-Max-Edition-12L-Kitchen-It",
    "titulo": "Freidora de Aire Max Edition 12L Kitchen-It",
@@ -65,10 +82,10 @@
    "descuento_pct": 53,
    "vendedor": "Kitchen-it",
    "nota": 4.7,
-   "resenas": 1194,
+   "resenas": 1196,
    "foto": "https://media.falabella.com/falabellaCL/123953517_01/public",
    "mas_vendido": false,
-   "puntaje": 412.2,
+   "puntaje": 412.3,
    "busqueda": "freidora de aire"
   },
   {
@@ -82,10 +99,10 @@
    "descuento_pct": 46,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 2152,
+   "resenas": 2154,
    "foto": "https://media.falabella.com/falabellaCL/17290780_1/public",
    "mas_vendido": false,
-   "puntaje": 389.3,
+   "puntaje": 389.2,
    "busqueda": "audifonos"
   },
   {
@@ -117,7 +134,7 @@
    "vendedor": "Sleve Mobile",
    "nota": 4.6,
    "resenas": 138,
-   "foto": "https://media.falabella.com/falabellaCL/149157495_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/149157494_01/public",
    "mas_vendido": false,
    "puntaje": 363.5,
    "busqueda": "audifonos"
@@ -133,28 +150,11 @@
    "descuento_pct": 40,
    "vendedor": "Adidas",
    "nota": 4.8,
-   "resenas": 2132,
-   "foto": "https://media.falabella.com/falabellaCL/140892059_01/public",
+   "resenas": 2134,
+   "foto": "https://media.falabella.com/falabellaCL/140892056_01/public",
    "mas_vendido": false,
    "puntaje": 347.7,
    "busqueda": "zapatillas"
-  },
-  {
-   "id": "FAL3031463",
-   "url": "https://www.falabella.com/falabella-cl/product/3031463/Banderas-Perfume-Blue-Seduction-Woman-Edt-200ml-Antonio-Banderas",
-   "titulo": "Banderas Perfume Blue Seduction Woman Edt 200ml Banderas",
-   "marca": "ANTONIO BANDERAS",
-   "precio": 19990,
-   "precio_anterior": 35990,
-   "precio_cmr": null,
-   "descuento_pct": 44,
-   "vendedor": "Falabella",
-   "nota": 4.8,
-   "resenas": 1035,
-   "foto": "https://media.falabella.com/falabellaCL/3031463_1/public",
-   "mas_vendido": false,
-   "puntaje": 342.7,
-   "busqueda": "perfume"
   },
   {
    "id": "FAL883403537",
@@ -174,6 +174,23 @@
    "busqueda": "freidora de aire"
   },
   {
+   "id": "FAL80896011",
+   "url": "https://www.falabella.com/falabella-cl/product/80896011/bpw-pink-edt-100ml-fg-g",
+   "titulo": "Perfume Mujer Big Pony Pink 2 Eau de Toilette100ml",
+   "marca": "RALPH LAUREN",
+   "precio": 29990,
+   "precio_anterior": 66990,
+   "precio_cmr": null,
+   "descuento_pct": 55,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 296,
+   "foto": "https://media.falabella.com/falabellaCL/80896011_1/public",
+   "mas_vendido": false,
+   "puntaje": 323.2,
+   "busqueda": "perfume"
+  },
+  {
    "id": "FALprod104966824",
    "url": "https://www.falabella.com/falabella-cl/product/prod104966824/Galaxy-FIT3-Samsung",
    "titulo": "Galaxy Fit 3 Resistencia Agua IP68 Autonomía 13 días Correa Silicona",
@@ -185,7 +202,7 @@
    "vendedor": "Falabella",
    "nota": 4.4,
    "resenas": 1365,
-   "foto": "https://media.falabella.com/falabellaCL/17032338_1/public",
+   "foto": "https://media.falabella.com/falabellaCL/17032337_1/public",
    "mas_vendido": false,
    "puntaje": 319.2,
    "busqueda": "smartwatch"
@@ -235,28 +252,11 @@
    "descuento_pct": 48,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 413,
+   "resenas": 415,
    "foto": "https://media.falabella.com/falabellaCL/16937599_1/public",
    "mas_vendido": false,
-   "puntaje": 308.6,
+   "puntaje": 308.8,
    "busqueda": "aspiradora"
-  },
-  {
-   "id": "FAL15467719",
-   "url": "https://www.falabella.com/falabella-cl/product/15467719/Perfume-Hombre-Boss-Selection-Eau-de-Toilette-100Ml",
-   "titulo": "BOSS Selection Eau De Toilette Para Hombre 100 Ml",
-   "marca": "HUGO BOSS",
-   "precio": 44990,
-   "precio_anterior": 99990,
-   "precio_cmr": null,
-   "descuento_pct": 55,
-   "vendedor": "Falabella",
-   "nota": 4.6,
-   "resenas": 198,
-   "foto": "https://media.falabella.com/falabellaCL/15467719_1/public",
-   "mas_vendido": false,
-   "puntaje": 305.2,
-   "busqueda": "perfume"
   },
   {
    "id": "FAL132168247",
@@ -270,7 +270,7 @@
    "vendedor": "Adidas",
    "nota": 4.8,
    "resenas": 933,
-   "foto": "https://media.falabella.com/falabellaCL/132168250_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/132168983_01/public",
    "mas_vendido": false,
    "puntaje": 301.3,
    "busqueda": "zapatillas"
@@ -286,11 +286,28 @@
    "descuento_pct": 45,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 617,
-   "foto": "https://media.falabella.com/falabellaCL/17363751_1/public",
+   "resenas": 618,
+   "foto": "https://media.falabella.com/falabellaCL/17363752_1/public",
    "mas_vendido": false,
-   "puntaje": 299.4,
+   "puntaje": 299.3,
    "busqueda": "smartwatch"
+  },
+  {
+   "id": "FAL2798641",
+   "url": "https://www.falabella.com/falabella-cl/product/2798641/banderas-perfume-mediterraneo-edt-200ml-banderas",
+   "titulo": "Banderas Perfume Mediterráneo Edt 200Ml Banderas",
+   "marca": "ANTONIO BANDERAS",
+   "precio": 15990,
+   "precio_anterior": 24990,
+   "precio_cmr": null,
+   "descuento_pct": 36,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 1474,
+   "foto": "https://media.falabella.com/falabellaCL/2798641_1/public",
+   "mas_vendido": false,
+   "puntaje": 294.8,
+   "busqueda": "perfume"
   },
   {
    "id": "FAL80526942",
@@ -303,10 +320,10 @@
    "descuento_pct": 39,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 1003,
+   "resenas": 1005,
    "foto": "https://media.falabella.com/falabellaCL/80526947_1/public",
    "mas_vendido": false,
-   "puntaje": 289.5,
+   "puntaje": 289.7,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -338,7 +355,7 @@
    "vendedor": "Falabella",
    "nota": 4.7,
    "resenas": 252,
-   "foto": "https://media.falabella.com/falabellaCL/4028358_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/15098015_01/public",
    "mas_vendido": false,
    "puntaje": 274.5,
    "busqueda": "cafetera"
@@ -371,28 +388,11 @@
    "descuento_pct": 38,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 593,
+   "resenas": 595,
    "foto": "https://media.falabella.com/falabellaCL/80526951_1/public",
    "mas_vendido": false,
-   "puntaje": 250.7,
+   "puntaje": 250.9,
    "busqueda": "parlante bluetooth"
-  },
-  {
-   "id": "FAL17667491",
-   "url": "https://www.falabella.com/falabella-cl/product/17667491/celular-samsung-galaxy-s26-256gb",
-   "titulo": "Celular Galaxy S26 256GB",
-   "marca": "SAMSUNG",
-   "precio": 799990,
-   "precio_anterior": 1109990,
-   "precio_cmr": null,
-   "descuento_pct": 28,
-   "vendedor": "Falabella",
-   "nota": 4.9,
-   "resenas": 1894,
-   "foto": "https://media.falabella.com/falabellaCL/17667492_1/public",
-   "mas_vendido": false,
-   "puntaje": 241.9,
-   "busqueda": "celular"
   },
   {
    "id": "FAL130876230",
@@ -439,10 +439,10 @@
    "descuento_pct": 33,
    "vendedor": "Falabella",
    "nota": 4.5,
-   "resenas": 52,
+   "resenas": 54,
    "foto": "https://media.falabella.com/falabellaCL/80771310_01/public",
    "mas_vendido": false,
-   "puntaje": 132.4,
+   "puntaje": 134.2,
    "busqueda": "notebook"
   }
  ]
