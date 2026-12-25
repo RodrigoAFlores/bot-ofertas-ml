@@ -596,8 +596,70 @@
    "hora": "15:10",
    "visto": "2026-12-25T18:10:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382265",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Oster-para-Frapp-con-licuadora-Bvstdc03b-052-Negro/00005389117141",
+   "titulo": "Oster BVSTDC03B-052",
+   "foto": "https://i5.walmartimages.cl/asr/a2268315-863d-4f36-8363-2a65c8d68ef5.4aea96311dceafb365a9b8e60d33487b.jpeg",
+   "precio": 64990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 64990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 99990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 107990.0
+    }
+   ],
+   "precio_anterior": 99990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($99.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "17:40",
+   "visto": "2026-12-25T20:40:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/6771a908-441d-4dd1-8cb5-b0a499f827ae.69d13e03d6618e3de615c3a5515df6b7.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "17:40",
+   "visto": "2026-12-25T20:40:18+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-25T18:10:19+00:00",
- "ultima_revision": "2026-12-25T20:00:34+00:00"
+ "ultima_comparacion": "2026-12-25T20:40:18+00:00",
+ "ultima_revision": "2026-12-25T20:40:18+00:00"
 }
