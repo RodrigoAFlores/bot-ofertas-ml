@@ -538,8 +538,66 @@
    "hora": "12:50",
    "visto": "2026-12-25T15:50:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2428327",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-50-LED-4K-UHD-50Ut7300Psa-Smart-TV-LG/00880608449418",
+   "titulo": "LG 50UT7300PSA",
+   "foto": "https://i5.walmartimages.cl/asr/8fbafe90-c66e-4083-851d-5a028bc98342.35a7585b616957c5b0c3870b25600d1b.jpeg",
+   "precio": 249990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 249990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 399990.0
+    }
+   ],
+   "precio_anterior": 399990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Ripley ($399.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "15:10",
+   "visto": "2026-12-25T18:10:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382603",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Refrigeradores",
+   "url": "https://www.lider.cl/ip/Refrigerador-Bottom-Freezer-Fr-o-directo-184-Litros-RD-2225SI/00780733379858",
+   "titulo": "Sindelen RD-2225SI",
+   "foto": "https://i5.walmartimages.cl/asr/bc6e2911-6014-490c-8250-c767d0a927db.8771ece7c781b2de0599c5cc1d883366.jpeg",
+   "precio": 209990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 209990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 337990.0
+    }
+   ],
+   "precio_anterior": 337990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Mercado Libre ($337.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "15:10",
+   "visto": "2026-12-25T18:10:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-25T15:50:19+00:00",
- "ultima_revision": "2026-12-25T17:40:19+00:00"
+ "ultima_comparacion": "2026-12-25T18:10:19+00:00",
+ "ultima_revision": "2026-12-25T18:10:19+00:00"
 }
