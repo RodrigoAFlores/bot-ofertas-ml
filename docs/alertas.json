@@ -306,8 +306,102 @@
    "hora": "09:10",
    "visto": "2026-12-26T12:10:19+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL135128670",
+   "url": "https://www.falabella.com/falabella-cl/product/135128670/colchon-emma-confort-premium-2-plazas-plus",
+   "titulo": "Colchón Confort Premium 2 Plazas Plus",
+   "marca": "EMMA",
+   "precio": 214990,
+   "precio_anterior": 624969,
+   "precio_cmr": 204990,
+   "descuento_pct": 66,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.0,
+   "resenas": 88,
+   "foto": "https://media.falabella.com/falabellaCL/135128944_01/public",
+   "mas_vendido": false,
+   "puntaje": 269.0,
+   "busqueda": "colchon",
+   "mejor_precio": 204990,
+   "descuento_total": 67,
+   "extra_cmr": 5,
+   "baja_real": 0,
+   "motivo": "67% de descuento",
+   "puntaje_alerta": 263.6,
+   "otras_tiendas": null,
+   "hora": "09:40",
+   "visto": "2026-12-26T12:40:26+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL80149813",
+   "url": "https://www.falabella.com/falabella-cl/product/80149813/AUDIFONO-OVER-EAR-SPACE-ONE-AZ",
+   "titulo": "Audifono Over Ear Space One Soundcore",
+   "marca": "SOUNDCORE BY ANKER",
+   "precio": 59990,
+   "precio_anterior": 129990,
+   "precio_cmr": 56990,
+   "descuento_pct": 54,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 161,
+   "foto": "https://media.falabella.com/falabellaCL/80149816_1/public",
+   "mas_vendido": false,
+   "puntaje": 280.0,
+   "busqueda": "audifonos",
+   "mejor_precio": 56990,
+   "descuento_total": 56,
+   "extra_cmr": 5,
+   "baja_real": 0,
+   "motivo": "56% de descuento · 5% más barato que en Ripley",
+   "puntaje_alerta": 262.2,
+   "otras_tiendas": [
+    {
+     "tienda": "Ripley",
+     "precio": 59990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 79990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 129990.0
+    }
+   ],
+   "hora": "09:40",
+   "visto": "2026-12-26T12:40:26+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL147151184",
+   "url": "https://www.falabella.com/falabella-cl/product/147151184/Freidora-de-Aire-Air-Fryer-Chic-Prime-5-L-con-Visor-EasyWays",
+   "titulo": "Freidora de Aire Air Fryer Chic Prime 5 L con Visor",
+   "marca": "EASYWAYS",
+   "precio": 49990,
+   "precio_anterior": 129990,
+   "precio_cmr": 44990,
+   "descuento_pct": 62,
+   "vendedor": "Easyways",
+   "nota": 4.9,
+   "resenas": 67,
+   "foto": "https://media.falabella.com/falabellaCL/147151188_01/public",
+   "mas_vendido": false,
+   "puntaje": 289.4,
+   "busqueda": "freidora de aire",
+   "mejor_precio": 44990,
+   "descuento_total": 65,
+   "extra_cmr": 10,
+   "baja_real": 0,
+   "motivo": "65% de descuento",
+   "puntaje_alerta": 261.6,
+   "otras_tiendas": null,
+   "hora": "09:40",
+   "visto": "2026-12-26T12:40:26+00:00",
+   "estado": "avisada"
   }
  ],
  "ultima_comparacion": "2026-12-26T11:00:24+00:00",
- "ultima_revision": "2026-12-26T12:10:19+00:00"
+ "ultima_revision": "2026-12-26T12:40:26+00:00"
 }
