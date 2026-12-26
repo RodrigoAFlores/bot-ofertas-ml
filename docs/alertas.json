@@ -567,8 +567,74 @@
    "hora": "12:39",
    "visto": "2026-12-26T15:39:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 319990.0
+    }
+   ],
+   "precio_anterior": 319990.0,
+   "descuento_total": 45,
+   "baja_mes": 0,
+   "motivo": "45% más barato que en Falabella ($319.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "15:00",
+   "visto": "2026-12-26T18:00:22+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382974",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Inissia-Negra/00763075178381",
+   "titulo": "Nespresso Inissia D40 - Negro",
+   "foto": "https://i5.walmartimages.cl/asr/3498e48b-2c99-4eef-96fd-40c85a975371.82f928f9de27b0bc5e024f4037dbd4cd.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 139990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Paris ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "15:00",
+   "visto": "2026-12-26T18:00:22+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-26T15:39:16+00:00",
- "ultima_revision": "2026-12-26T17:20:21+00:00"
+ "ultima_comparacion": "2026-12-26T18:00:22+00:00",
+ "ultima_revision": "2026-12-26T18:00:22+00:00"
 }
