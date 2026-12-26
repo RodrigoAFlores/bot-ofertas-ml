@@ -493,8 +493,82 @@
    "hora": "10:20",
    "visto": "2026-12-26T13:20:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382970",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Essenza-Mini-Blanca/00763031151511",
+   "titulo": "Nespresso Essenza Mini C30 Blanco",
+   "foto": "https://i5.walmartimages.cl/asr/4ce88811-506b-42cb-bfe9-a93f2a19d670.6431316c5fe1fcbe1821110d5bb3956f.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 119990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 139990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 149990.0
+    }
+   ],
+   "precio_anterior": 119990.0,
+   "descuento_total": 42,
+   "baja_mes": 0,
+   "motivo": "42% más barato que en Ripley ($119.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 54,
+   "hora": "12:39",
+   "visto": "2026-12-26T15:39:16+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2432550",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Vertuo-Pop-Negra/00763031156335",
+   "titulo": "Nespresso Vertuo Pop Negra",
+   "foto": "https://i5.walmartimages.cl/asr/13380e9a-eb1c-43aa-860e-a530d8de5926.759107852db7c5b182d42d3ca93ca651.jpeg",
+   "precio": 89990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 89990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 149990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 179990.0
+    }
+   ],
+   "precio_anterior": 149990.0,
+   "descuento_total": 40,
+   "baja_mes": 0,
+   "motivo": "40% más barato que en Ripley ($149.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 52,
+   "hora": "12:39",
+   "visto": "2026-12-26T15:39:16+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-26T13:20:18+00:00",
- "ultima_revision": "2026-12-26T15:00:25+00:00"
+ "ultima_comparacion": "2026-12-26T15:39:16+00:00",
+ "ultima_revision": "2026-12-26T15:39:16+00:00"
 }
