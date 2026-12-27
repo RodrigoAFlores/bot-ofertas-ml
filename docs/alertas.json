@@ -509,8 +509,74 @@
    "hora": "10:10",
    "visto": "2026-12-27T13:10:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 319990.0
+    }
+   ],
+   "precio_anterior": 319990.0,
+   "descuento_total": 45,
+   "baja_mes": 0,
+   "motivo": "45% más barato que en Falabella ($319.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "12:20",
+   "visto": "2026-12-27T15:20:20+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2388508",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-El-ctrica-Inissia-Rojo/00763042870261",
+   "titulo": "Nespresso Inissia C40 - Rojo",
+   "foto": "https://i5.walmartimages.cl/asr/6b19de46-5c47-4b6e-a89e-19879fcc9f90.63ffa8996229d88448857033c9a6874c.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 119990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 131990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Ripley ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "12:20",
+   "visto": "2026-12-27T15:20:20+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-27T13:10:18+00:00",
- "ultima_revision": "2026-12-27T14:50:16+00:00"
+ "ultima_comparacion": "2026-12-27T15:20:20+00:00",
+ "ultima_revision": "2026-12-27T15:20:20+00:00"
 }
