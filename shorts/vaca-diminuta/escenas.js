@@ -1,9 +1,14 @@
-// ESCENAS del reel "La vaca diminuta". Por ahora solo la escena 1 (muestra de 5 s).
+// ESCENAS del reel "La vaca diminuta". Voz: Sebastián (ElevenLabs), a pedido de Rodrigo.
 Object.assign(C, {
   vaca: "#f3dcc0", vacaC: "#fff3e2", vacaO: "#d9b48c", mancha: "#b8713f", manchaO: "#965729", hocico: "#f6a9a4", hocicoO: "#d97f80",
   cuerno: "#a88a62", pezuna: "#4a342a", oro: "#eda84a", oroC: "#fbd08a", oroO: "#c97f2b", crema: "#ffe6bd", nariz: "#2a1c1a",
 });
-const EMOJIS = "🐄😳";
+const EMOJIS = "🐄😳🥛💪🏆👑📸🏡💕💬👆🔔⏩🇮🇳🇧🇩";
+const RAFAGAS = [1];
+// dibuja con otra paleta (otras vacas)
+function conPaleta(pal, fn) { const b = {}; for (const k in pal) { b[k] = C[k]; C[k] = pal[k]; } fn(); Object.assign(C, b); }
+const LECHERA = { vaca: "#f1f2f6", vacaC: "#ffffff", vacaO: "#c9cedb", mancha: "#2b2d3a", manchaO: "#1c1e29" };
+const RANI = { vaca: "#fbf6ee", vacaC: "#ffffff", vacaO: "#ddd2c4", mancha: "#efe2d0", manchaO: "#c7b096" };
 
 // ---------- campo de la India (capas con profundidad) ----------
 function cieloCampo(c) {
@@ -57,6 +62,8 @@ function polen(c, t) {
   for (let i = 0; i < 34; i++) { const x = (r() * 1400 + t * 40) % 1400 - 160, y = 500 + r() * 1300 + Math.sin(t * 1.4 + i) * 26; c.fillStyle = `rgba(255,246,190,${0.35 + 0.4 * r()})`; c.beginPath(); c.arc(x, y, 3 + r() * 5, 0, 7); c.fill(); }
 }
 
+// círculo que se cierra o se abre (como iris del motor, sin la cuña que sale cuando está descentrado)
+function circulo(c, p, x, y) { if (p >= 1) return; const R = Math.max(0, p) * 1500; c.fillStyle = "#0e1424"; c.beginPath(); c.rect(-10, -10, W + 20, H + 20); c.moveTo(x + R, y); c.arc(x, y, R, 0, Math.PI * 2, true); c.fill("evenodd"); }
 // ---------- piezas comunes ----------
 function pata(c, x, yCad, ancho, col, colPie, ang, alza) {
   c.save(); c.translate(x, -yCad); c.rotate(ang); const L = yCad - alza;
@@ -66,6 +73,8 @@ function pata(c, x, yCad, ancho, col, colPie, ang, alza) {
   c.restore();
 }
 function ojoAnimal(c, x, y, r, e, parp) {
+  if (e.ojos === "brillo") { estrellita(c, x, y, r * 1.6, 0, C.ama); estrellita(c, x, y, r * 0.8, 0.4, "#fff"); return; }
+  if (e.ojos === "dormido") { c.strokeStyle = "#2b1a14"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(x, y - r * 0.2, r * 0.85, 0.35, Math.PI - 0.35); c.stroke(); return; }
   c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, r, r * 1.12, 0, 0, 7); c.fill();
   c.fillStyle = "#2b1a14"; c.beginPath(); c.arc(x + r * (e.mx ?? 0.25), y + r * (e.my ?? 0), r * 0.72, 0, 7); c.fill();
   c.fillStyle = "#fff"; c.beginPath(); c.arc(x + r * (e.mx ?? 0.25) - r * 0.2, y + r * (e.my ?? 0) - r * 0.28, r * 0.26, 0, 7); c.fill();
@@ -104,15 +113,18 @@ function vaca(c, x, y, s, e = {}, flip = false) {
   c.fillStyle = C.vaca; c.beginPath(); c.ellipse(4, -8, 82, 76, 0, 0, 7); c.fill();
   c.fillStyle = C.vacaC; c.beginPath(); c.ellipse(30, -10, 30, 62, -0.25, 0, 7); c.fill();
   c.fillStyle = C.mancha; c.beginPath(); c.ellipse(-22, -16, 42, 44, 0.2, 0, 7); c.fill();
+  const ma = e.mastica || 0; c.fillStyle = C.hocicoO; c.beginPath(); c.ellipse(56 + ma * 9, 50 + Math.abs(ma) * 7, 46, 32, 0.12, 0, 7); c.fill();
+  if (e.pasto) { c.lineCap = "round"; c.lineWidth = 7; for (const [d, col] of [[0, "#4fae4a"], [12, "#7bcf5a"], [-10, "#3f9140"]]) { c.strokeStyle = col; c.beginPath(); c.moveTo(84, 58); c.quadraticCurveTo(120, 62 + d, 142 + ma * 10, 84 + d * 1.6); c.stroke(); } }
   c.fillStyle = C.hocico; c.beginPath(); c.ellipse(58, 34, 62, 43, 0.12, 0, 7); c.fill();
   c.fillStyle = C.hocicoO; c.beginPath(); c.ellipse(84, 20, 9, 12, 0.3, 0, 7); c.fill(); c.beginPath(); c.ellipse(46, 18, 8, 11, 0.3, 0, 7); c.fill();
   if (e.boca) { c.fillStyle = "#8c3540"; c.beginPath(); c.ellipse(66, 54, 20 * e.boca, 15 * e.boca, 0, 0, 7); c.fill(); }
-  else { c.strokeStyle = C.hocicoO; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(64, 40, 24, 0.5, 2.4); c.stroke(); }
+  else if (!e.pasto) { c.strokeStyle = C.hocicoO; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(64, 40, 24, 0.5, 2.4); c.stroke(); }
   c.fillStyle = C.mancha; c.beginPath(); c.ellipse(2, -74, 34, 20, -0.1, 0, 7); c.fill(); c.beginPath(); c.ellipse(16, -60, 17, 21, 0.3, 0, 7); c.fill();
   oreja(-52, -34, 0.12, C.mancha);
   ojoAnimal(c, -8, -14, 22, e, C.manchaO); ojoAnimal(c, 52, -20, 18, e, C.vacaO);
   c.strokeStyle = "#2b1a14"; c.lineWidth = 5; for (const a of [-2.5, -2.05, -1.6]) { c.beginPath(); c.moveTo(-8 + Math.cos(a) * 23, -14 + Math.sin(a) * 25); c.lineTo(-8 + Math.cos(a) * 36, -14 + Math.sin(a) * 38); c.stroke(); }
   c.fillStyle = "rgba(255,110,130,0.4)"; c.beginPath(); c.ellipse(-18, 26, 19, 11, 0, 0, 7); c.fill();
+  if (e.corona) c.fillStyle = "#000"; if (e.corona) emoji(c, "👑", 4, -118, 130, e.corona, -0.08);
   c.restore(); c.restore();
 }
 
@@ -154,7 +166,7 @@ function polvo(c, x, y, tau) { if (tau <= 0 || tau > 0.7) return; const r = rnd(
 // =====================================================================
 // ESCENA 1 — gancho: la vaquita sola; entra el golden y es más alto; congelado en "perro"
 // =====================================================================
-const S1 = { adulta: 1.2, entra: 1.55, para: 2.85, perro: 3.93 };
+const S1 = { adulta: 1.2, entra: 1.55, para: 2.85, perro: 3.88 };
 function escena1(c, t) {
   const v = t - VO[0], hielo = v > S1.perro, pc = v - S1.perro;
   const tA = hielo ? VO[0] + S1.perro : t, a = tA - VO[0];
@@ -192,11 +204,266 @@ function escena1(c, t) {
   if (t < 0.18) destello(c, 1 - t / 0.18, "0,0,0");
 }
 
-const ESC = [escena1];
+
+// =====================================================================
+// ESCENA 2 — la vaca lechera gigante; la cámara baja y para en seco en la Punganur
+// =====================================================================
+const S2 = { mide: 2.0, baja: 3.2, punga: 4.8, metro: 7.0 };
+function cruzaVaca(c, p) { // la vaca lechera pasa pegada a la cámara y tapa la pantalla (p: 0 → 1 tapa, 1 → 2 se va)
+  if (p <= 0 || p >= 2) return;
+  conPaleta(LECHERA, () => vaca(c, lerp(-4200, 5300, p / 2), 3330, 9, { paso: p * 0.5, anda: 0.5 }, false));
+}
+function escena2(c, t) {
+  const v = t - VO[1], SUELO = 1575, XL = 420, XP = 1270, frena = v - S2.punga;
+  const sube = suave((v - 0.15) / 1.5), b = v < S2.baja ? 0 : clamp((v - S2.baja) / (S2.punga - S2.baja), 0, 1), bj = b * b * (3 - 2 * b);
+  const cam = { x: lerp(lerp(470, 440, sube), 1040, bj) + sacudida(frena, 22, 8, 17), y: lerp(lerp(1400, 1060, sube), 1015, bj), z: lerp(lerp(1.5, 0.82, sube), 1.0, bj) + 0.04 * suave((v - S2.metro + 0.4) / 0.6) };
+  const mira = suave((v - S2.punga + 0.5) / 0.5);
+  conCamara(c, cam, [
+    [0.15, () => cieloCampo(c)], [0.25, () => nubes(c, t)], [0.5, () => colinas(c, t)],
+    [1, () => {
+      prado(c, t);
+      conPaleta(LECHERA, () => vaca(c, XL, SUELO - 20, 2.15, { resp: Math.sin(t * 2.5), cola: Math.sin(t * 2.2) * 0.2, cabeza: 0.04 * Math.sin(t * 2) + 0.42 * mira, oreja: Math.sin(t * 5) * 0.08, campana: Math.sin(t * 4) * 0.1, my: 0.3 * mira, parpado: ventana(t, 1.9, 2.1, 0.08, 0.08) }));
+      if (b > 0) vaca(c, XP + 40 + 620 * (1 - bj), SUELO + 25, 1.24, { anda: 1 - suave(frena / 0.1 + 1), paso: t * 2, resp: Math.sin(t * 4), cola: Math.sin(t * 3.6) * 0.25, cabeza: -0.24 + Math.sin(t * 2.8) * 0.04 + sacudida(frena, 0.12), oreja: Math.sin(t * 6) * 0.1 + sacudida(frena, 0.4), campana: Math.sin(t * 5) * 0.12, my: -0.25, parpado: ventana(v, 5.6, 5.8, 0.08, 0.08) }, true);
+      // regla vertical de la vaca grande
+      const p = salida((v - S2.mide) / 0.4);
+      if (p > 0 && b < 0.6) { const y1 = SUELO - 20, y0 = y1 - 400 * 2.15; for (const [an, co] of [[24, C.tinta], [12, C.ama]]) { c.strokeStyle = co; c.lineWidth = an; c.lineCap = "round"; c.beginPath(); c.moveTo(-140, y1); c.lineTo(-140, lerp(y1, y0, p)); c.moveTo(-180, y1); c.lineTo(-100, y1); if (p > 0.95) { c.moveTo(-180, y0); c.lineTo(-100, y0); } c.stroke(); } }
+    }],
+    [1.35, () => polen(c, t)],
+  ]);
+  vineta(c, 0.35);
+  if (v < S2.baja + 0.35) etiqueta(c, "CASI 1,5 METROS", 540, 1640, t, VO[1] + S2.mide + 0.1, C.ama, "#16203a", 76);
+  titulo(c, ["VACA PUNGANUR"], 250, VO[1] + S2.punga, t, 128, [C.ama]);
+  etiqueta(c, "INDIA 🇮🇳", 850, 380, t, VO[1] + S2.punga + 0.55, "#ffffff", "#e2703a", 60, 0.04);
+  etiqueta(c, "¡MENOS DE 1 METRO!", 600, 1660, t, VO[1] + S2.metro, "#ffffff", C.rojo, 78);
+  cruzaVaca(c, clamp((t - (DUR[1] - 0.5)) / 0.5, 0, 1)); destello(c, (t - (DUR[1] - 0.22)) / 0.2);
+}
+
+// =====================================================================
+// ESCENA 3 — ¿da leche? primer plano masticando, ojos de estrella, botellas, forzuda
+// =====================================================================
+const S3 = { si: 1.15, dos: 2.45, b1: 2.72, b2: 3.08, b3: 3.42, chiqui: 4.36, trab: 5.56 };
+function botella(c, x, y, s, lleno = 1, alfa = 1) {
+  if (s <= 0) return;
+  c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha = alfa;
+  const f = new Path2D("M-34 -300 L34 -300 L34 -236 C40 -196 78 -190 78 -140 L78 -26 C78 -8 66 0 50 0 L-50 0 C-66 0 -78 -8 -78 -26 L-78 -140 C-78 -190 -40 -196 -34 -236Z");
+  c.fillStyle = "rgba(190,225,245,0.55)"; c.fill(f);
+  c.save(); c.clip(f); c.fillStyle = "#ffffff"; c.fillRect(-90, -225 * lleno, 180, 230); c.restore();
+  c.strokeStyle = "#5b8fc0"; c.lineWidth = 9; c.lineJoin = "round"; if (lleno < 1) c.setLineDash([22, 14]); c.stroke(f); c.setLineDash([]);
+  c.fillStyle = "#e2453c"; redondo(c, -44, -334, 88, 42, 12); c.fill();
+  c.fillStyle = "#3d7fd0"; redondo(c, -62, -122, 124, 66, 12); c.fill(); c.font = "700 46px Fredoka"; c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText("1 L", 0, -72); c.textAlign = "left";
+  c.fillStyle = "rgba(255,255,255,0.75)"; redondo(c, -62, -190, 13, 58, 6); c.fill(); c.restore();
+}
+function escena3(c, t) {
+  const v = t - VO[2], SUELO = 1575;
+  const fondo = () => [[0.15, () => cieloCampo(c)], [0.25, () => nubes(c, t)], [0.5, () => colinas(c, t)]];
+  if (v < S3.si) {
+    // primer plano comiendo pasto
+    const z = 2.05 + 0.18 * salida(t / 1.5);
+    conCamara(c, { x: 640, y: 1060, z, rot: -0.02 }, [...fondo(), [1, () => { prado(c, t); vaca(c, 400, SUELO, 1.15, { mastica: Math.sin(t * 13), pasto: true, cabeza: 0.06 + 0.1 * Math.sin(t * 3.2), oreja: Math.sin(t * 9) * 0.16, parpado: ventana(t, 0.75, 0.95, 0.07, 0.07), campana: Math.sin(t * 6) * 0.15 }); }]]);
+    vineta(c, 0.35); cruzaVaca(c, 1 + t / 0.5); destello(c, 1 - t / 0.25); return;
+  }
+  if (v < S3.dos) {
+    const q = v - S3.si, salto = Math.abs(Math.sin(q * 7.5)) * 70 * clamp(1 - q / 1.3, 0, 1);
+    conCamara(c, { x: 560, y: 1200, z: 1.2 + 0.1 * salida(q / 0.3) }, [...fondo(), [1, () => {
+      prado(c, t);
+      c.save(); c.translate(560, 1250); c.rotate(t * 0.5); for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.fillStyle = "rgba(255,244,170,0.4)"; c.beginPath(); c.moveTo(0, 0); c.lineTo(1100, -90); c.lineTo(1100, 90); c.fill(); } c.restore();
+      vaca(c, 510, SUELO - salto, 1.2, { ojos: "brillo", boca: 1, cabeza: -0.1 + Math.sin(t * 9) * 0.05, cola: Math.sin(t * 12) * 0.45, oreja: Math.sin(t * 14) * 0.25, campana: Math.sin(t * 16) * 0.5 });
+    }]]);
+    vineta(c, 0.35); destello(c, 0.8 - q * 6);
+  } else if (v < S3.chiqui) {
+    const q = v - S3.dos;
+    conCamara(c, { x: 540, y: 1165, z: 1 + 0.05 * suave(q / 1.8) }, [...fondo(), [1, () => {
+      prado(c, t);
+      vaca(c, 262, SUELO, 0.86, { mastica: Math.sin(t * 9) * 0.6, cabeza: 0.05 + 0.06 * Math.sin(t * 3) + sacudida(v - S3.b1 - 0.22, 0.12) + sacudida(v - S3.b2 - 0.22, 0.12), cola: Math.sin(t * 4) * 0.25, mx: 0.35, oreja: sacudida(v - S3.b1 - 0.22, 0.4) });
+      [[S3.b1, 632, 1], [S3.b2, 792, 1], [S3.b3, 952, 0.5]].forEach(([t0, x, ll], i) => {
+        const tau = v - t0; if (tau <= 0) return;
+        const cae = clamp(tau / 0.22, 0, 1), y = lerp(500, SUELO + 12, cae * cae) - (tau > 0.22 ? Math.abs(sacudida(tau - 0.22, 60, 7, 12)) : 0), ap = sacudida(tau - 0.22, 0.14, 9, 20);
+        c.fillStyle = "rgba(90,60,30,0.25)"; c.beginPath(); c.ellipse(x, SUELO + 14, 80 * cae, 13, 0, 0, 7); c.fill();
+        c.save(); c.translate(x, y); c.scale(1 + ap, 1 - ap); botella(c, 0, 0, 0.92, ll, i === 2 ? 0.75 : 1); c.restore();
+      });
+    }], [1.35, () => polen(c, t)]]);
+    vineta(c, 0.35); destello(c, 0.7 - q * 7);
+    etiqueta(c, "2 A 3 LITROS AL DÍA", 560, 1740, t, VO[2] + S3.b3 + 0.05, "#ffffff", "#2d7dd2", 74);
+  } else {
+    const q = v - S3.trab, fuerte = q > 0, g = v - S3.chiqui;
+    const z = fuerte ? 1.0 + 0.32 * rebote(q / 0.3) : lerp(1.05, 0.9, salida(g / 0.5));
+    conCamara(c, { x: 540, y: fuerte ? 1230 : 1180, z, rot: fuerte ? sacudida(q, 0.03, 6, 22) : 0 }, [...fondo(), [1, () => {
+      prado(c, t);
+      if (fuerte) { c.save(); c.translate(540, 1300); c.rotate(-t * 0.5); for (let i = 0; i < 14; i++) { c.rotate(Math.PI / 7); c.fillStyle = "rgba(255,212,59,0.42)"; c.beginPath(); c.moveTo(0, 0); c.lineTo(1200, -85); c.lineTo(1200, 85); c.fill(); } c.restore(); }
+      const s = fuerte ? 1.08 : 0.72;
+      vaca(c, fuerte ? 510 : 520, SUELO, s, fuerte ? { ojos: "brillo", cabeza: -0.18 + Math.sin(t * 7) * 0.03, resp: 2.5, cola: Math.sin(t * 8) * 0.3, campana: sacudida(q, 0.7, 3, 14) } : { cabeza: 0.1 + Math.sin(t * 3) * 0.05, my: 0.1, cola: Math.sin(t * 5) * 0.25, parpado: ventana(g, 0.45, 0.62, 0.07, 0.07) });
+    }]]);
+    vineta(c, 0.35); destello(c, 0.7 - g * 7); if (fuerte) destello(c, 0.6 - q * 6);
+    if (!fuerte) etiqueta(c, "CHIQUITITA…", 540, 900, t, VO[2] + S3.chiqui + 0.08, C.ama, "#16203a", 74);
+    if (fuerte) { emoji(c, "💪", 215, 830, 230, resorte(q - 0.1, 8, 16), 0.1 + Math.sin(t * 9) * 0.1); etiqueta(c, "¡PERO TRABAJADORA!", 540, 1745, t, VO[2] + S3.trab + 0.1, "#ffffff", "#27a55a", 76); }
+  }
+  titulo(c, ["¡SÍ DA", "LECHE! 🥛💪"], 270, VO[2] + S3.si + 0.05, t, 140);
+  destello(c, (t - (DUR[2] - 0.4)) / 0.4, "255,253,246");
+}
+
+// =====================================================================
+// ESCENA 4 — Rani: silueta, revelación, regla hasta 51 cm, corona y confeti, iris
+// =====================================================================
+const S4 = { rani: 3.05, bang: 4.16, regla: 5.3, cm: 5.95, record: 7.9 };
+function silla(c, x, y) { // silla común (asiento a 45 cm): da la escala. 7,84 px por cm
+  c.fillStyle = "#7a4a28"; for (const dx of [-120, 96]) { redondo(c, x + dx, y - 345, 26, 345, 8); c.fill(); }
+  c.fillStyle = "#8f5a33"; redondo(c, x + 92, y - 720, 34, 400, 12); c.fill(); redondo(c, x - 128, y - 720, 34, 400, 12); c.fill();
+  c.fillStyle = "#a96d40"; for (const dy of [-700, -600, -500]) { redondo(c, x - 110, y + dy, 220, 48, 14); c.fill(); }
+  c.fillStyle = "#c58550"; redondo(c, x - 146, y - 372, 292, 44, 16); c.fill();
+}
+function confeti(c, tau, n = 90) { if (tau <= 0) return; const r = rnd(44), cs = [C.ama, C.rosa, "#4cc3ff", "#5fd37a", "#ff7a3b"]; for (let i = 0; i < n; i++) { const x = r() * W + Math.sin(tau * 3 + i) * 40, y = -120 - r() * 900 + tau * (620 + r() * 420), a = tau * (3 + r() * 6) + i; c.save(); c.translate(x, y); c.rotate(a); c.scale(1, Math.cos(a * 1.7)); c.fillStyle = cs[i % 5]; c.fillRect(-13, -8, 26, 16); c.restore(); } }
+function escena4(c, t) {
+  const v = t - VO[3], SUELO = 1575, XR = 370, visto = v > S4.rani, q = v - S4.rani, luz = suave((v - S4.cm) / 0.35), rec = v - S4.record;
+  const cerca = rec > 0 ? rebote(rec / 0.35) : 0;
+  const cam = { x: lerp(lerp(470, 540, suave(q / 0.6)), 500, cerca), y: lerp(1190, 1230, cerca), z: visto ? lerp(1.42, 1.0, salida(q / 0.6)) + 0.05 * suave((v - 4) / 3) + 0.16 * cerca : lerp(1.12, 1.42, suave(t / 3.2)) };
+  conCamara(c, cam, [
+    [0.15, () => cieloCampo(c)], [0.25, () => nubes(c, t)], [0.5, () => colinas(c, t)],
+    [1, () => {
+      prado(c, t);
+      const os = lerp(0.66, 0.36, suave(q / 0.4)); c.fillStyle = `rgba(24,16,58,${os})`; c.fillRect(-1500, -1500, 5000, 5500);
+      // foco y rayos
+      const g = c.createRadialGradient(XR, 1330, 40, XR, 1330, 620); g.addColorStop(0, `rgba(255,240,180,${0.5 + 0.35 * luz})`); g.addColorStop(1, "rgba(255,240,180,0)"); c.fillStyle = g; c.fillRect(-600, 500, 2200, 1500);
+      if (luz > 0) { c.save(); c.translate(XR, 1330); c.rotate(t * 0.45); for (let i = 0; i < 14; i++) { c.rotate(Math.PI / 7); c.fillStyle = `rgba(255,226,110,${0.3 * luz})`; c.beginPath(); c.moveTo(0, 0); c.lineTo(1300, -95); c.lineTo(1300, 95); c.fill(); } c.restore(); }
+      if (visto) { c.save(); c.globalAlpha = suave(q / 0.4); silla(c, 915, SUELO + 6); c.restore(); }
+      c.save(); if (!visto) c.filter = "brightness(0.07)";
+      conPaleta(RANI, () => vaca(c, XR, SUELO, 1, { resp: Math.sin(t * 4), cabeza: Math.sin(t * 2.6) * 0.05 + sacudida(q, 0.15) - 0.12 * cerca, cola: Math.sin(t * 3.4) * 0.24, oreja: Math.sin(t * 6) * 0.1 + sacudida(q, 0.4), campana: Math.sin(t * 5) * 0.14 + sacudida(rec, 0.6, 3, 14), parpado: Math.max(ventana(v, 3.7, 3.88, 0.07, 0.07), ventana(v, 7.2, 7.4, 0.07, 0.07)), boca: rec > 0 ? 1 : 0, corona: rec > 0 ? resorte(rec, 7, 14) : 0 }));
+      c.restore();
+      // regla hasta el lomo
+      const p = salida((v - S4.regla) / (S4.cm - S4.regla));
+      if (p > 0) { const h = 402 * p, x = 96; c.fillStyle = C.tinta; redondo(c, x - 40, SUELO - h - 8, 80, h + 16, 14); c.fill(); c.fillStyle = C.ama; redondo(c, x - 32, SUELO - h, 64, h, 10); c.fill(); c.strokeStyle = C.tinta; c.lineWidth = 5; for (let k = 1; k * 39.2 < h; k++) { c.beginPath(); c.moveTo(x - 32, SUELO - k * 39.2); c.lineTo(x - (k % 2 ? 8 : -8), SUELO - k * 39.2); c.stroke(); }
+        if (p >= 0.98) { c.strokeStyle = "#fff"; c.lineWidth = 9; c.setLineDash([24, 18]); c.beginPath(); c.moveTo(x + 44, SUELO - 402); c.lineTo(1000, SUELO - 402); c.stroke(); c.setLineDash([]); } }
+    }],
+    [1.35, () => polen(c, t)],
+  ]);
+  vineta(c, visto ? 0.4 : 0.75);
+  if (visto) destello(c, 0.85 - q * 4);
+  if (v > S4.cm) destello(c, 0.4 - (v - S4.cm) * 3, "255,244,190");
+  if (v < S4.cm - 0.1) { etiqueta(c, "RANI", 540, 330, t, VO[3] + S4.rani + 0.05, C.ama, "#16203a", 150, -0.03); etiqueta(c, "BANGLADÉS 🇧🇩", 600, 500, t, VO[3] + S4.bang, "#ffffff", "#0b7a55", 66, 0.03); }
+  titulo(c, ["RANI:", "51 CM 🏆"], 280, VO[3] + S4.cm, t, 160);
+  if (v > S4.cm && rec < 0) etiqueta(c, "SILLA NORMAL", 885, 800, t, VO[3] + S4.cm + 0.5, "#ffffff", "#16203a", 46, 0);
+  etiqueta(c, "¡LA MÁS BAJITA JAMÁS REGISTRADA!", 540, 1745, t, VO[3] + S4.record + 0.3, C.ama, "#16203a", 52, -0.03);
+  confeti(c, rec);
+  const pi = (DUR[3] - t) / 0.5; if (pi < 1) circulo(c, pi * pi, W / 2 + (XR + 224 - cam.x) * cam.z, H / 2 + (SUELO - 424 - cam.y) * cam.z);
+}
+
+// =====================================================================
+// ESCENA 5 — el giro: multitud en cámara rápida con flashes; ella mastica tan tranquila
+// =====================================================================
+const S5 = { famosa: 0.96, miles: 2.1, ella: 5.0, tranq: 6.0 };
+function persona(c, x, y, s, k, t, cel) {
+  const r = rnd(k * 7919 * 131 + 4241); for (let i = 0; i < 5; i++) r(); const ropa = ["#e2453c", "#2d7dd2", "#27a55a", "#f0932b", "#8e5bd0", "#e84f93", "#17a2a2"][Math.floor(r() * 7)], piel = ["#8a5636", "#a86c45", "#c68a5e", "#70432a", "#e0ab82"][Math.floor(r() * 5)], pelo = ["#1d1512", "#2e1f18", "#4a3022"][Math.floor(r() * 3)], largo = r() > 0.5;
+  const bob = Math.sin(t * (5 + r() * 3) + k) * 9;
+  c.save(); c.translate(x, y + bob); c.scale(s, s);
+  if (largo) { c.fillStyle = pelo; redondo(c, -88, -760, 176, 230, 80); c.fill(); }
+  c.fillStyle = ropa; c.beginPath(); c.moveTo(-128, 0); c.lineTo(-136, -420); c.quadraticCurveTo(-130, -540, -40, -548); c.lineTo(40, -548); c.quadraticCurveTo(130, -540, 136, -420); c.lineTo(128, 0); c.fill();
+  c.fillStyle = "rgba(255,255,255,0.22)"; for (const yy of [-330, -210]) c.fillRect(-132, yy, 264, 22);
+  c.fillStyle = piel; redondo(c, -28, -590, 56, 70, 20); c.fill(); c.beginPath(); c.ellipse(0, -660, 78, 88, 0, 0, 7); c.fill();
+  c.fillStyle = pelo; c.beginPath(); c.arc(0, -676, 84, Math.PI * 1.02, Math.PI * 1.98); c.quadraticCurveTo(30, -716, -82, -668); c.fill();
+  c.fillStyle = "#1a1210"; for (const dx of [-28, 28]) { c.beginPath(); c.ellipse(dx, -652, 9, 12, 0, 0, 7); c.fill(); }
+  c.fillStyle = "#7c2b2b"; c.beginPath(); c.arc(0, -622, 24, 0, Math.PI); c.fill(); c.fillStyle = "#fff"; c.fillRect(-18, -622, 36, 8);
+  // brazos con celular
+  c.strokeStyle = ropa; c.lineWidth = 52; c.lineCap = "round"; c.lineJoin = "round"; const lado = k % 2 ? 1 : -1;
+  c.beginPath(); c.moveTo(lado * 112, -450); c.lineTo(lado * 176, -540 - cel * 20); c.stroke(); c.strokeStyle = piel; c.lineWidth = 40; c.beginPath(); c.moveTo(lado * 176, -540 - cel * 20); c.lineTo(lado * 150, -690 - cel * 40); c.stroke();
+  c.fillStyle = "#20242f"; redondo(c, lado * 150 - 36, -800 - cel * 40, 72, 126, 13); c.fill(); c.fillStyle = "#6d7690"; c.beginPath(); c.arc(lado * 150 - 14, -780 - cel * 40, 11, 0, 7); c.fill();
+  c.restore();
+  return [x + lado * 150 * s, y + bob - (780 + cel * 40) * s];
+}
+function escena5(c, t) {
+  const v = t - VO[4], SUELO = 1600, SR = 0.66;
+  const fondo = [[0.15, () => cieloCampo(c)], [0.25, () => nubes(c, v > S5.miles && v < S5.ella ? t * 6 : t)], [0.5, () => colinas(c, t)]];
+  if (v < S5.ella) {
+    const tl = v > S5.miles, z = lerp(1.75, 1.0, suave((v - 0.5) / 1.5)) + 0.05 * suave((v - 3) / 2);
+    const cam = { x: 540, y: lerp(1400, 1150, suave((v - 0.5) / 1.5)), z }, fl = [];
+    conCamara(c, cam, [...fondo, [1, () => {
+      prado(c, t);
+      const pos = []; for (let i = 0; i < 9; i++) pos.push([-60 + i * 150, 1465, 0.86, i]); for (let i = 0; i < 8; i++) pos.push([-10 + i * 157, 1560, 0.94, i + 20]);
+      const orden = (k) => (k * 7) % 17;
+      pos.forEach(([x, y, s, k], i) => {
+        const t0 = i % 5 === 2 ? 0.1 + orden(i) * 0.05 : S5.miles - 0.2 + orden(i) * 0.12, tau = v - t0; if (tau <= 0) return;
+        const p = rebote(tau / 0.35), h = persona(c, x, y, s * Math.max(0.01, p), k, tl ? t * 2 : t, 0.5 + 0.5 * Math.sin(t * 4 + k)); fl.push([...h, k]);
+      });
+      // cordón delante del público
+      c.strokeStyle = "#c62f3a"; c.lineWidth = 20; c.lineCap = "round"; for (let i = -1; i < 5; i++) { c.beginPath(); c.moveTo(i * 270, 1420); c.quadraticCurveTo(i * 270 + 135, 1490, (i + 1) * 270, 1420); c.stroke(); }
+      for (let i = -1; i < 6; i++) { c.fillStyle = "#e0b040"; redondo(c, i * 270 - 13, 1405, 26, 190, 10); c.fill(); c.beginPath(); c.arc(i * 270, 1400, 23, 0, 7); c.fill(); }
+      // alfombra y Rani
+      c.fillStyle = "#c62f3a"; c.beginPath(); c.ellipse(540, 1625, 400, 60, 0, 0, 7); c.fill(); c.fillStyle = "#e2505a"; c.beginPath(); c.ellipse(540, 1618, 360, 46, 0, 0, 7); c.fill();
+      conPaleta(RANI, () => vaca(c, 525, SUELO + 20, SR, { corona: 1, mastica: Math.sin(t * 6), pasto: true, cabeza: 0.03 * Math.sin(t * 2), cola: Math.sin(t * 3) * 0.22, oreja: Math.sin(t * 5) * 0.08, parpado: (t % 1.7) > 1.5 ? 1 : 0.18 }));
+      // flashes de los celulares
+      for (const [x, y, k] of fl) { const f = (t * 2.3 + k * 0.37) % 1; if (f < 0.16 && v > 1.2) { const a = 1 - f / 0.16; c.globalAlpha = a; const g = c.createRadialGradient(x, y, 4, x, y, 150); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x - 150, y - 150, 300, 300); estrellita(c, x, y, 95, k, "#fff"); c.globalAlpha = 1; } }
+    }]]);
+    vineta(c, 0.4);
+    if (tl) etiqueta(c, "⏩ +15.000 PERSONAS", 540, 1785, t, VO[4] + S5.miles + 0.1, C.ama, "#16203a", 74);
+    titulo(c, ["¡TODA UNA", "ESTRELLA! 📸"], 230, VO[4] + S5.famosa, t, 132);
+    circulo(c, salida(t / 0.5), 540, 1250);
+  } else {
+    const q = v - S5.ella;
+    conCamara(c, { x: 640, y: 1110, z: 1.9 + 0.2 * suave(q / 2) }, [...fondo, [1, () => {
+      prado(c, t);
+      for (let i = 0; i < 6; i++) persona(c, 150 + i * 190, 1660, 0.95, i + 3, t * 1.6, 0.6);
+      c.fillStyle = "rgba(255,240,215,0.35)"; c.fillRect(-1000, -1000, 4000, 4000);
+      conPaleta(RANI, () => vaca(c, 400, SUELO, 1.12, { corona: 1, mastica: Math.sin(t * 5), pasto: true, cabeza: 0.02 + 0.03 * Math.sin(t * 1.6), oreja: Math.sin(t * 3) * 0.08, parpado: 0.25 + 0.75 * ventana(q, 0.75, 1.55, 0.3, 0.3), campana: Math.sin(t * 2) * 0.06 }));
+    }]]);
+    vineta(c, 0.4); destello(c, 0.7 - q * 5);
+    etiqueta(c, "TAN TRANQUILA…", 540, 1640, t, VO[4] + S5.tranq, "#ffffff", "#8e5bd0", 84);
+    destello(c, (t - (DUR[4] - 0.3)) / 0.3);
+  }
+}
+
+// =====================================================================
+// ESCENA 6 — cierre: siesta en el sofá junto al golden, atardecer, SÍGUEME
+// =====================================================================
+const S6 = { etiqueta: 2.6, sigue: 4.45 };
+function sala(c, t) {
+  const g = c.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, "#5b3a7e"); g.addColorStop(0.6, "#b4567f"); g.addColorStop(1, "#e88a6e"); c.fillStyle = g; c.fillRect(-900, -900, 3000, 2500);
+  c.fillStyle = "rgba(255,255,255,0.05)"; for (let x = -900; x < 2000; x += 120) c.fillRect(x, -900, 56, 2500);
+  // ventana con atardecer
+  c.fillStyle = "#fff1dc"; redondo(c, 250, 560, 580, 470, 26); c.fill(); c.save(); redondo(c, 276, 586, 528, 418, 14); c.clip();
+  const k = c.createLinearGradient(0, 586, 0, 1004); k.addColorStop(0, "#6a4aa8"); k.addColorStop(0.5, "#f2748a"); k.addColorStop(1, "#ffc873"); c.fillStyle = k; c.fillRect(276, 586, 528, 418);
+  c.fillStyle = "#fff0c0"; c.beginPath(); c.arc(540, 905, 66, 0, 7); c.fill(); c.fillStyle = "#6b4488"; c.beginPath(); c.moveTo(276, 1004); for (let x = 276; x <= 804; x += 20) c.lineTo(x, 935 + Math.sin(x * 0.017) * 26); c.lineTo(804, 1004); c.fill(); c.restore();
+  c.fillStyle = "#fff1dc"; c.fillRect(530, 580, 20, 430); c.fillRect(270, 780, 540, 18);
+  c.fillStyle = "#ffb35c"; for (const [x, d] of [[232, 1], [848, -1]]) { c.beginPath(); c.moveTo(x - d * 40, 540); c.lineTo(x + d * 110, 540); c.quadraticCurveTo(x + d * 70, 800, x + d * 10, 1050 + Math.sin(t) * 6); c.lineTo(x - d * 50, 1050); c.fill(); }
+  c.fillStyle = "#7c4a3a"; c.fillRect(-900, 1560, 3000, 1200); c.fillStyle = "rgba(0,0,0,0.12)"; for (let y = 1620; y < 2300; y += 74) c.fillRect(-900, y, 3000, 6);
+  c.fillStyle = "#f3c9a8"; c.beginPath(); c.ellipse(540, 1735, 640, 92, 0, 0, 7); c.fill(); c.fillStyle = "#ff8f8f"; c.beginPath(); c.ellipse(540, 1735, 540, 68, 0, 0, 7); c.fill();
+}
+function escena6(c, t) {
+  const v = t - VO[5], ASIENTO = 1430, sv = 0.86, sg = 0.78, res = Math.sin(t * 1.9);
+  conCamara(c, { x: 540, y: lerp(1290, 1180, suave(t / DUR[5])), z: lerp(1.38, 1.02, suave(t / DUR[5])) }, [
+    [0.8, () => sala(c, t)],
+    [1, () => {
+      c.fillStyle = "#2f7f86"; redondo(c, 20, 1130, 1040, 420, 90); c.fill(); c.fillStyle = "#3b979e"; redondo(c, 62, 1160, 466, 300, 60); c.fill(); redondo(c, 552, 1160, 466, 300, 60); c.fill();
+      golden(c, 785, ASIENTO + 262 * sg, sg, { ojos: v > 1.2 && v < 3.2 ? "normal" : "dormido", cabeza: 0.3 + res * 0.02, cola: Math.sin(t * 6) * 0.14, my: 0.3, oreja: 0.05 * res }, true);
+      conPaleta({}, () => vaca(c, 278, ASIENTO + 168 * sv, sv, { ojos: "dormido", cabeza: 0.36 + res * 0.03, resp: res * 1.6, oreja: 0.1 + 0.12 * Math.max(0, Math.sin(t * 2.3)), cola: 0.1 }));
+      c.fillStyle = "#3fa3ab"; redondo(c, 60, ASIENTO, 480, 96, 40); c.fill(); redondo(c, 540, ASIENTO, 480, 96, 40); c.fill();
+      c.fillStyle = "#2f7f86"; redondo(c, 30, ASIENTO + 74, 1020, 200, 40); c.fill(); c.fillStyle = "#286c73"; redondo(c, -40, 1290, 124, 390, 58); c.fill(); redondo(c, 996, 1290, 124, 390, 58); c.fill();
+      c.fillStyle = "#5a3527"; for (const x of [70, 960]) { redondo(c, x, 1690, 50, 52, 12); c.fill(); }
+      corazon(c, 545, 1040 - Math.sin(t * 2) * 14, 46 * clamp(t, 0, 1) * (1 + 0.08 * Math.sin(t * 6)), "rgba(255,111,168,0.95)");
+      for (let i = 0; i < 3; i++) { const z = (t * 0.45 + i / 3) % 1; c.font = `700 ${44 + z * 46}px Fredoka`; c.fillStyle = `rgba(255,255,255,${Math.sin(z * Math.PI)})`; c.fillText("z", 400 + z * 90 + i * 6, 985 - z * 190); }
+    }],
+    [1.3, () => polen(c, t)],
+  ]);
+  vineta(c, 0.5);
+  titulo(c, ["¿QUIÉN", "LA QUIERE? 🏡💕"], 250, VO[5] + 0.25, t, 124);
+  if (v > S6.etiqueta) { emoji(c, "💬", 925, 520, 120, resorte(v - S6.etiqueta, 8, 15), -0.1); etiqueta(c, "¡ETIQUÉTALO!", 560, 545, t, VO[5] + S6.etiqueta + 0.08, C.ama, "#16203a", 72, -0.04); }
+  if (v > S6.sigue) {
+    const s = resorte(v - S6.sigue, 7, 14), b = Math.sin(t * 5) * 6;
+    c.save(); c.translate(540, 1740 + b); c.scale(s, s);
+    c.fillStyle = "rgba(0,0,0,0.3)"; redondo(c, -230, -60, 460, 130, 65); c.fill(); c.fillStyle = C.azulFB; redondo(c, -236, -76, 472, 130, 65); c.fill();
+    c.font = `700 76px Fredoka, "Noto Color Emoji"`; c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText("SÍGUEME 🔔", 0, 16); c.textAlign = "left"; c.restore();
+    if (v > S6.sigue + 0.4) { const p = ((v - S6.sigue - 0.4) % 1.2) / 1.2; emoji(c, "👆", 800, 1825 - salida(p) * 40, 110, 1, -0.3, 1 - p * 0.3); }
+  }
+  destello(c, 1 - t / 0.35); destello(c, (t - (DUR[5] - 0.6)) / 0.6, "0,0,0");
+}
+
+const ESC = [escena1, escena2, escena3, escena4, escena5, escena6];
 function eventos() {
   const g = (k, s) => INI[k] + VO[k] + s, e = [], add = (t, tipo) => e.push({ t, tipo });
-  for (let i = 0; i < 12; i++) add(g(0, S1.adulta) + i * 0.035, "pop");
-  add(g(0, S1.entra), "whoosh"); add(g(0, 2.1), "boing"); add(g(0, S1.para), "golpe");
-  add(g(0, S1.perro), "ding"); add(g(0, S1.perro), "flash");
+  for (const [t0, n] of [[g(0, S1.adulta), 12], [g(1, S2.punga), 12], [g(2, S3.si + 0.05), 13], [g(3, S4.cm), 11], [g(4, S5.famosa), 18], [g(5, 0.25), 17]]) for (let i = 0; i < n; i++) add(t0 + i * 0.035, "pop");
+  for (const t0 of [g(1, S2.mide + 0.1), g(1, S2.punga + 0.55), g(1, S2.metro), g(2, S3.b3 + 0.05), g(2, S3.chiqui + 0.08), g(3, S4.bang), g(3, S4.record + 0.3), g(4, S5.miles + 0.1), g(4, S5.tranq), g(5, S6.etiqueta)]) add(t0, "check");
+  add(g(0, S1.entra), "whoosh"); add(g(0, 2.1), "boing"); add(g(0, S1.para), "golpe"); add(g(0, S1.perro), "ding"); add(g(0, S1.perro), "flash");
+  add(INI[1] - 0.45, "rafaga"); add(g(1, S2.baja), "whoosh"); add(g(1, S2.punga), "golpe"); add(INI[2] - 0.5, "rafaga");
+  add(g(2, S3.si), "brillo"); add(g(2, S3.dos), "corte"); for (const b of [S3.b1, S3.b2, S3.b3]) { add(g(2, b), "swish"); add(g(2, b + 0.22), "toc"); } add(g(2, S3.chiqui), "corte"); add(g(2, S3.trab), "golpe"); add(INI[3] - 0.4, "whoosh");
+  add(g(3, S4.rani), "flash"); add(g(3, S4.rani), "ding"); add(g(3, S4.regla), "whoosh"); add(g(3, S4.cm), "coro"); add(g(3, S4.record), "brillo"); add(g(3, S4.record), "corazones"); add(INI[4] - 0.5, "iris");
+  add(g(4, S5.miles), "timelapse"); for (let i = 0; i < 9; i++) add(g(4, 1.3 + i * 0.4), "flash"); add(g(4, S5.ella), "corte"); add(g(4, S5.ella + 0.75), "boing"); add(INI[5] - 0.25, "flash");
+  add(g(5, 0.1), "corazones"); add(g(5, S6.sigue), "boton");
   return e;
 }
