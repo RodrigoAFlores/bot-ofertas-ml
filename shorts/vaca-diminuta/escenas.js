@@ -78,7 +78,8 @@ function ojoAnimal(c, x, y, r, e, parp) {
   c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, r, r * 1.12, 0, 0, 7); c.fill();
   c.fillStyle = "#2b1a14"; c.beginPath(); c.arc(x + r * (e.mx ?? 0.25), y + r * (e.my ?? 0), r * 0.72, 0, 7); c.fill();
   c.fillStyle = "#fff"; c.beginPath(); c.arc(x + r * (e.mx ?? 0.25) - r * 0.2, y + r * (e.my ?? 0) - r * 0.28, r * 0.26, 0, 7); c.fill();
-  if (e.parpado > 0) { c.save(); c.beginPath(); c.ellipse(x, y, r + 2, r * 1.12 + 2, 0, 0, 7); c.clip(); c.fillStyle = parp; c.fillRect(x - r - 3, y - r * 1.2 - 3, r * 2 + 6, r * 2.5 * e.parpado); c.restore(); }
+  if (e.parpado > 0) { c.save(); c.beginPath(); c.ellipse(x, y, r + 2, r * 1.12 + 2, 0, 0, 7); c.clip(); c.fillStyle = parp; c.fillRect(x - r - 3, y - r * 1.2 - 3, r * 2 + 6, r * 2.5 * e.parpado); c.restore();
+    if (e.parpado > 0.6) { const h = clamp(e.parpado, 0, 1), yy = y - r * 1.15 + r * 1.9 * h; c.strokeStyle = "#2b1a14"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(x - r * 0.88, yy - r * 0.1); c.quadraticCurveTo(x, yy + r * 0.38 * h, x + r * 0.88, yy - r * 0.1); c.stroke(); } }
 }
 
 // ---------- vaquita adulta (mira a la derecha; lomo a 400 del suelo) ----------
