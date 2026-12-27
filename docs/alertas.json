@@ -575,8 +575,82 @@
    "hora": "12:20",
    "visto": "2026-12-27T15:20:20+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382974",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Inissia-Negra/00763075178381",
+   "titulo": "Nespresso Inissia D40 - Negro",
+   "foto": "https://i5.walmartimages.cl/asr/3498e48b-2c99-4eef-96fd-40c85a975371.82f928f9de27b0bc5e024f4037dbd4cd.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 139990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Paris ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "14:40",
+   "visto": "2026-12-27T17:40:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2436734",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/NESPRESSO-CAFETERA-ESSENZA-MINI-NEGRA/00763031151500",
+   "titulo": "Nespresso Essenza Mini C30 Negro",
+   "foto": "https://i5.walmartimages.cl/asr/d240ec32-20ef-4883-ba49-26eb148fde58.45715546949001206101134702071010.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 141990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 149990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Paris ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 45,
+   "hora": "14:40",
+   "visto": "2026-12-27T17:40:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-27T15:20:20+00:00",
- "ultima_revision": "2026-12-27T17:10:16+00:00"
+ "ultima_comparacion": "2026-12-27T17:40:19+00:00",
+ "ultima_revision": "2026-12-27T17:40:19+00:00"
 }
