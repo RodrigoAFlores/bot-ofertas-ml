@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-27",
- "generado": "2026-12-27T03:01:18+00:00",
- "revisados": 488,
+ "fecha": "2026-12-28",
+ "generado": "2026-12-28T03:01:03+00:00",
+ "revisados": 489,
  "candidatas": [
   {
    "id": "FAL16387911",
@@ -48,10 +48,10 @@
    "descuento_pct": 35,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 30332,
+   "resenas": 30333,
    "foto": "https://media.falabella.com/falabellaCL/17354685_1/public",
    "mas_vendido": false,
-   "puntaje": 435.8,
+   "puntaje": 435.9,
    "busqueda": "celular"
   },
   {
@@ -65,10 +65,10 @@
    "descuento_pct": 53,
    "vendedor": "Kitchen-it",
    "nota": 4.7,
-   "resenas": 1204,
+   "resenas": 1206,
    "foto": "https://media.falabella.com/falabellaCL/123953517_01/public",
    "mas_vendido": false,
-   "puntaje": 412.9,
+   "puntaje": 413.1,
    "busqueda": "freidora de aire"
   },
   {
@@ -99,10 +99,10 @@
    "descuento_pct": 46,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 2145,
-   "foto": "https://media.falabella.com/falabellaCL/16813218_1/public",
+   "resenas": 2144,
+   "foto": "https://media.falabella.com/falabellaCL/17290780_1/public",
    "mas_vendido": false,
-   "puntaje": 389.0,
+   "puntaje": 388.9,
    "busqueda": "audifonos"
   },
   {
@@ -116,10 +116,10 @@
    "descuento_pct": 45,
    "vendedor": "Falabella",
    "nota": 4.8,
-   "resenas": 1363,
+   "resenas": 1364,
    "foto": "https://media.falabella.com/falabellaCL/80768186_1/public",
    "mas_vendido": false,
-   "puntaje": 365.6,
+   "puntaje": 365.7,
    "busqueda": "smart tv"
   },
   {
@@ -150,10 +150,10 @@
    "descuento_pct": 43,
    "vendedor": "Adidas",
    "nota": 4.8,
-   "resenas": 1338,
-   "foto": "https://media.falabella.com/falabellaCL/140468918_01/public",
+   "resenas": 1339,
+   "foto": "https://media.falabella.com/falabellaCL/140468924_01/public",
    "mas_vendido": false,
-   "puntaje": 349.2,
+   "puntaje": 349.3,
    "busqueda": "zapatillas"
   },
   {
@@ -218,10 +218,10 @@
    "descuento_pct": 48,
    "vendedor": "Falabella",
    "nota": 4.7,
-   "resenas": 417,
+   "resenas": 418,
    "foto": "https://media.falabella.com/falabellaCL/16937599_1/public",
    "mas_vendido": false,
-   "puntaje": 309.2,
+   "puntaje": 309.4,
    "busqueda": "aspiradora"
   },
   {
@@ -269,10 +269,10 @@
    "descuento_pct": 39,
    "vendedor": "Falabella",
    "nota": 4.6,
-   "resenas": 969,
+   "resenas": 970,
    "foto": "https://media.falabella.com/falabellaCL/80526947_1/public",
    "mas_vendido": false,
-   "puntaje": 287.8,
+   "puntaje": 287.7,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -287,7 +287,7 @@
    "vendedor": "Adidas",
    "nota": 4.8,
    "resenas": 319,
-   "foto": "https://media.falabella.com/falabellaCL/144232494_01/public",
+   "foto": "https://media.falabella.com/falabellaCL/144486936_01/public",
    "mas_vendido": false,
    "puntaje": 281.6,
    "busqueda": "zapatillas"
@@ -327,20 +327,20 @@
    "busqueda": "cafetera"
   },
   {
-   "id": "FAL148823122",
-   "url": "https://www.falabella.com/falabella-cl/product/148823122/parlante-jbl-flip-7-bluetooth-5-4",
-   "titulo": "Parlante Flip 7 Bluetooth 5.4",
+   "id": "FAL80526945",
+   "url": "https://www.falabella.com/falabella-cl/product/80526945/parlante-bluetooth-flip-7-jbl",
+   "titulo": "Parlante Bluetooth Flip 7",
    "marca": "JBL",
    "precio": 99990,
-   "precio_anterior": 169990,
+   "precio_anterior": 159990,
    "precio_cmr": null,
-   "descuento_pct": 41,
-   "vendedor": "Aromasymas",
-   "nota": 4.4,
-   "resenas": 475,
-   "foto": "https://media.falabella.com/falabellaCL/148823124_01/public",
+   "descuento_pct": 38,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 593,
+   "foto": "https://media.falabella.com/falabellaCL/80526951_1/public",
    "mas_vendido": false,
-   "puntaje": 253.4,
+   "puntaje": 250.2,
    "busqueda": "parlante bluetooth"
   },
   {
@@ -354,8 +354,8 @@
    "descuento_pct": 28,
    "vendedor": "Falabella",
    "nota": 4.9,
-   "resenas": 1894,
-   "foto": "https://media.falabella.com/falabellaCL/17667492_1/public",
+   "resenas": 1895,
+   "foto": "https://media.falabella.com/falabellaCL/17667490_1/public",
    "mas_vendido": false,
    "puntaje": 241.9,
    "busqueda": "celular"
