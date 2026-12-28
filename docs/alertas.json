@@ -575,8 +575,74 @@
    "hora": "12:50",
    "visto": "2026-12-28T15:50:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382974",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Inissia-Negra/00763075178381",
+   "titulo": "Nespresso Inissia D40 - Negro",
+   "foto": "https://i5.walmartimages.cl/asr/3498e48b-2c99-4eef-96fd-40c85a975371.82f928f9de27b0bc5e024f4037dbd4cd.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 139990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Paris ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "15:10",
+   "visto": "2026-12-28T18:10:21+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382640",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Sleve-Bluetooth-Negro/00780468680005",
+   "titulo": "Sleve Evo - Black",
+   "foto": "https://i5.walmartimages.cl/asr/79edb37a-ace3-4f63-a2bb-d37e4a71801f.67362c7894106b7a2415b3ae67b6ddbd.jpeg",
+   "precio": 22990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 22990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 39990.0
+    }
+   ],
+   "precio_anterior": 39990.0,
+   "descuento_total": 43,
+   "baja_mes": 0,
+   "motivo": "43% más barato que en Ripley ($39.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 46,
+   "hora": "15:10",
+   "visto": "2026-12-28T18:10:21+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-28T15:50:18+00:00",
- "ultima_revision": "2026-12-28T17:40:19+00:00"
+ "ultima_comparacion": "2026-12-28T18:10:21+00:00",
+ "ultima_revision": "2026-12-28T18:10:21+00:00"
 }
