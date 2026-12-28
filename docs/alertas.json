@@ -641,8 +641,66 @@
    "hora": "15:10",
    "visto": "2026-12-28T18:10:21+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2396707",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Moto-EDGE-50-5G-256GB-Gris/00084002326637",
+   "titulo": "Motorola Edge 50 (256 GB / 12 GB / Koala Gray) [PB2T0002CL]",
+   "foto": "https://i5.walmartimages.cl/asr/c5f6fcc0-29ae-4c3d-be91-bf26dbff50d1.834120d6baa85bf7da50059c13bdc8e3.jpeg",
+   "precio": 190000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 190000.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 499990.0
+    }
+   ],
+   "precio_anterior": 499990.0,
+   "descuento_total": 62,
+   "baja_mes": 0,
+   "motivo": "62% más barato que en Hites ($499.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 65,
+   "hora": "17:20",
+   "visto": "2026-12-28T20:20:20+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2383702",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-PrimaLatte-autom-tica-Bvstem6604bl-052-color-azul/00005389117931",
+   "titulo": "Oster Primalatte BVSTEM6604BL",
+   "foto": "https://i5.walmartimages.cl/asr/6aafe22b-649b-46fd-863b-7de856aab30a.574a20b7729d128b39a234fde5685d1e.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": 99990.0,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 189990.0
+    }
+   ],
+   "precio_anterior": 189990.0,
+   "descuento_total": 47,
+   "baja_mes": 0,
+   "motivo": "47% más barato que en Mercado Libre ($189.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 50,
+   "hora": "17:20",
+   "visto": "2026-12-28T20:20:20+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-28T18:10:21+00:00",
- "ultima_revision": "2026-12-28T19:50:18+00:00"
+ "ultima_comparacion": "2026-12-28T20:20:20+00:00",
+ "ultima_revision": "2026-12-28T20:20:20+00:00"
 }
