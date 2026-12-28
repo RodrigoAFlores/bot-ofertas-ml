@@ -1,7 +1,10 @@
 """Casas torcidas de Ámsterdam en 3D (recreación, 1 unidad = 1 metro).
 Uso: python modelo3d.py <vista> <salida.png> [ancho] [muestras]   vistas: calle escalera gancho torcidas troncos noche
 x = derecha, la fachada mira hacia -y, z = arriba."""
-import bpy, sys, math, random
+import bpy, sys, math, random, os, json
+T = float(os.environ.get("T", 1))          # 0 = casas derechas, 1 = inclinadas
+CAPA = os.environ.get("CAPA", "").split()    # si está, solo se ven esos objetos (fondo transparente)
+SIN = os.environ.get("SIN", "").split()      # objetos que no se dibujan
 from mathutils import Vector
 VISTA, SAL = sys.argv[1], sys.argv[2]
 ANCHO = int(sys.argv[3]) if len(sys.argv) > 3 else 540
@@ -192,18 +195,18 @@ def foco(p, t, e, col=(1, .75, .5), tam=1):
 DIA = [(0, (.66, .75, .86)), (.08, (.5, .66, .88)), (.35, (.16, .36, .72)), (1, (.06, .18, .5))]; ORO = [(0, (.95, .66, .42)), (.1, (.85, .66, .52)), (.3, (.38, .48, .66)), (1, (.1, .2, .42))]; NOC = [(0, (.42, .2, .16)), (.12, (.2, .13, .22)), (.4, (.035, .05, .13)), (1, (.012, .02, .06))]
 PAL, NUBE = DIA, ((.95, .95, .96), .8); M = Malla("casas"); expo = .5
 if VISTA == "calle":      # a ras de calle: las fachadas se inclinan sobre quien mira
-    canal(M); hilera(M, -21, 9, inc=lambda k: .085 + .025 * (k % 3), lad=lambda k: .008 * math.sin(k * 2.1), sem=3); PAL = ORO; NUBE = ((1, .86, .74), .75); cielo(38, -48, 4.2, color=(1, .84, .65))
+    canal(M); hilera(M, -21, 9, inc=lambda k: T * (.085 + .025 * (k % 3)), lad=lambda k: .008 * math.sin(k * 2.1), sem=3); PAL = ORO; NUBE = ((1, .86, .74), .75); cielo(38, -48, 4.2, color=(1, .84, .65))
     for k in range(3): farol(M, 7 + k * 9, -5.9); bici(M, -4.6 + k * 1.9, -1.9 - .1 * k, ["hierro", "rojopuerta", "azulpuerta"][k % 3])
     arbol(M, 9.5, -5.2, 1.0, "hoja", 4); arbol(M, 19, -5.2, 1.1, "hoja2", 5); camara((-8.6, -5.9, 1.4), (1.6, .2, 9.6), 17)
 elif VISTA == "torcidas": # casas que nacen del agua, torcidas hacia los lados
     M.cara([(-80, -90, -1.5), (80, -90, -1.5), (80, .1, -1.5), (-80, .1, -1.5)], "agua"); M.caja(-60, -.12, -4, 60, .6, .02, "muelle"); L = [-.05, -.055, -.05, -.035, .045, .055, .05, .05, .05]
-    hilera(M, -24, 9, inc=.02, lad=lambda k: L[k], sem=5, sotano=.0, puerta=False); bote(M, -3.6, -4.2, 5.2); bote(M, 3.4, -2.6, 4.2, m="rojopuerta"); cielo(40, -38, 4.0, color=(1, .9, .76)); camara((.2, -46, 5), (.2, 0, 6.6), 47)
+    hilera(M, -24, 9, inc=.02, lad=lambda k: T * L[k], sem=5, sotano=.0, puerta=False); bote(M, -3.6, -4.2, 5.2); bote(M, 3.4, -2.6, 4.2, m="rojopuerta"); cielo(40, -38, 4.0, color=(1, .9, .76)); camara((.2, -46, 5), (.2, 0, 6.6), 47)
 elif VISTA == "gancho":   # de perfil: la casa inclinada y la carga colgando sin tocar
-    canal(M, x0=-60); z, zb, g = casa(M, 0, 5.6, 0, 4, "cuello", "lad2", .1, 0, 21, puerta=True); hilera(M, 27, 6, inc=.05, sem=2)
-    Y = -.98 - .1 * zb; zc = 7.2; cajon(M, 2.8, Y, zc); M.tubo([(2.8, Y, zb - .3), (2.8, Y, zc + 1.15)], .028, "soga")
+    canal(M, x0=-60); z, zb, g = casa(M, 0, 5.6, 0, 4, "cuello", "lad2", .1 * T, 0, 21, puerta=True); hilera(M, 27, 6, inc=.05, sem=2)
+    Y = -.98 - .1 * T * zb; zc = 7.2; F = M; M = Malla("caja"); cajon(M, 2.8, Y, zc); M.hacer(); M = Malla("sogas"); M.tubo([(2.8, Y, zb - .3), (2.8, Y, zc + 1.15)], .028, "soga")
     for a in (-1, 1):
         for b in (-1, 1): M.tubo([(2.8, Y, zc + 1.15), (2.8 + a * .55, Y + b * .55, zc + .56)], .02, "soga")
-    M.aro(2.8, Y, zb - .42, .12, .045, "hierro", "x"); M.tubo([(2.8, Y - .12, zb - .42), (1.4, -4.6, 1.1)], .022, "soga")
+    M.aro(2.8, Y, zb - .42, .12, .045, "hierro", "x"); M.tubo([(2.8, Y - .12, zb - .42), (1.4, -4.6, 1.1)], .022, "soga"); M.hacer(); M = F
     cajon(M, 1.2, -3.6, .6, .5); cajon(M, 2.5, -3.9, .5, .42); cajon(M, 1.4, -3.5, 1.46, .36)
     farol(M, 13, -5.9); arbol(M, 21, -5.3, 1.05, "hoja", 8); arbol(M, 12, 9, 1.2, "hoja2", 9); arbol(M, 19, 5, 1.1, "hoja", 10); bote(M, 1, -8.2, 5.5); cielo(42, -62, 4.2, color=(1, .88, .72)); camara((-12.5, -9.2, 2.6), (2.3, -1.15, 8.3), 25)
 elif VISTA == "escalera": # escalera angosta con un armario atascado
@@ -216,21 +219,24 @@ elif VISTA == "escalera": # escalera angosta con un armario atascado
     M.tubo([(w - .06, -.1 + k * .16, .95 + k * .172 - .05 * abs(math.sin(k * pi / 5))) for k in range(19)], .02, "soga")
     al, gi = math.radians(47), .2     # armario más ancho que el pasillo, cruzado
     def TA(x, y, z): X, Z = x * math.cos(gi) - z * math.sin(gi), x * math.sin(gi) + z * math.cos(gi); return (X, 1.55 + y * math.cos(al) - Z * math.sin(al) * -1 * .55, 2.15 + y * -math.sin(al) * .3 + Z * .95)
-    M.T = TA; M.caja(-.56, -.3, -.85, .56, .3, .85, "madera"); M.caja(-.62, -.35, .85, .62, .33, .95, "maderaclara"); M.caja(-.62, -.35, -.95, .62, .33, -.85, "maderaclara")
+    F = M; M = Malla("armario"); M.T = TA; M.caja(-.56, -.3, -.85, .56, .3, .85, "madera"); M.caja(-.62, -.35, .85, .62, .33, .95, "maderaclara"); M.caja(-.62, -.35, -.95, .62, .33, -.85, "maderaclara")
     for a in (-1, 1): M.caja(min(a * .03, a * .52), -.325, -.78, max(a * .03, a * .52), -.3, .78, "maderaclara"); [M.caja(min(a * .1, a * .45), -.34, u, max(a * .1, a * .45), -.32, u + .62, "madera") for u in (-.7, .06)]; M.torno(a * .07, -.35, [(.001, -.03), (.03, -.03), (.03, .03), (.001, .03)], "oro", 12)
-    M.T = ID; w_ = bpy.data.worlds.new("w"); esc.world = w_; w_.use_nodes = True; w_.node_tree.nodes["Background"].inputs[0].default_value = (.6, .5, .4, 1); w_.node_tree.nodes["Background"].inputs[1].default_value = .12
+    M.hacer(); M = F; w_ = bpy.data.worlds.new("w"); esc.world = w_; w_.use_nodes = True; w_.node_tree.nodes["Background"].inputs[0].default_value = (.6, .5, .4, 1); w_.node_tree.nodes["Background"].inputs[1].default_value = .12
     foco((.1, -1.6, 4.4), (0, 1, 1.6), 60, (1, .82, .6), .5); foco((0, N * pr + .7, 5.9), (0, 1.6, 2.4), 110, (.75, .87, 1), .7); camara((0, -2.05, 1.35), (0, 1.5, 2.02), 24); expo = .7
 elif VISTA == "troncos":  # corte del suelo: casas arriba, pilotes abajo
     y0 = -.6; NA = -4.4; B = -13.2
     for a, b, m in ((0, -1.5, "relleno"), (-1.5, -8.2, "turba"), (-8.2, B + .6, "arcilla"), (B + .6, -34, "arena")):
         nx = 120; q = lambda x, z, m=m: z + (0 if z in (0, -34) else .22 * math.sin(x * .8 + z) + .1 * math.sin(x * 2.3 + z * 2))
         for k in range(nx): u, v = -30 + k * .5, -29.5 + k * .5; M.cara([(u, y0, q(u, b)), (v, y0, q(v, b)), (v, y0, q(v, a)), (u, y0, q(u, a))], m)
-    M.caja(-30, y0, -.2, 30, 40, 0, "calzada"); casa(M, -8.4, 5.5, 0, 4, "escalon", "lad2", .02, .0, 31); casa(M, 3.25, 5.6, 0, 4, "campana", "crema", .02, 0, 33); casa(M, -2.75, 5.5, -.12, 4, "cuello", "lad3", .02, .055, 32, sotano=.45)
+    M.caja(-30, y0, -.2, 30, 40, 0, "calzada"); casa(M, -8.4, 5.5, 0, 4, "escalon", "lad2", .02, .0, 31); casa(M, 3.25, 5.6, 0, 4, "campana", "crema", .02, 0, 33); F = M; M = Malla("casa2"); casa(M, -2.75, 5.5, -.12, 4, "cuello", "lad3", .02, .055 * T, 32, sotano=.45 * T); M.hacer(); M = F; S_ = Malla("sanos"); P_ = Malla("malos")
     for k in range(17):
         x = -8.0 + k * 1.02; malo = 5 <= k <= 10; Q = random.Random(k); r = .21; j = -1.6 - (.25 if malo else 0); cor = -5.2 if malo else j
+        F = M
+        if malo:
+            S_.tubo([(x, y0, -1.6), (x, y0, B)], [r, r * .8], "pilote", 14); S_.torno(x, y0, [(r * .8, B), (.01, B - .6)], "pilote", 14); M = P_
         if malo: n = 12; M.tubo([(x + .1 * Q.gauss(0, .5), y0, j - (j - cor) * i / n) for i in range(n + 1)], [r * Q.uniform(.3, .8) for _ in range(n + 1)], "podrido", 10)
-        M.tubo([(x, y0, cor), (x, y0, B)], [r, r * .8], "pilote", 14); M.torno(x, y0, [(r * .8, B), (.01, B - .6)], "pilote", 14)
-    M.caja(-8.6, y0 - .22, -1.62, -2.9, y0 + .1, -1.3, "madera"); M.caja(3.1, y0 - .22, -1.62, 9, y0 + .1, -1.3, "madera"); M.T = lambda a, b, c: (a, b, c - .055 * a - .3); M.caja(-2.8, y0 - .22, -1.62, 2.9, y0 + .1, -1.3, "madera"); M.T = ID
+        M.tubo([(x, y0, cor), (x, y0, B)], [r, r * .8], "pilote", 14); M.torno(x, y0, [(r * .8, B), (.01, B - .6)], "pilote", 14); M = F
+    S_.hacer(); P_.hacer(); M.caja(-8.6, y0 - .22, -1.62, -2.9, y0 + .1, -1.3, "madera"); M.caja(3.1, y0 - .22, -1.62, 9, y0 + .1, -1.3, "madera"); V_ = Malla("viga"); V_.T = lambda a, b, c: (a, b, c - T * (.055 * a + .3)); V_.caja(-2.8, y0 - .22, -1.62, 2.9, y0 + .1, -1.3, "madera"); V_.hacer()
     m = bpy.data.materials.new("nivel"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.0, .13, .3, 1); b.inputs["Roughness"].default_value = .9; b.inputs["Specular IOR Level"].default_value = 0; b.inputs["Alpha"].default_value = .38; MATS["nivel"] = m; W2 = Malla("nivel")
     for k in range(240): u, v = -30 + k * .25, -29.75 + k * .25; f = lambda x: NA + .06 * math.sin(x * 2.2); W2.cara([(u, y0 - .3, -34), (v, y0 - .3, -34), (v, y0 - .3, f(v)), (u, y0 - .3, f(u))], "nivel"); W2.cara([(u, y0 - .3, f(u)), (v, y0 - .3, f(v)), (v, y0, f(v)), (u, y0, f(u))], "nivel")
     W2.hacer().visible_shadow = False; cielo(36, -35, 3.6, color=(1, .92, .8)); arbol(M, -13, 4, 1.1, "hoja", 40); arbol(M, 13.5, 5, 1.1, "hoja2", 41); farol(M, -9.6, -.2); camara((.2, -52, 2.5), (.2, 0, 1.9), 49)
@@ -244,4 +250,18 @@ esc.render.engine = "CYCLES"; cy = esc.cycles; cy.device = "CPU"; cy.samples = S
 esc.render.resolution_x = ANCHO; esc.render.resolution_y = ANCHO * 16 // 9; esc.render.filepath = SAL; esc.render.image_settings.file_format = "PNG"; esc.view_settings.view_transform = "AgX"
 try: esc.view_settings.look = "AgX - Punchy"
 except Exception as e: print(e)
+for o in bpy.data.objects:
+    if o.type == "MESH":
+        if o.name in SIN: o.hide_render = True
+        if CAPA: o.visible_camera = o.name in CAPA
+if CAPA: esc.render.film_transparent = True; esc.render.image_settings.color_mode = "RGBA"
+if os.environ.get("PROY"):
+    from bpy_extras.object_utils import world_to_camera_view as wcv
+    bpy.context.view_layer.update()
+    def pr(*p): q = wcv(esc, esc.camera, Vector(p)); return [round(q.x * 1080, 1), round((1 - q.y) * 1920, 1)]
+    J = {}
+    if VISTA == "gancho": J = {"zb": zb, "gancho": [pr(2.8, -.98 - .1 * t * zb, zb - .3) for t in (0, 1)], "caja": [[pr(2.8, -.98 - .1 * t * zb, z) for z in (.6, 3, 6, 7.2, 9, 11, 12)] for t in (0, 1)], "muro": [pr(2.8, -.55, 7.2), pr(2.8, -.98, 7.2)], "polea": pr(1.4, -4.6, 1.1), "tope": pr(0, 0, 0), "techo": [pr(0, -1.4 * t, 14) for t in (0, 1)], "zs": [.6, 3, 6, 7.2, 9, 11, 12]}
+    if VISTA == "troncos": J = {"suelo": pr(0, y0, 0), "agua": pr(0, y0, NA), "agua0": pr(0, y0, -1.35), "base": pr(0, -.12, 0), "metro": pr(1, -.12, 0)[0] - pr(0, -.12, 0)[0], "viga": pr(0, y0, -1.45), "malos": [pr(-8 + k * 1.02, y0, -3)[0] for k in range(5, 11)], "podrido": pr(0, y0, -5.2)}
+    if VISTA == "calle": J = {"aleros": [pr(x, -1.2, 13.5) for x in (-6, 0, 5)]}
+    json.dump(J, open(os.environ["PROY"], "w"))
 bpy.ops.render.render(write_still=True)
