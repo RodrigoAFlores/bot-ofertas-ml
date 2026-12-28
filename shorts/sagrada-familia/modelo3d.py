@@ -3,7 +3,9 @@ Uso: python modelo3d.py <vista> <salida.png> [ancho] [muestras]
 x = derecha mirando el templo desde la calle Mallorca; y = hacia el ábside; z = arriba."""
 import bpy, sys, math, random
 from mathutils import Vector
+import os, json
 VISTA, SAL = sys.argv[1], sys.argv[2]
+CAPAS = os.environ.get("CAPAS")  # si está definida, saca cada capa por separado con 20 % de margen
 ANCHO = int(sys.argv[3]) if len(sys.argv) > 3 else 540
 SPP = int(sys.argv[4]) if len(sys.argv) > 4 else 32
 R = random.Random(7); TAU = math.tau; pi = math.pi
@@ -176,6 +178,7 @@ def edificio(M, T, w, d, h, near, tipo=None, hueco=False):
     """fachada en y=0 mirando a -y; T lleva a coordenadas del mundo"""
     if tipo == "70": m = "setenta"
     else: m = R.choice([f"muro{R.randrange(7)}"] * 6 + ["ladrillo"])
+    if tipo == "70" and CAPAS: M = EXTRA["ed70"]
     M.caja(-w / 2, 0, 0, w / 2, d, h, m, T); M.caja(-w / 2 + .3, .3, h, w / 2 - .3, d - .3, h + .1, R.choice(["terraza", "terraza", "tejado"]), T)
     M.caja(-w / 2, -.25, h - .1, w / 2, .3, h + .9, m, T); M.caja(-w / 2, d - .3, h, w / 2, d, h + .9, m, T)
     for _ in range(2): x = R.uniform(-w / 2 + 2, w / 2 - 4); y = R.uniform(4, d - 5); M.caja(x, y, h, x + R.uniform(2, 4), y + R.uniform(2, 4), h + R.uniform(1.8, 3.2), R.choice(["muro3", "ladrillo", m]), T)
@@ -217,7 +220,8 @@ def edificio(M, T, w, d, h, near, tipo=None, hueco=False):
                 if R.random() < .4: x = -w / 2 + w * (i + .5) / n; M.cara([T(x - 1.6, -.05, z + 2.8), T(x + 1.6, -.05, z + 2.8), T(x + 1.6, -1.7, z + 1.9), T(x - 1.6, -1.7, z + 1.9)], R.choice(["verde", "terraza", "oro", "persiana"]))
         z += fl; f += 1
 TREES = []
-def arbol(x, y, s=1): TREES.append((x, y, s))
+EXTRA = {}; ZONA = [""]
+def arbol(x, y, s=1): TREES.append((x, y, s, ZONA[0]))
 def manzana(M, cx, cy, near=False, frente=False):
     L, ch = 56.5, 14.2; M.torno(cx, cy, [(0, .16)], "acera", 8) ; o = [(-L, -L + ch), (-L + ch, -L), (L - ch, -L), (L, -L + ch), (L, L - ch), (L - ch, L), (-L + ch, L), (-L, L - ch)]
     M.cara([(cx + x * 1.0, cy + y * 1.0, .16) for x, y in o], "tierra"); e = 1 + 4.5 / L; M.cara([(cx + x * e, cy + y * e, .12) for x, y in o], "acera")
@@ -245,6 +249,7 @@ def barrio(nivel, quita=None, radio=4, sin=()):
     for f, (y0, al) in enumerate(((5200, 260), (6300, 430))):  # sierra de Collserola
         L = [(x * 260 - 9000, al * (.55 + .3 * math.sin(x * .19 + f * 2) + .18 * math.sin(x * .53 + f) + .05 * math.sin(x * 1.7))) for x in range(70)]
         for (x0, h0), (x1, h1) in zip(L, L[1:]): M.cara([(x0, y0 - 900, 0), (x1, y0 - 900, 0), (x1, y0, h1), (x0, y0, h0)], "cerro", True)
+    if CAPAS: EXTRA["casas"] = Malla("casas"); EXTRA["ed70"] = Malla("casas_ed70"); sin = ()
     for i in range(-radio, radio + 1):
         for j in range(-radio, radio + 3):
             cx, cy = i * P, CY - j * P
@@ -254,7 +259,8 @@ def barrio(nivel, quita=None, radio=4, sin=()):
                 M.cara([(cx + x, cy + y, .12) for x, y in ((-61, -61), (61, -61), (61, 61), (-61, 61))], "acera"); M.cara([(cx + x, cy + y, .2) for x, y in ((-52, -52), (52, -52), (52, 52), (-52, 52))], "pasto")
                 for k in range(46): arbol(cx + R.uniform(-54, 54), cy + R.uniform(-54, 54), R.uniform(.9, 1.5))
                 continue
-            manzana(M, cx, cy, (i, j) in nivel, frente=(i, j) == (0, 1))
+            fr = i == 0 and j in (1, 2) and CAPAS; ZONA[0] = "casas" if fr else ""
+            manzana(EXTRA["casas"] if fr else M, cx, cy, (i, j) in nivel, frente=(i, j) == (0, 1)); ZONA[0] = ""
     for i in range(-radio, radio + 1):  # marcas viales y autos
         for ax in (0, 1):
             g = (i + .5) * P if ax == 0 else CY + (i + .5) * P
@@ -266,14 +272,15 @@ def barrio(nivel, quita=None, radio=4, sin=()):
                 M.caja(-.9, -2.1, .3, .9, 2.1, .95, m, T); M.caja(-.78, -1.3, .95, .78, 1.2, 1.5, "vidrio", T); M.caja(-.72, -1.0, 1.5, .72, .95, 1.56, m, T)
                 for a in (-1.3, 1.3): M.caja(-.92, a - .33, 0, .92, a + .33, .62, "hierro", T)
     M.hacer(); mallas = []
+    for e in EXTRA.values(): e.hacer()
     for v in range(4):  # plátanos de sombra
         A = Malla(f"arbol{v}"); A.torno(0, 0, [(.24, 0), (.17, 4), (.1, 7)], "tronco", 7); cs = [(R.uniform(-1.6, 1.6), R.uniform(-1.6, 1.6), R.uniform(5, 9.5), R.uniform(1.3, 2.1)) for _ in range(9)]
         for _ in range(1500):
             x, y, z, r = R.choice(cs); d = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1))).normalized() * r * R.uniform(.7, 1.05); c = Vector((x, y, z)) + d; a = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, .6))).normalized() * .24; b = a.cross(d).normalized() * .24
             A.cara([tuple(c - a - b), tuple(c + a - b), tuple(c + a + b), tuple(c - a + b)], "hoja")
         o = A.hacer(); o.hide_render = True; mallas.append(o.data)
-    for x, y, s in TREES:
-        o = bpy.data.objects.new("a", R.choice(mallas)); o.location = (x, y, .1); o.scale = (s, s, s); o.rotation_euler.z = R.uniform(0, TAU); esc.collection.objects.link(o)
+    for x, y, s, zo in TREES:
+        o = bpy.data.objects.new("casas_arbol" if zo else "a", R.choice(mallas)); o.location = (x, y, .1); o.scale = (s, s, s); o.rotation_euler.z = R.uniform(0, TAU); esc.collection.objects.link(o)
 def grua(x, y, h, giro):
     M = Malla("grua"); ca, sa = math.cos(giro), math.sin(giro); T = lambda a, b, z: (x + a * ca - b * sa, y + a * sa + b * ca, z)
     for a in (-.9, .9):
@@ -309,10 +316,10 @@ if VISTA == "frente":     # el templo hoy, desde lo alto de la calle Mallorca
 elif VISTA == "calle":    # a ras de calle
     PAL, NUBE = DIA, ((.95, .95, .96), .8); templo(); barrio(C2, radio=2); grua(-30, -57, 78, 2.6); cielo(42, -40, 3.6); camara((-62, -84, 2.2), (-2, -22, 62), 21)
 elif VISTA == "proyecto":
-    PAL, NUBE = ORO, ((1, .86, .74), .7); templo(True); barrio(C2, radio=3, sin={(0, 1), (0, 2)}); M = Malla("paseo"); M.caja(-56, -335, 0, 56, -87, .15, "acera"); M.caja(-30, -335, .15, 30, -122, .2, "muro3")
+    PAL, NUBE = ORO, ((1, .86, .74), .7); templo(True); barrio(C2, radio=3, sin={(0, 1), (0, 2)}); M = Malla("paseo_piso"); M.caja(-56, -335, 0, 56, -87, .15, "acera"); M.caja(-30, -335, .15, 30, -122, .2, "muro3")
     for s in (-1, 1):
         M.caja(min(s * 35, s * 52), -330, .15, max(s * 35, s * 52), -96, .25, "pasto")
-        for k in range(34): o = bpy.data.objects.new("a", bpy.data.objects["arbol%d" % (k % 4)].data); o.location = (s * (38 if k % 2 else 48), -98 - k * 6.7, .1); o.rotation_euler.z = k; o.scale = (1.1,) * 3; esc.collection.objects.link(o)
+        for k in range(34): o = bpy.data.objects.new("paseo", bpy.data.objects["arbol%d" % (k % 4)].data); o.location = (s * (38 if k % 2 else 48), -98 - k * 6.7, .1); o.rotation_euler.z = k; o.scale = (1.1,) * 3; esc.collection.objects.link(o)
     M.hacer(); cielo(30, -42, 4.0, color=(1, .8, .58)); camara((-58, -285, 48), (0, -30, 68), 37)
 elif VISTA == "terraza":  # la vecina: su terraza frente al templo
     PAL, NUBE = ORO, ((1, .84, .7), .75); templo(); barrio(C2, radio=2); cielo(26, -62, 4.2, color=(1, .76, .52)); Z = 36.2; M = Malla("terraza1"); M.caja(-14, -100, Z - .2, 14, -87, Z, "terraza"); M.caja(-14, -87.2, Z, 14, -87, Z + .35, "setenta"); M.caja(-14, -87.14, Z + 1.05, 14, -87.06, Z + 1.12, "hierro")
@@ -345,9 +352,37 @@ elif VISTA == "noche":
         l = bpy.data.lights.new("f", "SPOT"); l.energy = e; l.color = (1, .72, .42); l.spot_size = 1.5; l.spot_blend = .8; l.shadow_soft_size = 2; o = bpy.data.objects.new("f", l); o.location = (x, y, z); o.rotation_euler = (Vector(t) - Vector((x, y, z))).to_track_quat("-Z", "Y").to_euler(); esc.collection.objects.link(o)
     camara((-42, -285, 88), (0, -20, 84), 40)
 if not NOCHE: esc.view_settings.exposure = .55
-esc.render.engine = "CYCLES"; cy = esc.cycles; cy.device = "CPU"; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces = 5; cy.sample_clamp_indirect = 6
+esc.render.engine = "CYCLES"; cy = esc.cycles; cy.device = "CPU"; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04 if CAPAS else .02; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces = 5; cy.sample_clamp_indirect = 6
 esc.render.resolution_x = ANCHO; esc.render.resolution_y = ANCHO * 16 // 9; esc.render.filepath = SAL; esc.render.image_settings.file_format = "PNG"
 esc.view_settings.view_transform = "AgX"
 try: esc.view_settings.look = "AgX - Punchy"
 except Exception as e: print(e)
-bpy.ops.render.render(write_still=True)
+if not CAPAS: bpy.ops.render.render(write_still=True); sys.exit()
+esc.camera.data.sensor_height *= 1.2; esc.render.resolution_x = ANCHO * 12 // 10; esc.render.resolution_y = ANCHO * 16 // 9 * 12 // 10
+from bpy_extras.object_utils import world_to_camera_view as wcv
+bpy.context.view_layer.update()
+def pr(*p): q = wcv(esc, esc.camera, Vector(p)); return [round((q.x - .5) * 1296 + 540, 1), round((.5 - q.y) * 2304 + 960, 1)]
+J = {}
+if VISTA == "frente":
+    J["torres"] = [[[pr(d + k * PER(5.4, i / 14), -57, h * i / 14) for i in range(4, 15)] for k in (-1, 1)] for d, h in ((-23, 92), (23, 92), (-8.4, 103), (8.4, 103))]
+    J["cuerpo"] = [pr(x, -64, z) for x, z in ((-31, 0), (-31, 34), (-16, 50), (0, 62), (16, 50), (31, 34), (31, 0))]; J["arcos"] = [[pr(d + w * math.cos(pi - pi * k / 12), -64, h * math.sin(pi * k / 12) ** .7) for k in range(13)] for d, w, h in ((-26, 2.9, 22), (-17.3, 3.2, 26), (-8.8, 3.3, 31), (0, 4, 38), (8.8, 3.3, 31), (17.3, 3.2, 26), (26, 2.9, 22))]
+    J["alto"] = [pr(-60, -20, z) for z in (0, 172.5)]; J["cruz"] = pr(0, 0, 164)
+if VISTA == "bloque": J["pisos"] = [[pr(x, y, z) for x, y in ((21, -83.4), (-20.2, -83.4), (-20.2, -105))] for z in [0, 4.3] + [4.4 + 3.15 * k for k in range(1, 11)] + [38.5]]
+if VISTA == "proyecto": J["escalera"] = [pr(*p) for p in ((-30, -62, 6.2), (30, -62, 6.2), (30, -88, 6.2), (36.5, -118, 0), (-36.5, -118, 0), (-30, -88, 6.2))]; J["casas"] = [pr(0, -85, 0), pr(0, -198, 0)]
+if VISTA in ("aerea", "zonas"): J["centros"] = [pr(0, CY - j * P, 30) for j in (1, 2)]
+json.dump(J, open(f"{SAL}/{VISTA}.json", "w"))
+esc.render.image_settings.color_mode = "RGBA"
+C_ = lambda o: o.name.startswith("casas"); T_ = lambda o: o.name.startswith("terraza1"); PA = lambda o: o.name.startswith("paseo"); E7 = lambda o: "ed70" in o.name; AR = lambda o: o.name.startswith("casas_arbol")
+nada = lambda o: False
+PLAN = {"terraza": [("cielo", nada, nada), ("medio", lambda o: not T_(o), nada), ("cerca", T_, lambda o: not T_(o))], "frente": [("cielo", nada, nada), ("medio", lambda o: not C_(o), nada), ("casas", C_, nada)],
+  "proyecto": [("cielo", nada, nada), ("medio", lambda o: not C_(o), C_), ("casas", C_, PA)], "bloque": [("cielo", nada, nada), ("medio", lambda o: not E7(o) and not AR(o), E7), ("ed70", E7, nada), ("arboles", AR, nada)],
+  "aerea": [("todo", lambda o: True, nada)], "zonas": [("todo", lambda o: True, nada)], "noche": [("cielo", nada, nada), ("medio", lambda o: not C_(o), nada), ("casas", C_, nada)]}
+base = {o.name: o.hide_render for o in bpy.data.objects}
+SOLO = os.environ.get("SOLO", "").split()
+for n, ve, quita in PLAN[VISTA]:
+    if SOLO and n not in SOLO: continue
+    for o in bpy.data.objects:
+        if o.type != "MESH": continue
+        o.is_holdout = n == "ed70" and not E7(o) and not AR(o)  # el vecino de al lado recorta el costado del edificio
+        o.visible_camera = bool(ve(o)) or o.is_holdout; o.hide_render = base[o.name] or bool(quita(o))
+    esc.render.film_transparent = n not in ("cielo", "todo"); cy.samples = 8 if n == "cielo" else SPP; esc.render.filepath = f"{SAL}/{VISTA}_{n}.png"; bpy.ops.render.render(write_still=True)
