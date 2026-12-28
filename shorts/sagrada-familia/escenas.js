@@ -41,7 +41,7 @@ function gloriaPunteada(c, t) {
 }
 function escena2(c, t) {
   const v = t - VO[1], ab = tram(v, 4.9, 6.1), f = J().frente;
-  const cam = { x: lerp(lerp(560, 540, tram(v, 0, 3)), 590, ab), y: lerp(lerp(1010, 880, tram(v, 0, 3)), 1080, ab), z: lerp(lerp(1.3, 1.06, tram(v, -0.4, 2.8)), 1.62, ab) + 0.05 * suave((v - 6) / 3) };
+  const cam = { x: lerp(lerp(560, 540, tram(v, 0, 3)), 590, ab), y: lerp(lerp(1010, 880, tram(v, 0, 3)), 1080, ab), z: lerp(lerp(1.3, 1.06, tram(v, -0.4, 2.8)), 1.62, ab) + 0.05 * suave((v - 6) / 3) + 0.018 * Math.max(0, v - 2) };
   conCamara(c, cam, [...baseFrente(c, t, lerp(1, 0.2, tram(v, 5.1, 5.9))), [0.94, () => {
     const p = salida((v - S2.alta + 0.25) / 1.0), al = 1 - tram(v, 4.8, 5.3); if (p <= 0 || al <= 0) return; const [[x, y0], [x1, y1]] = f.alto, X = 150, Y = lerp(y0, y1, p);
     c.save(); c.globalAlpha = al; for (const [an, col] of [[24, C.tinta], [13, C.ama]]) { c.strokeStyle = col; c.lineWidth = an; c.lineCap = "round"; c.beginPath(); c.moveTo(X - 34, y0); c.lineTo(X + 34, y0); c.moveTo(X, y0); c.lineTo(X, Y); c.moveTo(X - 34, Y); c.lineTo(X + 34, Y); c.stroke(); }
@@ -98,7 +98,7 @@ const S4 = { anio: 1.95, opuso: 4.24, constr: 5.04, sello: 7.6, crece: 7.95, fam
 function timbre(c, txt, x, y, tau, col, rot, tam) { if (tau <= 0) return; const s = lerp(2.6, 1, salida(tau / 0.16)); c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = clamp(tau / 0.08, 0, 1); c.font = `700 ${tam}px Fredoka`; c.textAlign = "center"; const w = c.measureText(txt).width; c.fillStyle = "rgba(255,250,235,0.93)"; redondo(c, -w / 2 - 44, -tam, w + 88, tam * 1.55, 22); c.fill(); c.strokeStyle = col; c.lineWidth = 12; redondo(c, -w / 2 - 30, -tam + 14, w + 60, tam * 1.55 - 28, 14); c.stroke(); c.fillStyle = col; c.fillText(txt, 0, tam * 0.14); c.textAlign = "left"; c.restore(); }
 function escena4(c, t) {
   const v = t - VO[3], P = J().bloque.pisos, n = P.length - 1, h = clamp((v - S4.crece) / (S4.fin - S4.crece), 0, 1) * n, k = Math.min(n - 1, Math.floor(h)), fr = h >= n ? 1 : rebote(clamp((h - k) * 1.3, 0, 1)), L = [0, 1, 2].map((i) => [lerp(P[k][i][0], P[k + 1][i][0], fr), lerp(P[k][i][1], P[k + 1][i][1], fr)]);
-  const g = v - S4.sello, q = tram(v, 4.6, 6.4), cam = { x: lerp(lerp(470, 560, tram(v, 0, 4)), 640, q) + sacudida(g, 18, 7, 42), y: lerp(1000, 1040, q) + sacudida(g, 24, 7, 36), z: lerp(lerp(1.02, 1.12, tram(v, 0, 4)), 1.34, q) - 0.16 * tram(v, 8.6, 10.2) };
+  const g = v - S4.sello, q = tram(v, 4.6, 6.4), cam = { x: lerp(lerp(470, 560, tram(v, 0, 4)), 640, q) + sacudida(g, 18, 7, 42), y: lerp(1000, 1040, q) + sacudida(g, 24, 7, 36), z: lerp(lerp(1.02, 1.12, tram(v, 0, 4)), 1.34, q) - 0.16 * tram(v, 8.6, 10.2) + 0.014 * Math.max(0, v - 1) };
   const edif = () => { c.beginPath(); c.moveTo(L[0][0] - 60, L[0][1]); c.lineTo(L[0][0], L[0][1]); c.lineTo(L[1][0], L[1][1]); c.lineTo(L[2][0] + 40, L[2][1]); c.lineTo(L[2][0] + 40, 2100); c.lineTo(L[0][0] - 60, 2100); };
   conCamara(c, cam, [[0.35, () => capa(c, "bloque_cielo", -t * 5)], [1, () => { capa(c, "bloque_medio");
     const fa = tram(v, S4.constr - 0.1, S4.constr + 0.4) * (1 - tram(v, 9.2, 9.5));
