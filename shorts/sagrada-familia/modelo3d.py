@@ -61,6 +61,8 @@ class Malla:
         me = bpy.data.meshes.new(s.n); me.from_pydata(s.v, [], s.f)
         for m in s.mi: me.materials.append(MATS[m])
         me.polygons.foreach_set("material_index", s.m); me.polygons.foreach_set("use_smooth", s.sm); me.update()
+        if s.n in ("terraza1", "templo"):  # une vértices para que las curvas se vean lisas
+            import bmesh; b = bmesh.new(); b.from_mesh(me); bmesh.ops.remove_doubles(b, verts=b.verts, dist=.0008); b.to_mesh(me); b.free(); me.set_sharp_from_angle(angle=math.radians(42))
         o = bpy.data.objects.new(s.n, me); esc.collection.objects.link(o); return o
 
 # ---------------- templo ----------------
@@ -319,12 +321,12 @@ elif VISTA == "terraza":  # la vecina: su terraza frente al templo
         M.torno(x, y, [(.13 * e, Z), (.2 * e, Z + .34 * e), (.22 * e, Z + .34 * e), (.22 * e, Z + .4 * e), (.01, Z + .39 * e)], "barro", 20)
         for _ in range(150): a, b, h = R.uniform(0, TAU), .36 * e * R.random() ** .6, Z + e * R.uniform(.42, .95); v = Vector((x + b * math.cos(a), y + b * math.sin(a), h)); p = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1))).normalized() * .05; g = p.cross(Vector((.3, .5, .8))).normalized() * .05; M.cara([tuple(v - p), tuple(v + g), tuple(v + p), tuple(v - g)], "hoja")
         for _ in range(16): a, b = R.uniform(0, TAU), .34 * e * R.random() ** .5; M.bola(x + b * math.cos(a), y + b * math.sin(a), Z + e * R.uniform(.7, 1.02), .05, "geranio", 8)
-    x, y = .28, -89.0; M.torno(x, y, [(.42, Z + .72), (.43, Z + .74), (.42, Z + .76), (.001, Z + .76)], "madera", 40); M.torno(x, y, [(.2, Z), (.03, Z + .05), (.03, Z + .73)], "hierro", 14)
-    q = Z + .76; M.torno(x - .13, y + .02, [(.075, q), (.085, q + .012), (.001, q + .012)], "blanco", 24); M.torno(x - .13, y + .02, [(.03, q + .012), (.042, q + .05), (.045, q + .1), (.04, q + .1), (.038, q + .085)], "blanco", 24); M.torno(x - .13, y + .02, [(.039, q + .085), (.0005, q + .085)], "cafe", 24)
-    X = x + .16; M.torno(X, y, [(.09, q), (.095, q + .16), (.05, q + .2), (.05, q + .22)], "lata", 24)  # regadera
-    for k in range(12): t = k / 12; M.torno(X + .08 + .17 * t, y, [(.016, q + .05 + .17 * t), (.015, q + .075 + .17 * t)], "lata", 10)
+    x, y = .28, -89.0; M.torno(x, y, [(.42, Z + .72), (.43, Z + .74), (.42, Z + .76), (.001, Z + .76)], "madera", 96); M.torno(x, y, [(.2, Z), (.03, Z + .05), (.03, Z + .73)], "hierro", 14)
+    q = Z + .76; M.torno(x - .13, y + .02, [(.075, q), (.085, q + .012), (.001, q + .012)], "blanco", 48); M.torno(x - .13, y + .02, [(.03, q + .012), (.042, q + .05), (.045, q + .1), (.04, q + .1), (.038, q + .085)], "blanco", 48); M.torno(x - .13, y + .02, [(.039, q + .085), (.0005, q + .085)], "cafe", 24)
+    X = x + .16; M.torno(X, y, [(.09, q), (.095, q + .16), (.05, q + .2), (.05, q + .22)], "lata", 48)  # regadera
+    for k in range(60): t = k / 60; M.torno(X + .08 + .17 * t, y, [(.016, q + .05 + .17 * t), (.015, q + .062 + .17 * t)], "lata", 12)
     M.torno(X + .26, y, [(.016, q + .22), (.04, q + .25), (.001, q + .255)], "lata", 14)
-    for k in range(14): a = pi * k / 14 + .5 * pi; M.bola(X - .08 + .08 * math.cos(a), y, q + .12 + .08 * math.sin(a), .011, "lata", 6)
+    for k in range(70): a = pi * k / 70 + .5 * pi; M.bola(X - .08 + .08 * math.cos(a), y, q + .12 + .08 * math.sin(a), .011, "lata", 6)
     M.hacer(); camara((.05, -90.9, Z + 1.42), (0, -60, Z + 11.2), 20)
 elif VISTA in ("aerea", "zonas"):
     if VISTA == "zonas":
