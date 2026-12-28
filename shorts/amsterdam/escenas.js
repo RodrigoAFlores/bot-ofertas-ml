@@ -19,9 +19,9 @@ function escena1(c, t) {
   const v = t - VO[0], p = v < 1.6 ? 1 - tram(v, 0.15, 0.75) : cae(v, S1.inc, 0.8), g = v - S1.inc - 0.72, h = v - S1.prop;
   camara(c, { x: lerp(520, 480, tram(v, 0, 5.4)) + sacudida(g, 12, 6, 40), y: lerp(930, 850, tram(v, 0, 5.4)) + sacudida(g, 24, 6, 34) + sacudida(h, 12, 8, 40), z: 1.13 + 0.018 * t + 0.1 * tram(v, 2.3, 3.4), rot: sacudida(g, 0.012, 6, 30) }, [[1, () => sec(c, "calle", 20, p)]]);
   polvo(c, 540, 1500, g, 30, 700); vineta(c, 0.42); sombra(c, 0.42);
-  titulo(c, ["¿SE ESTÁN", "CAYENDO? 😱"], 300, VO[0] + S1.pre, t, 150);
+  titulo(c, ["¿SE ESTÁN", "CAYENDO? 😱"], 300, -3, t, 150);
   if (v > S1.prop) etiqueta(c, "¡ES A PROPÓSITO!", 540, 1600, t, VO[0] + S1.prop, "#fff", C.rojo, 92, -0.04);
-  destello(c, 1 - t / 0.3, "0,0,0"); destello(c, (t - (DUR[0] - 0.2)) / 0.2);
+  destello(c, (t - (DUR[0] - 0.2)) / 0.2);
 }
 
 // ---------- 2. MERCADERÍA ARRIBA y la escalera angosta ----------
@@ -132,7 +132,7 @@ function escena6(c, t) {
 const ESC = [escena1, escena2, escena3, escena4, escena5, escena6];
 function eventos() {
   const g = (k, s) => INI[k] + VO[k] + s, e = [], add = (t, tipo) => e.push({ t, tipo });
-  for (const [t0, n] of [[g(0, S1.pre), 16], [g(1, S2.merc), 20], [g(1, S2.nada), 11], [g(2, 0.05), 12], [g(2, S3.gan), 9], [g(2, 3.2), 20], [g(3, S4.ojo - 0.1), 9], [g(3, S4.eso), 17], [g(4, 1.3), 11], [g(4, S5.tron), 17], [g(4, S5.res), 15], [g(4, S5.baja), 16], [g(5, S6.dor), 15]]) for (let i = 0; i < n; i++) add(t0 + i * 0.035, "pop");
+  for (const [t0, n] of [[g(1, S2.merc), 20], [g(1, S2.nada), 11], [g(2, 0.05), 12], [g(2, S3.gan), 9], [g(2, 3.2), 20], [g(3, S4.ojo - 0.1), 9], [g(3, S4.eso), 17], [g(4, 1.3), 11], [g(4, S5.tron), 17], [g(4, S5.res), 15], [g(4, S5.baja), 16], [g(5, S6.dor), 15]]) for (let i = 0; i < n; i++) add(t0 + i * 0.035, "pop");
   for (const t0 of [g(0, S1.prop), g(1, 0.05), g(1, 4.64), g(2, S3.no), g(4, S5.bajo), g(5, S6.leo)]) add(t0, "check");
   add(g(0, 0.15), "whoosh"); add(g(0, S1.inc), "whoosh"); add(g(0, S1.inc + 0.72), "golpe"); add(INI[1] - 0.2, "flash"); for (let i = 0; i < 6; i++) add(g(1, 0.75 + i * 0.42), "swish"); add(g(1, S2.esc), "corte"); for (let i = 0; i < 4; i++) add(g(1, 4.45 + i * 0.34), "toc"); add(g(1, S2.ang), "golpe"); add(g(1, S2.nada), "error");
   add(INI[2] - 0.2, "flash"); add(g(2, S3.gan), "ding"); add(g(2, S3.sube), "rodar"); add(g(2, S3.crash), "crack"); add(g(2, S3.crash), "golpe"); add(g(2, S3.inc), "whoosh"); add(g(2, S3.inc + 0.72), "golpe"); add(g(2, S3.sube2), "rodar"); add(g(2, S3.no), "brillo");
