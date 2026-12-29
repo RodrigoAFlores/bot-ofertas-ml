@@ -314,8 +314,182 @@
    "hora": "09:20",
    "visto": "2026-12-29T12:20:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL80896011",
+   "url": "https://www.falabella.com/falabella-cl/product/80896011/bpw-pink-edt-100ml-fg-g",
+   "titulo": "Perfume Mujer Big Pony Pink 2 Eau de Toilette100ml",
+   "marca": "RALPH LAUREN",
+   "precio": 29990,
+   "precio_anterior": 66990,
+   "precio_cmr": null,
+   "descuento_pct": 55,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 298,
+   "foto": "https://media.falabella.com/falabellaCL/80896011_1/public",
+   "mas_vendido": false,
+   "puntaje": 323.9,
+   "busqueda": "perfume",
+   "mejor_precio": 29990,
+   "descuento_total": 55,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "55% de descuento · 55% más barato que en Paris",
+   "puntaje_alerta": 410.3,
+   "otras_tiendas": [
+    {
+     "tienda": "Paris",
+     "precio": 66990.0
+    }
+   ],
+   "hora": "10:58",
+   "visto": "2026-12-29T13:58:08+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL80865421",
+   "url": "https://www.falabella.com/falabella-cl/product/80865421/audifonos-tws-wave-flex-2-jbl",
+   "titulo": "Audífonos TWS Wave Flex 2",
+   "marca": "JBL",
+   "precio": 34990,
+   "precio_anterior": 69990,
+   "precio_cmr": 29990,
+   "descuento_pct": 50,
+   "vendedor": "Falabella",
+   "nota": 4.4,
+   "resenas": 41,
+   "foto": "https://media.falabella.com/falabellaCL/80865421_1/public",
+   "mas_vendido": false,
+   "puntaje": 188.6,
+   "busqueda": "audifonos",
+   "mejor_precio": 29990,
+   "descuento_total": 57,
+   "extra_cmr": 14,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 40% más barato que en Mercado Libre",
+   "puntaje_alerta": 345.9,
+   "otras_tiendas": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 49990.0
+    }
+   ],
+   "hora": "10:58",
+   "visto": "2026-12-29T13:58:08+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL80526941",
+   "url": "https://www.falabella.com/falabella-cl/product/80526941/harman-kardon-parlante-bluetooth-onyx-9-gris",
+   "titulo": "Parlante Bluetooth Onyx 9 Gris",
+   "marca": "HARMAN KARDON",
+   "precio": 139990,
+   "precio_anterior": 299990,
+   "precio_cmr": 129990,
+   "descuento_pct": 53,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 70,
+   "foto": "https://media.falabella.com/falabellaCL/80589059_1/public",
+   "mas_vendido": false,
+   "puntaje": 245.7,
+   "busqueda": "parlante bluetooth",
+   "mejor_precio": 129990,
+   "descuento_total": 57,
+   "extra_cmr": 7,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 19% más barato que en Ripley",
+   "puntaje_alerta": 282.0,
+   "otras_tiendas": [
+    {
+     "tienda": "Ripley",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 199990.0
+    }
+   ],
+   "hora": "10:58",
+   "visto": "2026-12-29T13:58:08+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2381844",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-PrimaLatte-autom-tica-Bvstem6604r-052-color-rojo/00005389117936",
+   "titulo": "Oster Primalatte BVSTEM6604R",
+   "foto": "https://i5.walmartimages.cl/asr/3f300668-20e2-45ff-b5f3-d8a0f52394cc.54da73ccf677831666e425e8243a1853.jpeg",
+   "precio": 119990.0,
+   "precio_tarjeta": 99990.0,
+   "mejor_precio": 99990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 169990.0
+    },
+    {
+     "tienda": "Hites",
+     "precio": 179990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 189990.0
+    }
+   ],
+   "precio_anterior": 169990.0,
+   "descuento_total": 41,
+   "baja_mes": 0,
+   "motivo": "41% más barato que en Ripley ($169.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 50,
+   "hora": "10:58",
+   "visto": "2026-12-29T13:58:08+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2432550",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Vertuo-Pop-Negra/00763031156335",
+   "titulo": "Nespresso Vertuo Pop Negra",
+   "foto": "https://i5.walmartimages.cl/asr/13380e9a-eb1c-43aa-860e-a530d8de5926.759107852db7c5b182d42d3ca93ca651.jpeg",
+   "precio": 89990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 89990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 149990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 209990.0
+    }
+   ],
+   "precio_anterior": 149990.0,
+   "descuento_total": 40,
+   "baja_mes": 0,
+   "motivo": "40% más barato que en Ripley ($149.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 49,
+   "hora": "10:58",
+   "visto": "2026-12-29T13:58:08+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-29T11:00:28+00:00",
- "ultima_revision": "2026-12-29T12:20:18+00:00"
+ "ultima_comparacion": "2026-12-29T13:58:08+00:00",
+ "ultima_revision": "2026-12-29T13:58:08+00:00"
 }
