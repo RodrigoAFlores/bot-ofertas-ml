@@ -612,8 +612,66 @@
    "hora": "15:40",
    "visto": "2026-12-29T18:40:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2428375",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-EDGE-70-12-256GB-CELESTE/00084049363051",
+   "titulo": "Motorola Edge 70 Fusion (256 GB / 12 GB / Country Air)",
+   "foto": "https://i5.walmartimages.cl/asr/2ab17402-ede7-4570-a817-19ece2b7e1f7.cb183c4358f9d98aec013d7c8f6841b1.jpeg",
+   "precio": 329990.0,
+   "precio_tarjeta": 319990.0,
+   "mejor_precio": 319990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 649990.0
+    }
+   ],
+   "precio_anterior": 649990.0,
+   "descuento_total": 51,
+   "baja_mes": 0,
+   "motivo": "51% más barato que en Falabella ($649.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 54,
+   "hora": "17:50",
+   "visto": "2026-12-29T20:50:21+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2428311",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/MOTOROLA-MOTO-EDGE-70-12-256GB-AZUL/00084049363050",
+   "titulo": "Motorola Edge 70 Fusion (256 GB / 12 GB / Silhouette)",
+   "foto": "https://i5.walmartimages.cl/asr/e142b609-76bc-44a7-b1ea-36f8ffd41bde.24c2e4d4caa9a379c169b46616f8d7af.jpeg",
+   "precio": 329990.0,
+   "precio_tarjeta": 319990.0,
+   "mejor_precio": 319990.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 649990.0
+    }
+   ],
+   "precio_anterior": 649990.0,
+   "descuento_total": 51,
+   "baja_mes": 0,
+   "motivo": "51% más barato que en Falabella ($649.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 54,
+   "hora": "17:50",
+   "visto": "2026-12-29T20:50:21+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-29T18:40:18+00:00",
- "ultima_revision": "2026-12-29T20:20:19+00:00"
+ "ultima_comparacion": "2026-12-29T20:50:21+00:00",
+ "ultima_revision": "2026-12-29T20:50:21+00:00"
 }
