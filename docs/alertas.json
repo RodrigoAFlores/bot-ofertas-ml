@@ -559,8 +559,74 @@
    "hora": "12:20",
    "visto": "2026-12-30T15:20:33+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2388508",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-El-ctrica-Inissia-Rojo/00763042870261",
+   "titulo": "Nespresso Inissia C40 - Rojo",
+   "foto": "https://i5.walmartimages.cl/asr/6b19de46-5c47-4b6e-a89e-19879fcc9f90.63ffa8996229d88448857033c9a6874c.jpeg",
+   "precio": 69990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 69990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 109990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 119990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 139990.0
+    }
+   ],
+   "precio_anterior": 109990.0,
+   "descuento_total": 36,
+   "baja_mes": 0,
+   "motivo": "36% más barato que en Ripley ($109.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "14:50",
+   "visto": "2026-12-30T17:50:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382834",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Redmi-Pad-2-9-7-4GB-128GB/00693909300809",
+   "titulo": "Xiaomi Redmi Pad 2 9.7 (128 GB / 4 GB / Graphite Gray)",
+   "foto": "https://i5.walmartimages.cl/asr/e43e3a2e-946d-4542-8950-7ccbfead42e8.3c86519c4e4c2c93bdba131c6a89f934.jpeg",
+   "precio": 149990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 149990.0,
+   "comparado": [
+    {
+     "tienda": "Hites",
+     "precio": 239990.0
+    }
+   ],
+   "precio_anterior": 239990.0,
+   "descuento_total": 38,
+   "baja_mes": 0,
+   "motivo": "38% más barato que en Hites ($239.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "14:50",
+   "visto": "2026-12-30T17:50:18+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-30T15:20:33+00:00",
- "ultima_revision": "2026-12-30T17:10:20+00:00"
+ "ultima_comparacion": "2026-12-30T17:50:18+00:00",
+ "ultima_revision": "2026-12-30T17:50:18+00:00"
 }
