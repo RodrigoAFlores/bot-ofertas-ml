@@ -629,8 +629,70 @@
    "hora": "15:00",
    "visto": "2026-12-31T18:00:21+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2386644",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-S4-41mm-Dorado/00693255443063",
+   "titulo": "Xiaomi Watch S4 41mm - Gold",
+   "foto": "https://i5.walmartimages.cl/asr/c70ab2f9-9265-4c65-aed9-d5542a65c4d2.bcafab049c41fae040946c74a9087f11.jpeg",
+   "precio": 129990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 129990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 199990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 209990.0
+    }
+   ],
+   "precio_anterior": 199990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($199.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "17:20",
+   "visto": "2026-12-31T20:20:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2443435",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-75-LED-4K-UHD-Un75Du7000Gxzs-Smart-TV-Samsung/00880609547524",
+   "titulo": "Samsung UN75DU7000GXZS",
+   "foto": "https://i5.walmartimages.cl/asr/3a3c793d-1b14-42a6-9f5a-70021e89ab62.aed8f21bbdf4b4b7bf7b0aed6a7bf9ce.jpeg",
+   "precio": 509990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 509990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 779990.0
+    }
+   ],
+   "precio_anterior": 779990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($779.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "17:20",
+   "visto": "2026-12-31T20:20:15+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-31T18:00:21+00:00",
- "ultima_revision": "2026-12-31T19:50:15+00:00"
+ "ultima_comparacion": "2026-12-31T20:20:15+00:00",
+ "ultima_revision": "2026-12-31T20:20:15+00:00"
 }
