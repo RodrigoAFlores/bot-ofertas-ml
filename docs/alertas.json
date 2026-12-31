@@ -395,8 +395,106 @@
    "hora": "09:50",
    "visto": "2026-12-31T12:50:16+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL15443107",
+   "url": "https://www.falabella.com/falabella-cl/product/15443107/Perfume-Hombre-Only-The-Brave-Edt-200Ml-Diesel",
+   "titulo": "Perfume Hombre Only The Brave Edt 200Ml",
+   "marca": "DIESEL",
+   "precio": 61990,
+   "precio_anterior": 142990,
+   "precio_cmr": null,
+   "descuento_pct": 57,
+   "vendedor": "Falabella",
+   "nota": 4.6,
+   "resenas": 143,
+   "foto": "https://media.falabella.com/falabellaCL/15443107_1/public",
+   "mas_vendido": false,
+   "puntaje": 297.1,
+   "busqueda": "perfume",
+   "mejor_precio": 61990,
+   "descuento_total": 57,
+   "extra_cmr": 0,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 17% más barato que en Ripley",
+   "puntaje_alerta": 277.6,
+   "otras_tiendas": [
+    {
+     "tienda": "Ripley",
+     "precio": 74990.0
+    }
+   ],
+   "hora": "10:20",
+   "visto": "2026-12-31T13:20:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2432550",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Vertuo-Pop-Negra/00763031156335",
+   "titulo": "Nespresso Vertuo Pop Negra",
+   "foto": "https://i5.walmartimages.cl/asr/13380e9a-eb1c-43aa-860e-a530d8de5926.759107852db7c5b182d42d3ca93ca651.jpeg",
+   "precio": 89990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 89990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 149990.0
+    },
+    {
+     "tienda": "Paris",
+     "precio": 159990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 209990.0
+    }
+   ],
+   "precio_anterior": 149990.0,
+   "descuento_total": 40,
+   "baja_mes": 0,
+   "motivo": "40% más barato que en Ripley ($149.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 49,
+   "hora": "10:20",
+   "visto": "2026-12-31T13:20:18+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2385097",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Wearables",
+   "url": "https://www.lider.cl/ip/Smartwatch-Instinct-E-45-mm-Color-Electric-Lime-Twilight/00075375933947",
+   "titulo": "Garmin Instinct E 45mm - Lima eléctrico con correa lima eléctrico [010-02933-01]",
+   "foto": "https://i5.walmartimages.cl/asr/93b114f9-ebcb-456f-ab98-523b6d48b70c.006071cbee8215d5e6997b66c9581d68.jpeg",
+   "precio": 175000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 175000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 319990.0
+    }
+   ],
+   "precio_anterior": 319990.0,
+   "descuento_total": 45,
+   "baja_mes": 0,
+   "motivo": "45% más barato que en Falabella ($319.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 48,
+   "hora": "10:20",
+   "visto": "2026-12-31T13:20:18+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-31T11:00:28+00:00",
- "ultima_revision": "2026-12-31T12:50:16+00:00"
+ "ultima_comparacion": "2026-12-31T13:20:18+00:00",
+ "ultima_revision": "2026-12-31T13:20:18+00:00"
 }
