@@ -559,8 +559,78 @@
    "hora": "12:40",
    "visto": "2026-12-31T15:40:18+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2382265",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Cafeteras",
+   "url": "https://www.lider.cl/ip/Cafetera-Oster-para-Frapp-con-licuadora-Bvstdc03b-052-Negro/00005389117141",
+   "titulo": "Oster BVSTDC03B-052",
+   "foto": "https://i5.walmartimages.cl/asr/a2268315-863d-4f36-8363-2a65c8d68ef5.4aea96311dceafb365a9b8e60d33487b.jpeg",
+   "precio": 64990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 64990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 99990.0
+    },
+    {
+     "tienda": "Mercado Libre",
+     "precio": 109990.0
+    }
+   ],
+   "precio_anterior": 99990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($99.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "15:00",
+   "visto": "2026-12-31T18:00:21+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2384925",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Celulares",
+   "url": "https://www.lider.cl/ip/Smartphone-Honor-600-Negro-8-512GB/00694278510037",
+   "titulo": "Honor 600 (512 GB / 8 GB / Black) [5109CHBV-B]",
+   "foto": "https://i5.walmartimages.cl/asr/48edb404-f6ac-4c7a-a1bd-3ded0490112c.4d57c887aef63547f372f01c4f72e31b.jpeg",
+   "precio": 569990.0,
+   "precio_tarjeta": 479990.0,
+   "mejor_precio": 479990.0,
+   "comparado": [
+    {
+     "tienda": "Paris",
+     "precio": 649990.0
+    },
+    {
+     "tienda": "Ripley",
+     "precio": 679990.0
+    },
+    {
+     "tienda": "Falabella",
+     "precio": 699990.0
+    }
+   ],
+   "precio_anterior": 649990.0,
+   "descuento_total": 26,
+   "baja_mes": 0,
+   "motivo": "26% más barato que en Paris ($649.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 41,
+   "hora": "15:00",
+   "visto": "2026-12-31T18:00:21+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2026-12-31T15:40:18+00:00",
- "ultima_revision": "2026-12-31T17:20:27+00:00"
+ "ultima_comparacion": "2026-12-31T18:00:21+00:00",
+ "ultima_revision": "2026-12-31T18:00:21+00:00"
 }
