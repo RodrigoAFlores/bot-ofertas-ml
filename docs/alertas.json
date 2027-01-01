@@ -331,8 +331,99 @@
    "hora": "09:10",
    "visto": "2027-01-01T12:10:15+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "FAL80865421",
+   "url": "https://www.falabella.com/falabella-cl/product/80865421/audifonos-tws-wave-flex-2-jbl",
+   "titulo": "Audífonos TWS Wave Flex 2",
+   "marca": "JBL",
+   "precio": 34990,
+   "precio_anterior": 69990,
+   "precio_cmr": 29990,
+   "descuento_pct": 50,
+   "vendedor": "Falabella",
+   "nota": 4.5,
+   "resenas": 44,
+   "foto": "https://media.falabella.com/falabellaCL/80865422_1/public",
+   "mas_vendido": false,
+   "puntaje": 193.5,
+   "busqueda": "audifonos",
+   "mejor_precio": 29990,
+   "descuento_total": 57,
+   "extra_cmr": 14,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 36% más barato que en Mercado Libre",
+   "puntaje_alerta": 337.0,
+   "otras_tiendas": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 46990.0
+    }
+   ],
+   "hora": "09:40",
+   "visto": "2027-01-01T12:40:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL80526941",
+   "url": "https://www.falabella.com/falabella-cl/product/80526941/harman-kardon-parlante-bluetooth-onyx-9-gris",
+   "titulo": "Parlante Bluetooth Onyx 9 Gris",
+   "marca": "HARMAN KARDON",
+   "precio": 139990,
+   "precio_anterior": 299990,
+   "precio_cmr": 129990,
+   "descuento_pct": 53,
+   "vendedor": "Falabella",
+   "nota": 4.8,
+   "resenas": 70,
+   "foto": "https://media.falabella.com/falabellaCL/80589059_1/public",
+   "mas_vendido": false,
+   "puntaje": 245.7,
+   "busqueda": "parlante bluetooth",
+   "mejor_precio": 129990,
+   "descuento_total": 57,
+   "extra_cmr": 7,
+   "baja_real": 0,
+   "motivo": "57% de descuento · 19% más barato que en Ripley",
+   "puntaje_alerta": 282.0,
+   "otras_tiendas": [
+    {
+     "tienda": "Ripley",
+     "precio": 159990.0
+    }
+   ],
+   "hora": "09:40",
+   "visto": "2027-01-01T12:40:15+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "FAL135128670",
+   "url": "https://www.falabella.com/falabella-cl/product/135128670/colchon-emma-confort-premium-2-plazas-plus",
+   "titulo": "Colchón Confort Premium 2 Plazas Plus",
+   "marca": "EMMA",
+   "precio": 214990,
+   "precio_anterior": 624969,
+   "precio_cmr": 204990,
+   "descuento_pct": 66,
+   "vendedor": "Emma Sleep Spa",
+   "nota": 4.0,
+   "resenas": 88,
+   "foto": "https://media.falabella.com/falabellaCL/135128944_01/public",
+   "mas_vendido": false,
+   "puntaje": 269.0,
+   "busqueda": "colchon",
+   "mejor_precio": 204990,
+   "descuento_total": 67,
+   "extra_cmr": 5,
+   "baja_real": 0,
+   "motivo": "67% de descuento",
+   "puntaje_alerta": 263.6,
+   "otras_tiendas": null,
+   "hora": "09:40",
+   "visto": "2027-01-01T12:40:15+00:00",
+   "estado": "avisada"
   }
  ],
  "ultima_comparacion": "2027-01-01T11:00:20+00:00",
- "ultima_revision": "2027-01-01T12:10:15+00:00"
+ "ultima_revision": "2027-01-01T12:40:15+00:00"
 }
