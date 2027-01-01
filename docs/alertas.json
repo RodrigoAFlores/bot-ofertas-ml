@@ -647,8 +647,66 @@
    "hora": "15:00",
    "visto": "2027-01-01T18:00:21+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2409638",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Apple-iPad-Pro-11-QHD-Chip-M5-12GB-256GB-WiFi-Negro/00019595039533",
+   "titulo": "Apple iPad Pro 11.0 2025 (Wi-Fi / 256 GB / Space Black / Glossy) [MDWK4CI/A]",
+   "foto": "https://i5.walmartimages.cl/asr/61f9828b-698b-447a-84da-c0b1d7053c0e.483691883f4c149732056db809dafb88.jpeg",
+   "precio": 1299990.0,
+   "precio_tarjeta": 1169991.0,
+   "mejor_precio": 1169991.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 1595766.0
+    }
+   ],
+   "precio_anterior": 1595766.0,
+   "descuento_total": 27,
+   "baja_mes": 10,
+   "motivo": "27% más barato que en Mercado Libre ($1.595.766) · bajó 10% en el último mes",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 40,
+   "hora": "17:20",
+   "visto": "2027-01-01T20:20:14+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2443435",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Televisores",
+   "url": "https://www.lider.cl/ip/Televisor-75-LED-4K-UHD-Un75Du7000Gxzs-Smart-TV-Samsung/00880609547524",
+   "titulo": "Samsung UN75DU7000GXZS",
+   "foto": "https://i5.walmartimages.cl/asr/3a3c793d-1b14-42a6-9f5a-70021e89ab62.aed8f21bbdf4b4b7bf7b0aed6a7bf9ce.jpeg",
+   "precio": 509990.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 509990.0,
+   "comparado": [
+    {
+     "tienda": "Ripley",
+     "precio": 779990.0
+    }
+   ],
+   "precio_anterior": 779990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Ripley ($779.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "17:20",
+   "visto": "2027-01-01T20:20:14+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2027-01-01T18:00:21+00:00",
- "ultima_revision": "2027-01-01T19:50:13+00:00"
+ "ultima_comparacion": "2027-01-01T20:20:14+00:00",
+ "ultima_revision": "2027-01-01T20:20:14+00:00"
 }
