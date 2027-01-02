@@ -555,8 +555,66 @@
    "hora": "12:40",
    "visto": "2027-01-02T15:40:30+00:00",
    "estado": "avisada"
+  },
+  {
+   "id": "ST2381964",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Audífonos y Headsets",
+   "url": "https://www.lider.cl/ip/Aud-fonos-Over-Ear-Evo-Bluetooth-Aux-Jack-3-5-Violeta/00073637272556",
+   "titulo": "Sleve Evo - Violet Glow",
+   "foto": "https://i5.walmartimages.cl/asr/6771a908-441d-4dd1-8cb5-b0a499f827ae.69d13e03d6618e3de615c3a5515df6b7.jpeg",
+   "precio": 15000.0,
+   "precio_tarjeta": null,
+   "mejor_precio": 15000.0,
+   "comparado": [
+    {
+     "tienda": "Falabella",
+     "precio": 22990.0
+    }
+   ],
+   "precio_anterior": 22990.0,
+   "descuento_total": 35,
+   "baja_mes": 0,
+   "motivo": "35% más barato que en Falabella ($22.990)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 38,
+   "hora": "15:00",
+   "visto": "2027-01-02T18:00:19+00:00",
+   "estado": "avisada"
+  },
+  {
+   "id": "ST2382803",
+   "tienda": "lider",
+   "nombre_tienda": "Líder",
+   "categoria_st": "Tablets",
+   "url": "https://www.lider.cl/ip/Tablet-Samsung-Galaxy-Tab-A11-Plus-11-1920-x-1200-wuxga-MediaTek-6GB-128GB-Gris/00880609787714",
+   "titulo": "Samsung Galaxy Tab A11+ (X230 / 128 GB / 6 GB / Gray) [SM-X230NZAACHO]",
+   "foto": "https://i5.walmartimages.cl/asr/9c014210-952c-4558-aa4f-bd0711f3d897.3aa182c7d9ef47a8730f6552f238986e.jpeg",
+   "precio": 289990.0,
+   "precio_tarjeta": 199990.0,
+   "mejor_precio": 199990.0,
+   "comparado": [
+    {
+     "tienda": "Mercado Libre",
+     "precio": 294838.0
+    }
+   ],
+   "precio_anterior": 294838.0,
+   "descuento_total": 32,
+   "baja_mes": 0,
+   "motivo": "32% más barato que en Mercado Libre ($294.838)",
+   "vendedor": "Líder",
+   "resenas": 0,
+   "nota": null,
+   "puntaje_alerta": 35,
+   "hora": "15:00",
+   "visto": "2027-01-02T18:00:19+00:00",
+   "estado": "avisada"
   }
  ],
- "ultima_comparacion": "2027-01-02T15:40:30+00:00",
- "ultima_revision": "2027-01-02T17:30:16+00:00"
+ "ultima_comparacion": "2027-01-02T18:00:19+00:00",
+ "ultima_revision": "2027-01-02T18:00:19+00:00"
 }
