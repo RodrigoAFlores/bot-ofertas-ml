@@ -1,0 +1,6 @@
+partes/
+prueba/
+*.wav
+*.log
+*.mp4
+__pycache__/
