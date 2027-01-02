@@ -2,7 +2,9 @@
 import json, random, math
 NIV = [dict(pos=[(-1.38, 0), (0, 0), (1.38, 0)], r=1.0, n=6, dur=.60, ini=1, dobles=0, sem=3, fin=2),
        dict(pos=[(-.62, .85), (.62, .85), (-1.36, -.55), (1.36, -.55)], r=.92, n=11, dur=.40, ini=2, dobles=.25, sem=8, fin=1),
-       dict(pos=[(-.80, .95), (.80, .95), (-1.42, -.55), (0, -.55), (1.42, -.55)], r=.80, n=19, dur=.27, ini=3, dobles=.45, sem=5, fin=0)]
+       dict(pos=[(-.80, .95), (.80, .95), (-1.42, -.55), (0, -.55), (1.42, -.55)], r=.80, n=19, dur=.27, ini=3, dobles=.45, sem=5, fin=0),
+       # reto: el video no muestra la respuesta
+       dict(pos=[(-1.22, 1.0), (0, 1.0), (1.22, 1.0), (-1.36, -.62), (0, -.62), (1.36, -.62)], r=.74, n=24, dur=.23, ini=4, dobles=.6, sem=11, fin=3, abierto=True)]
 def lugar(a, b, u, lado):   # recorre media elipse
     e = u * u * (3 - 2 * u); dx, dz = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dz); k = math.sin(e * math.pi) * lado; c = (1 - math.cos(e * math.pi)) / 2
     return a[0] + dx * c - dz / L * k, a[1] + dz * c + dx / L * k
@@ -34,5 +36,5 @@ for N in NIV:
     for m in J:
         for x, y, _ in m: vaso[x], vaso[y] = vaso[y], vaso[x]
     assert vaso.index(N["ini"]) == N["fin"]; print("nivel", len(sal) + 1, "pares", len(par), "la pelota se mueve", toques, "de", N["n"], "→ respuesta", N["fin"] + 1)
-    sal.append(dict(pos=P, r=N["r"], dur=N["dur"], ini=N["ini"], fin=N["fin"], mov=J))
+    sal.append(dict(pos=P, r=N["r"], dur=N["dur"], ini=N["ini"], fin=N["fin"], abierto=N.get("abierto", False), mov=J))
 json.dump(sal, open("jugadas.json", "w"))

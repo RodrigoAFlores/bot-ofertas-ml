@@ -1,5 +1,15 @@
-{"intro":"¿Puedes seguir la pelota? Son tres niveles... y cada uno es más difícil.",
-"n1":"Nivel uno. Mira bien la pelota.","p1":"¿Dónde quedó?","r1":"¡En el tres!",
-"n2":"Nivel dos. Ahora son cuatro vasos.","p2":"¿Dónde está?","r2":"¡En el dos!",
-"n3":"Nivel tres. Cinco vasos... ¡y no pestañees!","p3":"¿Cuál es?","r3":"¡Era el uno!",
-"fin":"¿Hasta qué nivel llegaste? Te leo en los comentarios."}
+{
+ "intro": "¿Puedes seguir la pelota? Son cuatro niveles... y el último es un reto.",
+ "n1": "Nivel uno. Mira bien la pelota.",
+ "p1": "¿Dónde quedó?",
+ "r1": "¡En el tres!",
+ "n2": "Nivel dos. Ahora son cuatro vasos.",
+ "p2": "¿Dónde está?",
+ "r2": "¡En el dos!",
+ "n3": "Nivel tres. Cinco vasos... ¡y no pestañees!",
+ "p3": "¿Cuál es?",
+ "r3": "¡Era el uno!",
+ "fin": "¿Cuál es tu respuesta? Escríbela en los comentarios.",
+ "n4": "Nivel cuatro: ¡el reto! Seis vasos... y no te voy a dar la respuesta.",
+ "p4": "¿En qué vaso está?"
+}

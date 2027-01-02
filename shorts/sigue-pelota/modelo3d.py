@@ -14,7 +14,7 @@ def torno(pts, m, n=128):
 def luz(p, a, w, t, c=(1, 1, 1)):
     l = bpy.data.lights.new("l", "AREA"); l.energy = w; l.size = t; l.color = c; o = bpy.data.objects.new("l", l); col.objects.link(o); o.location = p; o.rotation_euler = (Vector(a) - Vector(p)).to_track_quat("-Z", "Y").to_euler()
 luz((-3.5, -3.5, 6), (0, 0, 0), 420, 2.2, (1, .95, .88)); luz((4, -1, 4), (0, 0, .5), 160, 2.5, (.75, .85, 1)); luz((0, 4.5, 4), (0, 0, .6), 260, 2, (1, 1, 1))
-K = {"1": ((.02, .16, .75), (.02, .08, .24)), "2": ((.36, .03, .62), (.14, .03, .26)), "3": ((.80, .02, .03), (.26, .02, .03))}[V[-1] if V[-1] in "123" else "1"]
+K = {"1": ((.02, .16, .75), (.02, .08, .24)), "2": ((.36, .03, .62), (.14, .03, .26)), "3": ((.80, .02, .03), (.26, .02, .03)), "4": ((.012, .012, .018), (.01, .17, .09))}[V[-1] if V[-1] in "1234" else "1"]
 if V.startswith("vaso"):   # boca abajo: ancho abajo, angosto arriba, con aros
     P = [(.43, 0), (.505, 0), (.52, .02), (.525, .055), (.51, .09), (.492, .10)]; h = 1.16
     for i in range(1, 40): z = .10 + (h - .16) * i / 40; r = .492 - .125 * i / 40; an = max(0, 1 - abs(z - .36) / .035) + max(0, 1 - abs(z - .44) / .035); P.append((r + .012 * an, z))
