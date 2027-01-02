@@ -59,7 +59,7 @@ const escena5 = (c, t) => nivel(c, t, 4), S6 = { sigue: 2.9 };
 function escena6(c, t) {
   const v = t - VO[5], N = D_().niveles[3], fin = N.dur * N.mov.length + 1;
   conCamara(c, { x: 540, y: 960, z: 1.06 + 0.008 * t, rot: 0.005 * Math.sin(t) }, [[1, () => { img(c, "fondo4"); bokeh(c, t, COL[4]); mesa(c, 4, fin, () => 0);
-    N.pos.forEach((p, i) => { const on = Math.floor(t * 3.2) % 6 === i; numero(c, N, i, p, 1 + (on ? 0.16 : 0), on ? "#ffd23a" : "#fff", "#16203a"); }); }]]);
+    N.pos.forEach((p, i) => { numero(c, N, i, p, 1.06 + 0.09 * Math.sin(t * 7), "#ffd23a", "#16203a"); /* todos iguales: ninguna pista */ }); }]]);
   vineta(c, 0.45); sombra(c, 0.5); titulo(c, ["¿EN QUÉ VASO", "ESTÁ? 🤔"], 250, VO[5] + 0.02, t, 150); etiqueta(c, "SIN RESPUESTA 🤐", 540, 545, t, VO[5] + 0.8, "#fff", "#ef2b33", 86, -0.03);
   if (v > 1.5) { etiqueta(c, "¡COMENTA EL NÚMERO!", 470, 1500, t, VO[5] + 1.5, C.ama, "#16203a", 74, -0.03); c.fillStyle = "#000"; emoji(c, "💬", 965, 1480, 115, resorte(v - 1.6, 8, 15), 0.1); }
   if (v > S6.sigue) { const s = resorte(v - S6.sigue, 7, 14), b = Math.sin(t * 5) * 6; c.save(); c.translate(540, 1690 + b); c.scale(s, s); c.fillStyle = "rgba(0,0,0,0.3)"; redondo(c, -230, -60, 460, 130, 65); c.fill(); c.fillStyle = C.azulFB; redondo(c, -236, -76, 472, 130, 65); c.fill(); c.font = `700 76px Fredoka, "Noto Color Emoji"`; c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText("SÍGUEME 🔔", 0, 16); c.textAlign = "left"; c.restore();
